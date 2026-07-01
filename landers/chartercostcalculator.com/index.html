@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charter Cost Calculator | All-In Private Jet Trip Total</title>
+<meta name="description" content="Calculate your true all-in private jet charter cost — flight hours, repositioning, taxes and fees included — then get three real quotes instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.5; color: #F5F5F5; background: #121212; overflow-x: hidden; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* === PJ1 BASE === */
+[data-scroll] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+[data-scroll].pj1-visible { opacity: 1; transform: translateY(0); }
+[data-scroll="scale"] { opacity: 0; transform: scale(0.95) translateY(24px); }
+[data-scroll="scale"].pj1-visible { opacity: 1; transform: scale(1) translateY(0); }
+[data-scroll="fade"] { opacity: 0; transform: none; }
+[data-scroll="fade"].pj1-visible { opacity: 1; }
+[data-scroll="left"] { opacity: 0; transform: translateX(-40px); }
+[data-scroll="left"].pj1-visible { opacity: 1; transform: translateX(0); }
+[data-scroll="right"] { opacity: 0; transform: translateX(40px); }
+[data-scroll="right"].pj1-visible { opacity: 1; transform: translateX(0); }
+[data-scroll-delay="1"] { transition-delay: 0.1s; }
+[data-scroll-delay="2"] { transition-delay: 0.2s; }
+[data-scroll-delay="3"] { transition-delay: 0.3s; }
+[data-scroll-delay="4"] { transition-delay: 0.4s; }
+[data-scroll-delay="5"] { transition-delay: 0.5s; }
+[data-stagger-child] { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+[data-stagger-child].pj1-visible { opacity: 1; transform: translateY(0); }
+[data-sticky-header] { transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+[data-sticky-header].pj1-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+[data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 101; width: 0%; transition: width 0.1s linear; background: #F59E0B; }
+[data-accordion] [data-accordion-content] { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.4s ease; }
+[data-accordion-item].pj1-open [data-accordion-content] { max-height: 500px; }
+[data-accordion-item].pj1-open [data-accordion-icon] { transform: rotate(180deg); }
+[data-accordion-icon] { transition: transform 0.3s ease; }
+[data-tilt] { will-change: transform; transform-style: preserve-3d; transition: transform 0.25s ease-out; }
+.pj1-glow { position: absolute; pointer-events: none; transition: opacity 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+[data-scroll] { opacity: 1; transform: none; }
+}
+
+/* === CUSTOM === */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .container { padding: 0 40px; } }
+@media (min-width: 1024px) { .container { padding: 0 60px; } }
+.section { padding: 80px 0; }
+@media (min-width: 768px) { .section { padding: 120px 0; } }
+.mono { font-family: 'Space Mono', monospace; }
+
+.header { background: transparent; padding: 16px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.nav { display: none; }
+@media (min-width: 768px) { .nav { display: flex; gap: 32px; align-items: center; } }
+.nav a { font-size: 0.85rem; font-weight: 500; opacity: 0.7; transition: opacity 0.2s; }
+.nav a:hover { opacity: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; transition: all 0.2s ease; }
+.btn-primary { background: #F59E0B; color: #121212; }
+.btn-primary:hover { background: #FBBF24; transform: translateY(-1px); }
+.btn-secondary { background: rgba(255,255,255,0.08); color: #F5F5F5; border: 1px solid rgba(255,255,255,0.12); }
+.btn-secondary:hover { background: rgba(255,255,255,0.12); }
+
+.header.pj1-sticky { background: rgba(18,18,18,0.92); }
+
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: 100px; padding-bottom: 80px; overflow: hidden; }
+.hero .container { position: relative; z-index: 1; }
+.hero-grid { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: 64px; } }
+.hero-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; }
+.hero-subtitle { font-size: clamp(1rem, 1.5vw, 1.15rem); opacity: 0.65; max-width: 520px; margin-bottom: 32px; line-height: 1.6; }
+
+.calculator { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 28px; backdrop-filter: blur(10px); }
+.calc-row { margin-bottom: 20px; }
+.calc-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.5; margin-bottom: 8px; display: block; }
+.calc-input, .calc-select { width: 100%; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #F5F5F5; font-size: 0.95rem; }
+.calc-input:focus, .calc-select:focus { border-color: #F59E0B; }
+.calc-select option { background: #1a1a1a; color: #F5F5F5; }
+
+.calc-row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.calc-row-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 480px) { .calc-row-grid-3 { grid-template-columns: 1fr 1fr; } }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 0.85rem; }
+.toggle-switch { position: relative; width: 44px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 12px; cursor: pointer; transition: background 0.2s; }
+.toggle-switch.active { background: #F59E0B; }
+.toggle-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transition: transform 0.2s; }
+.toggle-switch.active::after { transform: translateX(20px); }
+
+.class-btn.active, .trip-btn.active { background: #F59E0B; color: #121212; border-color: #F59E0B; font-weight: 600; }
+
+.result-card { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.2); border-radius: 16px; padding: 28px; margin-top: 24px; position: relative; overflow: hidden; }
+.result-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; margin-bottom: 8px; }
+.result-total { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; color: #F59E0B; }
+.result-range { font-size: 0.85rem; opacity: 0.6; margin-top: 4px; }
+
+.stacked-bar { display: flex; height: 32px; border-radius: 8px; overflow: hidden; margin-top: 20px; background: rgba(255,255,255,0.05); }
+.bar-segment { transition: width 0.6s cubic-bezier(0.16,1,0.3,1); height: 100%; }
+.bar-base { background: #3B82F6; }
+.bar-repo { background: #8B5CF6; }
+.bar-fet { background: #F59E0B; }
+.bar-land { background: #10B981; }
+.bar-extras { background: #EC4899; }
+
+.stacked-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; opacity: 0.7; }
+.legend-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+.cost-breakdown { margin-top: 16px; }
+.breakdown-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.85rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.breakdown-row:last-child { border-bottom: none; }
+.breakdown-value { font-family: 'Space Mono', monospace; }
+
+.cta-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+.callout { background: rgba(245,158,11,0.06); border-left: 3px solid #F59E0B; padding: 24px 28px; border-radius: 0 12px 12px 0; }
+.callout-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+.callout-text { font-size: 0.95rem; opacity: 0.7; line-height: 1.6; }
+
+.example-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 32px; }
+.example-header { margin-bottom: 24px; }
+.example-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+.example-sub { font-size: 0.85rem; opacity: 0.5; }
+
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+.pj1-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.pj1-table th { text-align: left; padding: 14px 16px; background: rgba(255,255,255,0.04); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; white-space: nowrap; }
+.pj1-table td { padding: 14px 16px; border-top: 1px solid rgba(255,255,255,0.05); }
+.pj1-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.tips-grid { display: grid; gap: 20px; }
+@media (min-width: 768px) { .tips-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .tips-grid { grid-template-columns: repeat(3, 1fr); } }
+.tip-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; }
+.tip-num { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: #F59E0B; margin-bottom: 10px; }
+.tip-title { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+.tip-text { font-size: 0.85rem; opacity: 0.6; line-height: 1.6; }
+
+.faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+.faq-trigger { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px 0; font-size: 1rem; font-weight: 600; text-align: left; color: #F5F5F5; }
+.faq-content { font-size: 0.9rem; opacity: 0.7; line-height: 1.7; padding-bottom: 20px; max-width: 720px; }
+
+footer { background: #0a0a0a; padding: 80px 0 40px; }
+.footer-grid { display: grid; gap: 40px; margin-bottom: 60px; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1fr auto; align-items: center; } }
+.footer-brand .logo { font-size: 1.2rem; margin-bottom: 8px; display: inline-block; }
+.footer-brand p { font-size: 0.85rem; opacity: 0.5; }
+.footer-cta { display: flex; flex-direction: column; gap: 12px; }
+.compliance { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; margin-bottom: 24px; }
+.compliance p { font-size: 0.75rem; color: rgba(245,245,245,0.4); line-height: 1.6; max-width: 800px; }
+.copyright { font-size: 0.75rem; opacity: 0.35; }
+
+.section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #F59E0B; margin-bottom: 12px; }
+.section-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.15; margin-bottom: 16px; }
+.section-desc { font-size: 1rem; opacity: 0.6; max-width: 600px; line-height: 1.6; margin-bottom: 48px; }
+
+.inline-form { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.inline-form input { flex: 1; min-width: 200px; padding: 12px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #F5F5F5; font-size: 0.9rem; }
+.inline-form button { padding: 12px 20px; }
+
+.lead-form { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 20px; margin-top: 20px; }
+.lead-form-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; }
+.lead-form-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .lead-form-grid { grid-template-columns: 1fr 1fr auto; } }
+.lead-form-grid input { width: 100%; padding: 10px 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; color: #F5F5F5; font-size: 0.85rem; }
+.lead-form-grid input::placeholder { color: rgba(245,245,245,0.3); }
+.lead-form-grid button { padding: 10px 16px; font-size: 0.8rem; }
+
+.trust-marquee { padding: 20px 0; background: rgba(255,255,255,0.02); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); margin-top: 40px; overflow: hidden; }
+.trust-marquee span { display: inline-block; padding: 0 32px; font-size: 0.75rem; opacity: 0.35; text-transform: uppercase; letter-spacing: 0.05em; }
+
+@keyframes pulse-glow {
+0%, 100% { box-shadow: 0 0 20px rgba(245,158,11,0.1); }
+50% { box-shadow: 0 0 40px rgba(245,158,11,0.2); }
+}
+.result-card { animation: pulse-glow 3s ease-in-out infinite; }
+
+@media (max-width: 640px) {
+.hero-title { font-size: 1.8rem; }
+.calc-row-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div data-scroll-progress></div>
+
+<header class="header" data-sticky-header data-scroll-threshold="50">
+<div class="container header-inner">
+<a href="#" class="logo">Private Jet One</a>
+<nav class="nav">
+<a href="#calculator">Calculator</a>
+<a href="#why">Why All-In</a>
+<a href="#reference">Rates</a>
+<a href="#faq">FAQ</a>
+<a href="https://privatejetone.vip/widget?utm_source=chartercostcalculator.com&utm_medium=emd" class="btn btn-primary">Get My All-In Price</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="calculator" data-canvas="particles" data-particle-color="rgba(245,158,11,0.6)" data-particle-count="60">
+<div class="container">
+<div class="hero-grid">
+<div>
+<h1 class="hero-title" data-split="chars">Charter Cost Calculator — Your All-In Trip Total, Not Just an Hourly Rate.</h1>
+<p class="hero-subtitle">Most calculators show only the flight-hour rate. Ours adds repositioning, taxes, and fees so the number you see is the number you'd actually pay.</p>
+<div class="cta-row" data-scroll data-scroll-delay="2">
+<a href="https://privatejetone.vip/widget?utm_source=chartercostcalculator.com&utm_medium=emd" class="btn btn-primary">Get My All-In Price — 3 Quotes</a>
+</div>
+<div class="lead-form" data-scroll data-scroll-delay="3">
+<div class="lead-form-title">Or have a broker call you back</div>
+<div class="lead-form-grid">
+<input type="text" placeholder="Your name">
+<input type="tel" placeholder="Phone number">
+<button class="btn btn-secondary" onclick="alert('Thank you — a broker will call you within 15 minutes.')">Request Callback</button>
+</div>
+</div>
+</div>
+<div class="calculator" data-scroll="scale" data-scroll-delay="1" data-tilt="10" data-glow="rgba(245,158,11,0.15)">
+<div class="calc-row">
+<label class="calc-label">Route</label>
+<div class="calc-row-grid">
+<select class="calc-select" id="fromAirport">
+<option value="KTEB">Teterboro (KTEB)</option>
+<option value="KORD">Chicago (KORD)</option>
+<option value="KLAX">Los Angeles (KLAX)</option>
+<option value="KMIA">Miami (KMIA)</option>
+<option value="KDFW">Dallas (KDFW)</option>
+<option value="KBOS">Boston (KBOS)</option>
+<option value="KATL">Atlanta (KATL)</option>
+<option value="KDEN">Denver (KDEN)</option>
+<option value="KLAS">Las Vegas (KLAS)</option>
+<option value="KSFO">San Francisco (KSFO)</option>
+<option value="KSEA">Seattle (KSEA)</option>
+<option value="KPHX">Phoenix (KPHX)</option>
+</select>
+<select class="calc-select" id="toAirport">
+<option value="KORD">Chicago (KORD)</option>
+<option value="KTEB">Teterboro (KTEB)</option>
+<option value="KLAX">Los Angeles (KLAX)</option>
+<option value="KMIA">Miami (KMIA)</option>
+<option value="KDFW">Dallas (KDFW)</option>
+<option value="KBOS">Boston (KBOS)</option>
+<option value="KATL">Atlanta (KATL)</option>
+<option value="KDEN">Denver (KDEN)</option>
+<option value="KLAS">Las Vegas (KLAS)</option>
+<option value="KSFO">San Francisco (KSFO)</option>
+<option value="KSEA">Seattle (KSEA)</option>
+<option value="KPHX">Phoenix (KPHX)</option>
+</select>
+</div>
+</div>
+<div class="calc-row">
+<label class="calc-label">Passengers</label>
+<input type="range" class="calc-input" id="passengers" min="1" max="16" value="6" style="padding:0;">
+<div style="text-align:center;font-size:0.8rem;opacity:0.5;margin-top:4px;"><span id="passengerCount" class="mono">6</span> passengers</div>
+</div>
+<div class="calc-row">
+<label class="calc-label">Trip</label>
+<div class="calc-row-grid-3">
+<button class="btn btn-secondary trip-btn active" data-trip="one-way" onclick="setTrip('one-way')">One-way</button>
+<button class="btn btn-secondary trip-btn" data-trip="round-trip" onclick="setTrip('round-trip')">Round-trip</button>
+</div>
+</div>
+<div class="calc-row">
+<label class="calc-label">Jet Class</label>
+<div class="calc-row-grid-3">
+<button class="btn btn-secondary class-btn active" data-class="light" onclick="setClass('light')">Light</button>
+<button class="btn btn-secondary class-btn" data-class="mid" onclick="setClass('mid')">Mid</button>
+<button class="btn btn-secondary class-btn" data-class="super-mid" onclick="setClass('super-mid')">Super-mid</button>
+<button class="btn btn-secondary class-btn" data-class="heavy" onclick="setClass('heavy')">Heavy</button>
+</div>
+</div>
+<div class="calc-row">
+<label class="calc-label">Add-ons</label>
+<div class="toggle-row">
+<span class="toggle-label">Premium catering</span>
+<div class="toggle-switch" id="toggleCatering" onclick="toggleAddon('catering')"></div>
+</div>
+<div class="toggle-row">
+<span class="toggle-label">Overnight crew</span>
+<div class="toggle-switch" id="toggleOvernight" onclick="toggleAddon('overnight')"></div>
+</div>
+<div class="toggle-row">
+<span class="toggle-label">International fees</span>
+<div class="toggle-switch" id="toggleInternational" onclick="toggleAddon('international')"></div>
+</div>
+</div>
+<div class="result-card" id="resultCard">
+<div class="result-label">Estimated All-In Total</div>
+<div class="result-total mono" id="resultTotal">$0</div>
+<div class="result-range">Low–high range based on class and route</div>
+<div class="stacked-bar" id="stackedBar">
+<div class="bar-segment bar-base" id="barBase" style="width:0%"></div>
+<div class="bar-segment bar-repo" id="barRepo" style="width:0%"></div>
+<div class="bar-segment bar-fet" id="barFet" style="width:0%"></div>
+<div class="bar-segment bar-land" id="barLand" style="width:0%"></div>
+<div class="bar-segment bar-extras" id="barExtras" style="width:0%"></div>
+</div>
+<div class="stacked-legend">
+<div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Base flight</div>
+<div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div>Repositioning</div>
+<div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>FET 7.5%</div>
+<div class="legend-item"><div class="legend-dot" style="background:#10B981"></div>Landing</div>
+<div class="legend-item"><div class="legend-dot" style="background:#EC4899"></div>Extras</div>
+</div>
+<div class="cost-breakdown">
+<div class="breakdown-row"><span>Base flight hours</span><span class="breakdown-value mono" id="breakBase">$0</span></div>
+<div class="breakdown-row"><span>Repositioning</span><span class="breakdown-value mono" id="breakRepo">$0</span></div>
+<div class="breakdown-row"><span>FET 7.5%</span><span class="breakdown-value mono" id="breakFet">$0</span></div>
+<div class="breakdown-row"><span>Landing & handling</span><span class="breakdown-value mono" id="breakLand">$0</span></div>
+<div class="breakdown-row"><span>Extras</span><span class="breakdown-value mono" id="breakExtras">$0</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="trust-marquee" data-marquee data-marquee-speed="0.8">
+<span>Part 135 Operators</span>
+<span>•</span>
+<span>24/7 Concierge</span>
+<span>•</span>
+<span>All-In Pricing</span>
+<span>•</span>
+<span>No Membership</span>
+<span>•</span>
+<span>Instant Quotes</span>
+<span>•</span>
+<span>Worldwide Fleet</span>
+<span>•</span>
+</div>
+</section>
+
+<section class="section" id="why">
+<div class="container">
+<div class="section-label" data-scroll>Why it matters</div>
+<h2 class="section-title" data-scroll>Why All-In Pricing Matters</h2>
+<div class="callout" data-scroll="scale" data-scroll-delay="1">
+<div class="callout-title">The hourly rate is only half the story.</div>
+<p class="callout-text">A $4,400/hr midsize jet sounds like $13,200 for a 3-hour round trip. But repositioning, fuel taxes, landing fees, catering, and crew overnight can add $8,000–$12,000. Our calculator shows the real number — the one you'd actually pay.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="example">
+<div class="container">
+<div class="section-label" data-scroll>Worked example</div>
+<h2 class="section-title" data-scroll>NY ↔ Chicago Round-Trip in a Midsize Jet</h2>
+<p class="section-desc" data-scroll>Here's how a typical $26,000 all-in trip breaks down line by line.</p>
+<div class="example-card" data-scroll="scale" data-scroll-delay="1">
+<div class="example-header">
+<div class="example-title">Midsize Jet — Hawker 900XP or similar</div>
+<div class="example-sub">Teterboro (KTEB) to Chicago Midway (KMDW) — 640 nm each way</div>
+</div>
+<div class="stacked-bar" style="height:40px;">
+<div class="bar-segment bar-base" style="width:50%"></div>
+<div class="bar-segment bar-repo" style="width:16%"></div>
+<div class="bar-segment bar-fet" style="width:4%"></div>
+<div class="bar-segment bar-land" style="width:10%"></div>
+<div class="bar-segment bar-extras" style="width:20%"></div>
+</div>
+<div class="stacked-legend" style="margin-bottom:24px;">
+<div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div>Base flight $13,200</div>
+<div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div>Repositioning $4,400</div>
+<div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div>FET $990</div>
+<div class="legend-item"><div class="legend-dot" style="background:#10B981"></div>Landing $2,400</div>
+<div class="legend-item"><div class="legend-dot" style="background:#EC4899"></div>Extras $4,500</div>
+</div>
+<div class="cost-breakdown">
+<div class="breakdown-row"><span>Base flight hours (3.0 hrs × $4,400)</span><span class="breakdown-value mono">$13,200</span></div>
+<div class="breakdown-row"><span>Repositioning (1.0 hr × $4,400)</span><span class="breakdown-value mono">$4,400</span></div>
+<div class="breakdown-row"><span>FET 7.5% on base</span><span class="breakdown-value mono">$990</span></div>
+<div class="breakdown-row"><span>Landing & handling (2 legs × $1,200)</span><span class="breakdown-value mono">$2,400</span></div>
+<div class="breakdown-row"><span>Catering (6 passengers)</span><span class="breakdown-value mono">$1,200</span></div>
+<div class="breakdown-row"><span>Overnight crew (1 night)</span><span class="breakdown-value mono">$1,200</span></div>
+<div class="breakdown-row"><span>Ground transport & misc</span><span class="breakdown-value mono">$600</span></div>
+<div class="breakdown-row" style="border-top:1px solid rgba(255,255,255,0.15);padding-top:12px;margin-top:8px;"><span><strong>Estimated All-In Total</strong></span><span class="breakdown-value mono" style="color:#F59E0B;font-weight:700;">$24,790 – $26,500</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="reference">
+<div class="container">
+<div class="section-label" data-scroll>Reference</div>
+<h2 class="section-title" data-scroll>Hourly Rate & Typical Add-On Fees by Class</h2>
+<p class="section-desc" data-scroll>Real 2026 hourly anchors and the typical extra fees you'll see on an actual invoice.</p>
+<div class="table-wrap" data-scroll data-scroll-delay="1">
+<table class="pj1-table">
+<thead>
+<tr>
+<th>Class</th>
+<th>Hourly Rate</th>
+<th>Typical Seats</th>
+<th>Repositioning</th>
+<th>Landing / Leg</th>
+<th>Catering</th>
+<th>Crew Overnight</th>
+</tr>
+</thead>
+<tbody data-scroll data-stagger="80">
+<tr data-stagger-child><td><strong>Light</strong> <span style="opacity:0.5">(Citation CJ3)</span></td><td class="mono" style="color:#F59E0B">$3,200</td><td>6–7</td><td class="mono">$1,600</td><td class="mono">$500–$800</td><td class="mono">$400–$600</td><td class="mono">$800</td></tr>
+<tr data-stagger-child><td><strong>Midsize</strong> <span style="opacity:0.5">(Hawker 900XP)</span></td><td class="mono" style="color:#F59E0B">$4,400</td><td>8</td><td class="mono">$2,200</td><td class="mono">$700–$1,200</td><td class="mono">$600–$900</td><td class="mono">$1,200</td></tr>
+<tr data-stagger-child><td><strong>Super-mid</strong> <span style="opacity:0.5">(Challenger 350)</span></td><td class="mono" style="color:#F59E0B">$6,500</td><td>9</td><td class="mono">$3,250</td><td class="mono">$900–$1,500</td><td class="mono">$800–$1,200</td><td class="mono">$1,500</td></tr>
+<tr data-stagger-child><td><strong>Heavy</strong> <span style="opacity:0.5">(Gulfstream G450)</span></td><td class="mono" style="color:#F59E0B">$9,500</td><td>12–14</td><td class="mono">$4,750</td><td class="mono">$1,200–$2,000</td><td class="mono">$1,200–$2,000</td><td class="mono">$2,000</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="section" id="tips">
+<div class="container">
+<div class="section-label" data-scroll>Save money</div>
+<h2 class="section-title" data-scroll>How to Lower Your Total</h2>
+<p class="section-desc" data-scroll>Small changes to timing and routing can cut thousands off your all-in cost.</p>
+<div class="tips-grid" data-scroll data-stagger="100">
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">01</div>
+<div class="tip-title">Fly on Tuesday or Wednesday</div>
+<p class="tip-text">Midweek repositioning is cheaper because aircraft are already where you need them. Savings: 5–15%.</p>
+</div>
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">02</div>
+<div class="tip-title">Use an empty-leg when possible</div>
+<p class="tip-text">If your route matches a deadhead, you can cut the repositioning fee entirely. Savings: 15–30%.</p>
+</div>
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">03</div>
+<div class="tip-title">Book 7–14 days ahead</div>
+<p class="tip-text">Last-minute trips pay premium repositioning. Booking ahead lets the broker optimize fleet placement.</p>
+</div>
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">04</div>
+<div class="tip-title">Choose a home-base airport</div>
+<p class="tip-text">Departing near where the aircraft is based eliminates the repositioning leg and its cost.</p>
+</div>
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">05</div>
+<div class="tip-title">Avoid peak event weekends</div>
+<p class="tip-text">Super Bowl, Art Basel, and F1 weekends spike demand and landing fees. Fly in/out a day early or late.</p>
+</div>
+<div class="tip-card" data-stagger-child>
+<div class="tip-num">06</div>
+<div class="tip-title">Share with a group</div>
+<p class="tip-text">Splitting a 8-seat midsize 4 ways drops the per-person cost below first-class on many routes.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="container">
+<div class="section-label" data-scroll>FAQ</div>
+<h2 class="section-title" data-scroll>Common Questions</h2>
+<div data-accordion="single" data-scroll data-scroll-delay="1">
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Is this the exact price I'll pay?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">This is an educated estimate based on typical 2026 market rates. Your actual quote depends on aircraft availability, fuel surcharges, and airport fees. For a firm, binding number, <a href="https://privatejetone.vip/widget?utm_source=chartercostcalculator.com&utm_medium=emd" style="color:#F59E0B;">get three real quotes</a>.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>What is Federal Excise Tax (FET)?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">FET is a 7.5% tax imposed by the IRS on domestic air transportation. It applies to the base flight cost. International flights may have different tax treatments, and some Alaska/Hawaii flights are exempt.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Why is repositioning so expensive?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">The aircraft must fly empty to your departure airport (or back to base after drop-off). That empty leg burns fuel, crew time, and maintenance hours — and the operator passes those costs through. On some routes, you can avoid it by choosing an aircraft already positioned nearby.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Do I pay for taxi and wait time?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Taxi time is usually included in the quoted flight hour. Wait time (if you keep the aircraft on standby) is typically billed at a reduced hourly rate or daily minimum. Ask your broker for the specific terms in your quote.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Can I get a real quote right now?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Yes. <a href="https://privatejetone.vip/widget?utm_source=chartercostcalculator.com&utm_medium=emd" style="color:#F59E0B;">Click here</a> to enter your route and date, and we'll return three priced aircraft options from Part 135 operators in under 10 minutes.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<span class="logo">Private Jet One</span>
+<p>Air charter brokerage. 24/7 worldwide.</p>
+</div>
+<div class="footer-cta">
+<a href="https://privatejetone.vip/widget?utm_source=chartercostcalculator.com&utm_medium=emd" class="btn btn-primary">Get My All-In Price — 3 Quotes</a>
+<div class="inline-form">
+<input type="email" placeholder="Email for deals">
+<button class="btn btn-secondary" onclick="alert('Thanks for subscribing.')">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="compliance">
+<p>Private Jet One is an air charter broker under 14 CFR Part 295, not a direct air carrier. All flights are operated by FAA-licensed Part 135 carriers holding operational control.</p>
+</div>
+<div class="copyright">
+<p>© Private Jet One. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<script>
+/* === PJ1 ENGINE === */
+const PJ1 = (function() {
+  'use strict';
+  const init = () => {
+    initScroll(); initSplit(); initCounter(); initTilt(); initGlow(); initCanvas(); initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+  };
+  const initScroll = () => {
+    const els = document.querySelectorAll('[data-scroll]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('pj1-visible');
+          const stagger = parseInt(el.dataset.stagger || '0');
+          if (stagger > 0) {
+            const children = el.querySelectorAll('[data-stagger-child]');
+            children.forEach((child, i) => { setTimeout(() => child.classList.add('pj1-visible'), i * stagger); });
+          }
+          if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => observer.observe(el));
+  };
+  const initSplit = () => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const type = el.dataset.split || 'chars';
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      el.style.opacity = '1';
+      if (type === 'chars') {
+        [...text].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? ' ' : char;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+          span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0) rotate(0deg)'; }); });
+      } else if (type === 'words') {
+        text.split(/\s+/).forEach((word, i) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+          span.style.transition = `opacity 0.5s ease ${i*0.08}s, transform 0.5s ease ${i*0.08}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0)'; }); });
+      }
+    });
+  };
+  const initCounter = () => {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.counter);
+          const duration = parseInt(el.dataset.duration) || 2000;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals) || 0;
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = (ease * target).toFixed(decimals);
+            el.textContent = prefix + Number(current).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => observer.observe(el));
+  };
+  const initTilt = () => {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.style.transformStyle = 'preserve-3d';
+      el.style.transition = 'transform 0.25s ease-out';
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const max = parseFloat(el.dataset.tilt) || 15;
+        const rx = (y - 0.5) * -max;
+        const ry = (x - 0.5) * max;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)'; });
+    });
+  };
+  const initGlow = () => {
+    document.querySelectorAll('[data-glow]').forEach(el => {
+      const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const glow = document.createElement('div');
+      glow.className = 'pj1-glow';
+      glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+      el.appendChild(glow);
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - rect.left) + 'px';
+        glow.style.top = (e.clientY - rect.top) + 'px';
+        glow.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    });
+  };
+  const initCanvas = () => {
+    document.querySelectorAll('[data-canvas]').forEach(el => {
+      const type = el.dataset.canvas;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      el.style.position = 'relative';
+      el.insertBefore(canvas, el.firstChild);
+      const ctx = canvas.getContext('2d');
+      let w, h, animId;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = el.offsetWidth * dpr;
+        h = canvas.height = el.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      const stop = () => { if (animId) cancelAnimationFrame(animId); };
+      if (type === 'particles') {
+        const count = parseInt(el.dataset.particleCount) || 60;
+        const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+        const particles = [];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W0 = () => w / dpr;
+        const H0 = () => h / dpr;
+        for (let i = 0; i < count; i++) {
+          particles.push({ x: Math.random() * W0(), y: Math.random() * H0(), r: Math.random() * 2.5 + 0.5, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2, opacity: Math.random() * 0.5 + 0.2 });
+        }
+        const draw = () => {
+          const W = W0(), H = H0();
+          ctx.clearRect(0, 0, W, H);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -20) p.y = H + 20;
+            if (p.y > H + 20) p.y = -20;
+            if (p.x < -20) p.x = W + 20;
+            if (p.x > W + 20) p.x = -20;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            const alpha = (p.opacity * 0.6).toFixed(2);
+            ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+            ctx.fill();
+          });
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')');
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    });
+  };
+  const initAccordion = () => {
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const items = el.querySelectorAll('[data-accordion-item]');
+      const single = el.dataset.accordion === 'single';
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+        if (!trigger || !content) return;
+        content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('pj1-open');
+          if (single) {
+            items.forEach(i => {
+              i.classList.remove('pj1-open');
+              const c = i.querySelector('[data-accordion-content]');
+              if (c) c.style.maxHeight = '0';
+            });
+          }
+          if (!isOpen) {
+            item.classList.add('pj1-open');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          } else {
+            item.classList.remove('pj1-open');
+            content.style.maxHeight = '0';
+          }
+        });
+      });
+    });
+  };
+  const initStickyHeader = () => {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+    const onScroll = () => {
+      if (window.scrollY > threshold) header.classList.add('pj1-sticky');
+      else header.classList.remove('pj1-sticky');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  };
+  const initScrollProgress = () => {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = dh > 0 ? (st / dh) * 100 : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  };
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+      const content = el.innerHTML.trim();
+      el.innerHTML = '';
+      const track = document.createElement('div');
+      track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+      track.innerHTML = content + content + content + content;
+      el.appendChild(track);
+      let x = 0;
+      const step = () => {
+        x -= speed;
+        const itemW = track.scrollWidth / 4;
+        if (Math.abs(x) >= itemW) x = 0;
+        track.style.transform = `translateX(${x}px)`;
+        requestAnimationFrame(step);
+      };
+      step();
+    });
+  };
+  return { init };
+})();
+document.addEventListener('DOMContentLoaded', PJ1.init);
+
+/* === CALCULATOR LOGIC === */
+const DISTANCES = {
+  'KTEB:KORD': 640, 'KORD:KTEB': 640,
+  'KTEB:KMIA': 950, 'KMIA:KTEB': 950,
+  'KTEB:KLAX': 2200, 'KLAX:KTEB': 2200,
+  'KTEB:KBOS': 160, 'KBOS:KTEB': 160,
+  'KTEB:KDFW': 1200, 'KDFW:KTEB': 1200,
+  'KTEB:KATL': 650, 'KATL:KTEB': 650,
+  'KTEB:KDEN': 1400, 'KDEN:KTEB': 1400,
+  'KTEB:KLAS': 1980, 'KLAS:KTEB': 1980,
+  'KTEB:KSFO': 2200, 'KSFO:KTEB': 2200,
+  'KTEB:KSEA': 1950, 'KSEA:KTEB': 1950,
+  'KTEB:KPHX': 1880, 'KPHX:KTEB': 1880,
+  'KORD:KLAX': 1550, 'KLAX:KORD': 1550,
+  'KORD:KMIA': 1050, 'KMIA:KORD': 1050,
+  'KORD:KDFW': 700, 'KDFW:KORD': 700,
+  'KORD:KDEN': 800, 'KDEN:KORD': 800,
+  'KLAX:KMIA': 2050, 'KMIA:KLAX': 2050,
+  'KLAX:KDFW': 1100, 'KDFW:KLAX': 1100,
+  'KLAX:KDEN': 800, 'KDEN:KLAX': 800,
+  'KMIA:KDFW': 950, 'KDFW:KMIA': 950,
+  'KMIA:KATL': 520, 'KATL:KMIA': 520,
+  'KDFW:KDEN': 550, 'KDEN:KDFW': 550,
+  'KDFW:KATL': 650, 'KATL:KDFW': 650,
+  'KDEN:KSEA': 900, 'KSEA:KDEN': 900,
+  'KLAS:KLAX': 200, 'KLAX:KLAS': 200,
+  'KLAS:KSFO': 350, 'KSFO:KLAS': 350,
+  'KSFO:KSEA': 600, 'KSEA:KSFO': 600,
+  'KBOS:KORD': 700, 'KORD:KBOS': 700,
+  'KBOS:KATL': 800, 'KATL:KBOS': 800
+};
+
+const RATES = { light: 3200, mid: 4400, 'super-mid': 6500, heavy: 9500 };
+const SPEEDS = { light: 400, mid: 430, 'super-mid': 460, heavy: 480 };
+
+let state = { from: 'KTEB', to: 'KORD', pax: 6, trip: 'one-way', class: 'light', catering: false, overnight: false, international: false };
+
+function setTrip(trip) {
+  state.trip = trip;
+  document.querySelectorAll('.trip-btn').forEach(b => b.classList.toggle('active', b.dataset.trip === trip));
+  calculate();
+}
+
+function setClass(cls) {
+  state.class = cls;
+  document.querySelectorAll('.class-btn').forEach(b => b.classList.toggle('active', b.dataset.class === cls));
+  calculate();
+}
+
+function toggleAddon(name) {
+  state[name] = !state[name];
+  const id = 'toggle' + name.charAt(0).toUpperCase() + name.slice(1);
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('active', state[name]);
+  calculate();
+}
+
+function getDistance(from, to) {
+  const key = from + ':' + to;
+  if (DISTANCES[key]) return DISTANCES[key];
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash) + key.charCodeAt(i);
+  return 400 + Math.abs(hash % 1600);
+}
+
+function formatMoney(n) {
+  return '$' + Math.round(n).toLocaleString();
+}
+
+function calculate() {
+  const dist = getDistance(state.from, state.to);
+  const speed = SPEEDS[state.class];
+  const oneWayHours = dist / speed;
+  const flightHours = state.trip === 'round-trip' ? oneWayHours * 2 : oneWayHours;
+  const rate = RATES[state.class];
+  const base = flightHours * rate;
+  const repoHours = state.trip === 'round-trip' ? 0.75 : 0.5;
+  const repo = repoHours * rate;
+  const fet = base * 0.075;
+  const legs = state.trip === 'round-trip' ? 2 : 1;
+  const land = legs * 750;
+  let extras = 0;
+  if (state.catering) extras += 500 + state.pax * 100;
+  if (state.overnight) extras += state.trip === 'round-trip' ? 1200 : 800;
+  if (state.international) extras += 2500;
+  const total = base + repo + fet + land + extras;
+  const totalHigh = total * 1.08;
+
+  document.getElementById('resultTotal').textContent = formatMoney(total) + ' – ' + formatMoney(totalHigh);
+  document.getElementById('breakBase').textContent = formatMoney(base);
+  document.getElementById('breakRepo').textContent = formatMoney(repo);
+  document.getElementById('breakFet').textContent = formatMoney(fet);
+  document.getElementById('breakLand').textContent = formatMoney(land);
+  document.getElementById('breakExtras').textContent = formatMoney(extras);
+
+  const max = total || 1;
+  document.getElementById('barBase').style.width = (base / max * 100) + '%';
+  document.getElementById('barRepo').style.width = (repo / max * 100) + '%';
+  document.getElementById('barFet').style.width = (fet / max * 100) + '%';
+  document.getElementById('barLand').style.width = (land / max * 100) + '%';
+  document.getElementById('barExtras').style.width = (extras / max * 100) + '%';
+}
+
+document.getElementById('fromAirport').addEventListener('change', e => { state.from = e.target.value; calculate(); });
+document.getElementById('toAirport').addEventListener('change', e => { state.to = e.target.value; calculate(); });
+document.getElementById('passengers').addEventListener('input', e => { state.pax = parseInt(e.target.value); document.getElementById('passengerCount').textContent = state.pax; calculate(); });
+
+calculate();
+</script>
+</body>
+</html>

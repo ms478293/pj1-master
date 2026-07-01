@@ -1,0 +1,142 @@
+# =============================================================================
+# PJ1 OS — PRODUCTION overlay (docs/DEPLOY.md sections 2.1 / 2.1.1 / 2.2).
+# Layer it on top of the base file — service names match so the maps merge:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Requires Docker Compose >= v2.24.4 (the `!reset` YAML tag used below to
+# REMOVE the base file's dev-only host port mappings).
+#
+# What this overlay changes:
+#   * restart: always on every long-running service (mongo-init stays the
+#     one-shot `restart: "no"` initializer from the base file).
+#   * Caddy is the ONLY ingress (80/443, automatic Let's Encrypt TLS).
+#     backend:8001, frontend:3000 and mongo:27017 are NOT published to the
+#     host — in-network only (`ports: !reset []`).
+#   * backend = WEB role: `uvicorn --workers 4`, RUN_BACKGROUND_LOOPS=0.
+#   * worker  = exactly ONE single-process background-loop host
+#     (RUN_BACKGROUND_LOOPS=1) so sweeps/ingest/lifecycle/WARDEN never
+#     double-run. NEVER scale this service above 1.
+#   * frontend = static production bundle (frontend/Dockerfile target `prod`)
+#     with REACT_APP_BACKEND_URL baked in AT BUILD TIME.
+#
+# Secrets live in backend/.env (never in this file) — the secrets gate
+# (SECRETS_GATE_ENFORCED, default on) refuses to boot prod with weak/missing
+# secrets.
+# =============================================================================
+services:
+  mongo:
+    restart: always
+    # PRIVATE: reachable as mongo:27017 on the compose network only. Never
+    # publish Mongo to the internet.
+    ports: !reset []
+
+  backend:
+    restart: always
+    # PRIVATE: Caddy reaches backend:8001 over the compose network; the host
+    # firewall only needs 80/443 (+22) open (docs/DEPLOY.md 1.3).
+    ports: !reset []
+    # WEB role: HTTP only, 4 uvicorn workers behind Caddy (tune to vCPU count).
+    command: ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "4"]
+    environment:
+      # With --workers 4 every worker process would start the 24/7 loops —
+      # pin them to the single dedicated `worker` service below instead
+      # (docs/DEPLOY.md 2.1.1).
+      RUN_BACKGROUND_LOOPS: "0"
+      # Topology fact of THIS stack: client -> Cloudflare (hop 1) -> Caddy
+      # (hop 2) -> backend, so the 2nd-from-right X-Forwarded-For entry is the
+      # real client IP (rate-limit keying). If the Cloudflare proxy is ever
+      # disabled (grey-cloud / DNS-only), drop TRUSTED_PROXY_HOPS to 1.
+      TRUSTED_PROXY_ENABLED: "1"
+      TRUSTED_PROXY_HOPS: "2"
+
+  # Exactly ONE dedicated background-loop process (mirrors the commented-out
+  # `worker` shape in docker-compose.yml). Same image/env as the backend; its
+  # HTTP port is never published. Single process (no --workers) = exactly one
+  # copy of every loop; lease=True loops add a DB leader lease on top.
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pj1os-worker
+    restart: always
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URL: "mongodb://mongo:27017/?replicaSet=rs0"
+      DB_NAME: "pj1os"
+      RUN_BACKGROUND_LOOPS: "1"   # the ONE replica that runs the loops
+    env_file:
+      - ./backend/.env
+    command: ["uvicorn", "server:app", "--host", "0.0.0.0", "--port", "8001"]
+
+  frontend:
+    restart: always
+    build:
+      # Multi-stage frontend/Dockerfile: `prod` runs `npm run build` and serves
+      # the static bundle on :3000 (the dev stage stays the default target so
+      # the base compose file is unchanged for local dev).
+      target: prod
+      args:
+        # BAKED INTO THE JS BUNDLE AT BUILD TIME (frontend/src/lib/api.js).
+        # Single host serves site + API, so the apex domain is the API origin.
+        # Changing this requires a REBUILD, not a restart.
+        REACT_APP_BACKEND_URL: "https://app.privatejetone.vip"
+    environment:
+      # Runtime env cannot change the baked bundle; aligned anyway so
+      # `docker compose config` output is not misleading.
+      REACT_APP_BACKEND_URL: "https://app.privatejetone.vip"
+    # PRIVATE: Caddy reaches frontend:3000 over the compose network.
+    ports: !reset []
+    # Static SPA server from the `prod` image stage (overrides dev `npm start`).
+    command: ["serve", "-s", "build", "-l", "tcp://0.0.0.0:3000"]
+
+  # The ONLY ingress: TLS termination (automatic Let's Encrypt) + path routing
+  # (/api/* -> backend, everything else -> frontend). See deploy/Caddyfile.
+  caddy:
+    image: caddy:2
+    container_name: pj1os-caddy
+    restart: always
+    depends_on:
+      - backend
+      - frontend
+    # deploy/Caddyfile injects X-Inbound-Secret on the public contact-form
+    # route via the parse-time placeholder {$PUBLIC_CONTACT_INBOUND_SECRET} —
+    # caddy must read the SAME env file as the backend so the values can never
+    # drift. (Caddy only ever uses env vars referenced in the Caddyfile.)
+    env_file:
+      - ./backend/.env
+    ports:
+      - "80:80"     # ACME HTTP-01 challenge + redirect to https
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Static marketing website (the public homepage) served by Caddy's
+      # file_server at /srv/website (see deploy/Caddyfile apex block). Lives in
+      # the jet repo at ./website so it rides the existing git-archive deploy.
+      - ./website:/srv/website:ro
+      # 50 exact-match .com EMD landers (added 2026-06-16). Each domain serves
+      # /srv/landers/<host>/index.html via the appended Caddyfile block. Lives
+      # on the host at ./landers so it persists across redeploys.
+      - ./landers:/srv/landers:ro
+      - caddy_data:/data        # ACME certificates/keys — MUST persist across redeploys
+      - caddy_config:/config
+
+  # ---------------------------------------------------------------------------
+  # OPTIONAL: Gotenberg — true HTML->PDF rendering for the booking packet
+  # (docs/DEPLOY.md section 3). Uncomment this service AND set in backend/.env:
+  #   PDF_ENGINE=gotenberg
+  #   GOTENBERG_URL=http://gotenberg:3000
+  # In-network only — no published ports. Until then PDF_ENGINE=stub keeps
+  # working with zero infra.
+  #
+  # gotenberg:
+  #   image: gotenberg/gotenberg:8
+  #   container_name: pj1os-gotenberg
+  #   restart: always
+  # ---------------------------------------------------------------------------
+
+volumes:
+  caddy_data:
+  caddy_config:

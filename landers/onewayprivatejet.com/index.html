@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One-Way Private Jet Charter | Empty-Leg One-Way Deals | Private Jet One</title>
+<meta name="description" content="Book a one-way private jet with no round-trip cost — we match your route to repositioning and empty-leg flights to cut one-way prices up to 70%. Quote in minutes.">
+<meta property="og:title" content="One-Way Private Jet Charter | Empty-Leg One-Way Deals | Private Jet One">
+<meta property="og:description" content="Book a one-way private jet with no round-trip cost — we match your route to repositioning and empty-leg flights to cut one-way prices up to 70%.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://onewayprivatejet.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== PJ1 RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; line-height: 1.6; color: #064E3B; background: #F5F0E8; overflow-x: hidden; opacity: 0; transition: opacity 0.5s ease; }
+ul, ol { list-style: none; }
+input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+button { cursor: pointer; }
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.pj1-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .pj1-container { padding: 0 40px; } }
+@media (min-width: 1024px) { .pj1-container { padding: 0 60px; } }
+
+.pj1-section { padding: 80px 0; }
+@media (min-width: 768px) { .pj1-section { padding: 120px 0; } }
+
+.pj1-hidden { opacity: 0; }
+.pj1-revealed { opacity: 1 !important; }
+
+[data-scroll] { will-change: opacity, transform, filter, clip-path; }
+.pj1-scroll-fade-up { opacity: 0; transform: translateY(40px); }
+.pj1-scroll-fade-down { opacity: 0; transform: translateY(-40px); }
+.pj1-scroll-fade-left { opacity: 0; transform: translateX(-40px); }
+.pj1-scroll-fade-right { opacity: 0; transform: translateX(40px); }
+.pj1-scroll-scale-up { opacity: 0; transform: scale(0.85); }
+.pj1-scroll-scale-down { opacity: 0; transform: scale(1.15); }
+.pj1-scroll-rotate-in { opacity: 0; transform: rotate(-5deg) scale(0.9); }
+.pj1-scroll-clip-reveal { opacity: 0; clip-path: inset(100% 0 0 0); }
+.pj1-scroll-blur-in { opacity: 0; filter: blur(20px); }
+
+[data-glow] { --glow-color: rgba(6,78,59,0.12); }
+[data-magnetic] { transition: transform 0.4s ease; }
+[data-tilt] { transition: transform 0.5s ease; transform-style: preserve-3d; }
+
+[data-sticky-header] { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease; }
+.pj1-header-scrolled { background: rgba(245,240,232,0.95) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; box-shadow: 0 1px 20px rgba(0,0,0,0.08) !important; }
+
+[data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 1001; background: linear-gradient(90deg, #064E3B, #10B981); transition: width 0.1s linear; }
+
+[data-canvas] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  [data-scroll] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}
+
+/* ===== SITE STYLES ===== */
+:root {
+  --green-900: #022C22;
+  --green-800: #064E3B;
+  --green-700: #065F46;
+  --green-600: #059669;
+  --green-500: #10B981;
+  --green-400: #34D399;
+  --green-300: #6EE7B7;
+  --green-200: #A7F3D0;
+  --green-100: #D1FAE5;
+  --cream: #F5F0E8;
+  --cream-dark: #E8E0D4;
+  --accent: #10B981;
+  --accent-dark: #064E3B;
+  --white: #FFFFFF;
+  --savings: #10B981;
+}
+
+body { background: var(--cream); color: var(--green-800); }
+
+/* Header */
+.site-header { padding: 16px 0; background: transparent; }
+.site-header .pj1-container { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--green-900); letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.logo-icon { width: 32px; height: 32px; }
+.nav-links { display: none; }
+@media (min-width: 768px) { .nav-links { display: flex; gap: 32px; align-items: center; } }
+.nav-links a { font-weight: 500; font-size: 0.9rem; color: var(--green-700); transition: color 0.3s; }
+.nav-links a:hover { color: var(--green-900); }
+.nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: var(--green-800); color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.85rem; transition: background 0.3s, transform 0.3s; }
+.nav-cta:hover { background: var(--green-900); transform: translateY(-1px); }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 140px 0 100px; overflow: hidden; }
+.hero-canvas { position: absolute; inset: 0; z-index: 0; }
+.hero .pj1-container { position: relative; z-index: 2; }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(6,78,59,0.08); border-radius: 100px; font-size: 0.8rem; font-weight: 600; color: var(--green-700); margin-bottom: 24px; }
+.hero-badge .arrow-icon { width: 16px; height: 16px; color: var(--green-600); animation: arrowBounce 2s infinite; }
+@keyframes arrowBounce { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; color: var(--green-900); letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--green-700); line-height: 1.7; max-width: 540px; margin-bottom: 32px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--green-800); color: #fff; border-radius: 12px; font-weight: 700; font-size: 1rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(6,78,59,0.25); }
+.hero-cta:hover { background: var(--green-900); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(6,78,59,0.35); }
+.hero-cta svg { width: 20px; height: 20px; }
+.hero-cta-secondary { display: inline-flex; align-items: center; gap: 8px; padding: 16px 28px; background: transparent; color: var(--green-800); border-radius: 12px; font-weight: 600; font-size: 1rem; border: 2px solid var(--green-800); margin-left: 12px; transition: all 0.3s; }
+.hero-cta-secondary:hover { background: var(--green-800); color: #fff; }
+.hero-stats { display: flex; gap: 32px; margin-top: 40px; }
+.hero-stat { text-align: left; }
+.hero-stat-num { font-size: 1.8rem; font-weight: 800; color: var(--green-900); }
+.hero-stat-label { font-size: 0.8rem; color: var(--green-600); font-weight: 500; }
+
+/* SVG Flight Path */
+.hero-visual { position: relative; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+.flight-path-svg { width: 100%; max-width: 500px; height: auto; }
+.flight-path-line { stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: drawFlight 3s ease forwards 0.5s; }
+@keyframes drawFlight { to { stroke-dashoffset: 0; } }
+.flight-plane { animation: planeFly 3s ease forwards 0.5s; opacity: 0; }
+@keyframes planeFly { 0% { offset-distance: 0%; opacity: 0; } 20% { opacity: 1; } 100% { offset-distance: 100%; opacity: 1; } }
+
+/* Comparison */
+.compare-section { background: #fff; }
+.compare-card { background: var(--cream); border-radius: 20px; padding: 40px; border: 1px solid var(--cream-dark); max-width: 680px; margin: 0 auto; position: relative; overflow: hidden; }
+.compare-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--green-800), var(--accent)); }
+.compare-header { text-align: center; margin-bottom: 32px; }
+.compare-header h3 { font-size: 1.3rem; font-weight: 700; color: var(--green-900); margin-bottom: 8px; }
+.compare-header p { font-size: 0.9rem; color: var(--green-600); }
+.compare-row { display: grid; gap: 16px; margin-bottom: 16px; }
+@media (min-width: 640px) { .compare-row { grid-template-columns: 1fr 1fr; gap: 24px; } }
+.compare-box { background: #fff; border-radius: 14px; padding: 28px; border: 1.5px solid var(--cream-dark); text-align: center; transition: all 0.4s; }
+.compare-box.highlight { border-color: var(--accent); box-shadow: 0 8px 30px rgba(16,185,129,0.12); position: relative; }
+.compare-box.highlight::before { content: 'BEST VALUE'; position: absolute; top: 12px; right: 12px; font-size: 0.65rem; font-weight: 800; color: var(--accent); background: var(--green-100); padding: 4px 10px; border-radius: 100px; letter-spacing: 0.05em; }
+.compare-box:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(6,78,59,0.08); }
+.compare-box .label { font-size: 0.85rem; font-weight: 600; color: var(--green-600); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+.compare-box .price { font-size: 2rem; font-weight: 800; color: var(--green-900); margin-bottom: 4px; }
+.compare-box .price-strike { font-size: 1.4rem; font-weight: 700; color: var(--green-400); text-decoration: line-through; position: relative; display: inline-block; }
+.compare-box .price-strike::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: var(--green-400); transform: scaleX(0); transform-origin: left; animation: strikeLine 1.5s ease forwards 1s; }
+@keyframes strikeLine { to { transform: scaleX(1); } }
+.compare-box .detail { font-size: 0.85rem; color: var(--green-600); line-height: 1.5; }
+.compare-box .savings { display: inline-block; margin-top: 12px; padding: 6px 14px; background: var(--green-100); color: var(--green-700); border-radius: 100px; font-size: 0.8rem; font-weight: 700; }
+.compare-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 20px 0; color: var(--green-400); font-size: 0.85rem; font-weight: 600; }
+.compare-divider::before, .compare-divider::after { content: ''; flex: 1; height: 1px; background: var(--cream-dark); max-width: 80px; }
+.compare-route { text-align: center; font-size: 0.9rem; color: var(--green-600); margin-bottom: 24px; }
+.compare-route strong { color: var(--green-900); }
+
+/* Deals */
+.deals-grid { display: grid; gap: 20px; }
+@media (min-width: 768px) { .deals-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .deals-grid { grid-template-columns: repeat(3, 1fr); } }
+.deal-card { background: #fff; border-radius: 16px; padding: 28px; border: 1px solid var(--cream-dark); position: relative; overflow: hidden; transition: all 0.4s; }
+.deal-card[data-glow] { --glow-color: rgba(16,185,129,0.15); }
+.deal-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(6,78,59,0.1); }
+.deal-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--green-300)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.deal-card:hover::before { transform: scaleX(1); }
+.deal-tag { display: inline-block; padding: 4px 12px; background: var(--green-100); color: var(--green-700); border-radius: 100px; font-size: 0.75rem; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.03em; }
+.deal-route { font-size: 1.1rem; font-weight: 700; color: var(--green-900); margin-bottom: 8px; }
+.deal-aircraft { font-size: 0.85rem; color: var(--green-600); margin-bottom: 16px; }
+.deal-price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.deal-price .now { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+.deal-price .was { font-size: 1rem; color: var(--green-400); text-decoration: line-through; }
+.deal-save { font-size: 0.85rem; font-weight: 700; color: var(--green-700); margin-bottom: 16px; }
+.deal-date { font-size: 0.8rem; color: var(--green-500); }
+
+.deal-alert { background: var(--green-900); border-radius: 16px; padding: 40px; text-align: center; color: #fff; margin-top: 48px; }
+.deal-alert h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
+.deal-alert p { font-size: 0.95rem; color: var(--green-300); margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.deal-alert-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; }
+.deal-alert-form input { flex: 1; min-width: 200px; padding: 14px 16px; border-radius: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 0.95rem; }
+.deal-alert-form input::placeholder { color: rgba(255,255,255,0.5); }
+.deal-alert-form button { padding: 14px 24px; background: var(--accent); color: var(--green-900); border-radius: 10px; font-weight: 700; font-size: 0.95rem; transition: background 0.3s; }
+.deal-alert-form button:hover { background: var(--green-300); }
+
+/* Aircraft */
+.aircraft-section { background: #fff; }
+.aircraft-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .aircraft-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .aircraft-grid { grid-template-columns: repeat(4, 1fr); } }
+.aircraft-card { background: var(--cream); border-radius: 16px; padding: 32px; border: 1px solid var(--cream-dark); text-align: center; transition: all 0.4s; position: relative; overflow: hidden; }
+.aircraft-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(6,78,59,0.1); }
+.aircraft-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--green-300)); transform: scaleX(0); transition: transform 0.4s; }
+.aircraft-card:hover::after { transform: scaleX(1); }
+.aircraft-icon { width: 64px; height: 64px; margin: 0 auto 20px; color: var(--green-500); }
+.aircraft-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--green-900); margin-bottom: 6px; }
+.aircraft-card .price { font-size: 1.6rem; font-weight: 800; color: var(--green-800); margin-bottom: 4px; }
+.aircraft-card .price-unit { font-size: 0.8rem; color: var(--green-600); font-weight: 500; margin-bottom: 12px; }
+.aircraft-card .specs { font-size: 0.85rem; color: var(--green-600); line-height: 1.6; }
+
+/* Why us */
+.why-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 1024px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+.why-visual { position: relative; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+.why-visual svg { width: 100%; max-width: 480px; height: auto; }
+.why-content h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--green-900); line-height: 1.15; margin-bottom: 20px; }
+.why-content p { font-size: 1rem; color: var(--green-700); line-height: 1.8; margin-bottom: 16px; }
+.why-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; }
+.why-check { width: 28px; height: 28px; flex-shrink: 0; background: var(--green-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--green-800); }
+.why-item h4 { font-weight: 700; color: var(--green-900); font-size: 1rem; margin-bottom: 4px; }
+.why-item p { font-size: 0.9rem; color: var(--green-600); line-height: 1.6; margin: 0; }
+
+/* FAQ */
+.faq-section { background: #fff; }
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { border: 1px solid var(--cream-dark); border-radius: 12px; overflow: hidden; background: var(--cream); }
+.faq-trigger { width: 100%; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 600; font-size: 1rem; color: var(--green-900); background: none; cursor: pointer; }
+.faq-trigger svg { width: 20px; height: 20px; color: var(--green-500); transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
+.faq-item.open .faq-trigger svg { transform: rotate(180deg); }
+.faq-content { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.5s ease; }
+.faq-item.open .faq-content { padding-bottom: 20px; max-height: 400px; }
+.faq-content p { font-size: 0.95rem; color: var(--green-600); line-height: 1.7; }
+
+/* Footer */
+.footer { background: var(--green-900); color: var(--green-300); padding: 60px 0 32px; }
+.footer-grid { display: grid; gap: 40px; margin-bottom: 40px; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+.footer-brand { font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.footer-brand svg { width: 28px; height: 28px; }
+.footer-desc { font-size: 0.9rem; color: var(--green-400); line-height: 1.7; max-width: 320px; }
+.footer h4 { font-weight: 700; color: #fff; font-size: 0.95rem; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.9rem; color: var(--green-400); transition: color 0.3s; }
+.footer-links a:hover { color: #fff; }
+.footer-cta { display: inline-flex; margin-top: 16px; padding: 12px 24px; background: var(--green-800); color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: background 0.3s; }
+.footer-cta:hover { background: var(--green-700); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; text-align: center; }
+.footer-bottom p { font-size: 0.8rem; color: var(--green-500); line-height: 1.8; }
+.footer-bottom a { color: var(--green-400); text-decoration: underline; }
+
+.section-heading { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+.section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--green-900); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+.section-heading p { font-size: 1.05rem; color: var(--green-600); line-height: 1.7; }
+
+/* Savings counter animation */
+.savings-counter { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<div data-scroll-progress></div>
+
+<header data-sticky-header class="site-header">
+  <div class="pj1-container">
+    <a href="#" class="logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M4 20h24l-4-8H8l-4 8z" fill="#064E3B"/><path d="M8 20l-4 4v2h24v-2l-4-4" stroke="#064E3B" stroke-width="1.5" fill="none"/><circle cx="16" cy="10" r="2" fill="#10B981"/></svg>
+      Private Jet One
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#deals">Live Deals</a>
+      <a href="#aircraft">Aircraft</a>
+      <a href="#why">Why Us</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://privatejetone.vip/widget?utm_source=onewayprivatejet.com&utm_medium=emd" class="nav-cta" data-magnetic>Quote my one-way</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas class="hero-canvas" data-canvas="trails" data-canvas-color="16,185,129"></canvas>
+  <div class="pj1-container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge" data-scroll="fade-up" data-delay="100">
+          <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          One-Way Specialist
+        </div>
+        <h1 data-scroll="fade-up" data-delay="200" data-split="words">One-way private jet charter — no round trip required.</h1>
+        <p class="hero-sub" data-scroll="fade-up" data-delay="300">Fly one direction and pay smart. We match your one-way to live repositioning flights and empty legs so you don't cover a return you never use. Priced in minutes.</p>
+        <div data-scroll="fade-up" data-delay="400">
+          <a href="https://privatejetone.vip/widget?utm_source=onewayprivatejet.com&utm_medium=emd" class="hero-cta" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Quote my one-way
+          </a>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=onewayprivatejet.com&utm_medium=emd" class="hero-cta-secondary">See empty-leg deals</a>
+        </div>
+        <div class="hero-stats" data-scroll="fade-up" data-delay="500">
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="70" data-suffix="%" data-counter-duration="1500">0</div>
+            <div class="hero-stat-label">Potential Savings</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="5" data-suffix=" min" data-counter-duration="1200">0</div>
+            <div class="hero-stat-label">Avg. Quote Time</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num savings-counter" data-counter="1200" data-suffix="+" data-counter-duration="2000">0</div>
+            <div class="hero-stat-label">Monthly One-Ways</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" data-scroll="fade-left" data-delay="400">
+        <svg class="flight-path-svg" viewBox="0 0 500 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="flightGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#064E3B" stop-opacity="0.2"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.8"/></linearGradient>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#10B981"/></marker>
+          </defs>
+          <rect width="500" height="360" rx="20" fill="#D1FAE5" opacity="0.3"/>
+          <path class="flight-path-line" d="M 40 180 C 120 80, 200 80, 280 120 S 420 200, 460 180" fill="none" stroke="url(#flightGrad)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="40" cy="180" r="10" fill="#064E3B" opacity="0.8"/>
+          <circle cx="40" cy="180" r="20" fill="none" stroke="#064E3B" stroke-width="1" opacity="0.3" class="pulse-pin"/>
+          <text x="40" y="215" text-anchor="middle" font-size="11" fill="#064E3B" font-weight="700">TEB</text>
+          <circle cx="460" cy="180" r="10" fill="#10B981" opacity="0.8"/>
+          <circle cx="460" cy="180" r="20" fill="none" stroke="#10B981" stroke-width="1" opacity="0.3" class="pulse-pin" style="animation-delay:0.5s"/>
+          <text x="460" y="215" text-anchor="middle" font-size="11" fill="#064E3B" font-weight="700">PBI</text>
+          <g transform="translate(260, 110) rotate(15)">
+            <path d="M-12 0 L12 0 L8 4 L-8 4 Z" fill="#064E3B"/>
+            <path d="M-2 -6 L2 -6 L0 0 Z" fill="#064E3B"/>
+            <path d="M-8 4 L-10 10 L-6 10 L-4 4 Z" fill="#064E3B"/>
+            <path d="M8 4 L10 10 L6 10 L4 4 Z" fill="#064E3B"/>
+          </g>
+          <text x="250" y="95" text-anchor="middle" font-size="10" fill="#064E3B" opacity="0.6" font-weight="600">One-way</text>
+          <rect x="180" y="260" width="140" height="36" rx="18" fill="#fff" opacity="0.9"/>
+          <text x="250" y="283" text-anchor="middle" font-size="11" fill="#064E3B" font-weight="700">Save up to 70%</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="pj1-section compare-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Why one-way pricing works</h2>
+      <p>Standard one-way charters charge for the aircraft's return positioning. We eliminate that cost by matching your route to empty legs and repositioning flights.</p>
+    </div>
+    <div class="compare-card" data-scroll="scale-up" data-tilt>
+      <div class="compare-header">
+        <h3>One-way TEB → PBI (Super-Mid)</h3>
+        <p>Real market comparison — same aircraft class, same route</p>
+      </div>
+      <div class="compare-route">Route: <strong>Teterboro, NJ</strong> → <strong>Palm Beach, FL</strong> | Distance: ~1,020 nm</div>
+      <div class="compare-row">
+        <div class="compare-box">
+          <div class="label">Standard One-Way</div>
+          <div class="price-strike">$22,000</div>
+          <div class="detail">Includes return positioning cost<br>+ crew overnight + empty leg back</div>
+        </div>
+        <div class="compare-box highlight">
+          <div class="label">Matched Empty Leg</div>
+          <div class="price">$11,900</div>
+          <div class="detail">Aircraft already repositioning<br>Your route matches their empty leg</div>
+          <div class="savings">Save $10,100 (46%)</div>
+        </div>
+      </div>
+      <div class="compare-divider">or</div>
+      <div class="compare-row">
+        <div class="compare-box" style="max-width:100%;margin:0 auto;">
+          <div class="label">Smart One-Way (Our Approach)</div>
+          <div class="price">$14,500</div>
+          <div class="detail">We blend live empty-leg inventory with repositioning-optimized charter<br>No membership fees · Instant quote</div>
+          <div class="savings">Save $7,500 vs. standard (34%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="deals" class="pj1-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Live one-way & empty-leg deals</h2>
+      <p>These routes are actively available or in high-probability repositioning windows. Prices change fast — request a hold to lock your rate.</p>
+    </div>
+    <div class="deals-grid" data-scroll="fade-up" data-stagger="80">
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Empty Leg</div>
+        <div class="deal-route">VNY → LAS</div>
+        <div class="deal-aircraft">Light Jet · Citation CJ3</div>
+        <div class="deal-price"><span class="now">$4,900</span><span class="was">$9,200</span></div>
+        <div class="deal-save">Save $4,300 (47%)</div>
+        <div class="deal-date">Jun 15, 2026 · Depart 10:00 AM</div>
+      </div>
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Repositioning</div>
+        <div class="deal-route">TEB → PBI</div>
+        <div class="deal-aircraft">Super-Mid · Challenger 350</div>
+        <div class="deal-price"><span class="now">$11,900</span><span class="was">$22,000</span></div>
+        <div class="deal-save">Save $10,100 (46%)</div>
+        <div class="deal-date">Jun 16, 2026 · Depart 2:00 PM</div>
+      </div>
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Empty Leg</div>
+        <div class="deal-route">MIA → TEB</div>
+        <div class="deal-aircraft">Midsize · Gulfstream G150</div>
+        <div class="deal-price"><span class="now">$7,400</span><span class="was">$14,500</span></div>
+        <div class="deal-save">Save $7,100 (49%)</div>
+        <div class="deal-date">Jun 17, 2026 · Depart 9:00 AM</div>
+      </div>
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Repositioning</div>
+        <div class="deal-route">BOS → VNY</div>
+        <div class="deal-aircraft">Heavy · Gulfstream G450</div>
+        <div class="deal-price"><span class="now">$19,500</span><span class="was">$38,000</span></div>
+        <div class="deal-save">Save $18,500 (49%)</div>
+        <div class="deal-date">Jun 18, 2026 · Depart 11:00 AM</div>
+      </div>
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Empty Leg</div>
+        <div class="deal-route">DAL → ASE</div>
+        <div class="deal-aircraft">Light Jet · Phenom 300</div>
+        <div class="deal-price"><span class="now">$5,200</span><span class="was">$10,400</span></div>
+        <div class="deal-save">Save $5,200 (50%)</div>
+        <div class="deal-date">Jun 19, 2026 · Depart 8:00 AM</div>
+      </div>
+      <div class="deal-card" data-tilt data-glow>
+        <div class="deal-tag">Repositioning</div>
+        <div class="deal-route">LGB → SFO</div>
+        <div class="deal-aircraft">Super-Mid · Gulfstream G280</div>
+        <div class="deal-price"><span class="now">$8,900</span><span class="was">$16,500</span></div>
+        <div class="deal-save">Save $7,600 (46%)</div>
+        <div class="deal-date">Jun 20, 2026 · Depart 3:00 PM</div>
+      </div>
+    </div>
+    <div class="deal-alert" data-scroll="fade-up">
+      <h3>Get one-way deal alerts</h3>
+      <p>Enter your preferred routes and we'll notify you when empty-leg or repositioning deals match your one-way needs.</p>
+      <div class="deal-alert-form">
+        <input type="email" placeholder="Your email address" aria-label="Email address">
+        <button type="button">Subscribe to alerts</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aircraft" class="pj1-section aircraft-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>One-way-friendly aircraft</h2>
+      <p>All aircraft categories work for one-way trips. The best match depends on your passenger count, distance, and how flexible your dates are.</p>
+    </div>
+    <div class="aircraft-grid" data-scroll="fade-up" data-stagger="100">
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 40h48l-6-16H14l-6 16z"/><path d="M16 40l-4 8v2h40v-2l-4-8"/><circle cx="32" cy="22" r="3"/></svg>
+        <h3>Light Jet</h3>
+        <div class="price">$3,900</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">4–6 passengers<br>2,000 nm range<br>Best for short one-ways</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 38h52l-5-14H11l-5 14z"/><path d="M14 38l-3 7v2h42v-2l-3-7"/><circle cx="32" cy="20" r="3.5"/></svg>
+        <h3>Midsize Jet</h3>
+        <div class="price">$5,800</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">6–8 passengers<br>2,800 nm range<br>Popular for coast-to-coast</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 36h56l-5-12H9l-5 12z"/><path d="M12 36l-3 8v2h46v-2l-3-8"/><circle cx="32" cy="18" r="4"/></svg>
+        <h3>Super-Mid Jet</h3>
+        <div class="price">$7,500</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">8–10 passengers<br>3,500 nm range<br>Great empty-leg value</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 34h60l-5-10H7l-5 10z"/><path d="M10 34l-3 9v2h50v-2l-3-9"/><circle cx="32" cy="16" r="4.5"/></svg>
+        <h3>Heavy Jet</h3>
+        <div class="price">$11,500</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">10–16 passengers<br>6,000+ nm range<br>Transcontinental one-ways</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="pj1-section">
+  <div class="pj1-container">
+    <div class="why-grid">
+      <div class="why-visual" data-scroll="fade-right">
+        <svg viewBox="0 0 480 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="400" rx="20" fill="#D1FAE5" opacity="0.4"/>
+          <rect x="60" y="80" width="360" height="60" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="2"/>
+          <text x="80" y="118" font-size="14" fill="#064E3B" font-weight="700">Your one-way request</text>
+          <path d="M240 140 L240 180" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="60" y="200" width="160" height="80" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="2"/>
+          <text x="80" y="230" font-size="11" fill="#064E3B" font-weight="600">Empty leg match</text>
+          <text x="80" y="250" font-size="10" fill="#059669">Save 40–70%</text>
+          <rect x="260" y="200" width="160" height="80" rx="12" fill="#fff" stroke="#A7F3D0" stroke-width="2"/>
+          <text x="280" y="230" font-size="11" fill="#064E3B" font-weight="600">Repositioning match</text>
+          <text x="280" y="250" font-size="10" fill="#059669">Save 25–45%</text>
+          <path d="M140 280 L140 310" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M340 280 L340 310" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="120" y="310" width="240" height="50" rx="12" fill="#064E3B"/>
+          <text x="240" y="340" text-anchor="middle" font-size="13" fill="#fff" font-weight="700">Smart-blended quote</text>
+          <circle cx="440" cy="60" r="16" fill="#10B981" opacity="0.2"/>
+          <text x="440" y="65" text-anchor="middle" font-size="10" fill="#064E3B" font-weight="800">70%</text>
+        </svg>
+      </div>
+      <div class="why-content" data-scroll="fade-up">
+        <h2>Why book one-way with us</h2>
+        <p>Most brokers treat one-way trips like round trips. We built our platform to match one-way demand to live empty-leg and repositioning supply — cutting the cost of a return you never take.</p>
+        <p>Our algorithm checks hundreds of aircraft positions daily and alerts you when your route aligns with a repositioning flight. No jet card. No membership. Just the trip you need.</p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>Live empty-leg matching</h4>
+              <p>We scan active empty-leg inventory and match your route to aircraft that need to reposition anyway.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>Transparent pricing</h4>
+              <p>We show you the standard rate, the matched rate, and exactly what you're saving — no hidden fees.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>Deal alerts</h4>
+              <p>Subscribe to your favorite routes and get notified the moment a one-way or empty-leg deal becomes available.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>No repositioning surprise</h4>
+              <p>If no empty leg exists, we optimize the repositioning cost instead of charging you the full round-trip rate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="pj1-section faq-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Frequently asked questions</h2>
+      <p>Everything you need to know about booking a one-way private jet.</p>
+    </div>
+    <div class="faq-list" data-accordion data-scroll="fade-up" data-stagger="80">
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          What is an empty-leg flight?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>An empty leg is a flight an aircraft must make without passengers to return to its home base or reposition for the next charter. Because the operator would fly empty anyway, they offer these legs at a significant discount — often 40–70% off standard charter rates.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Can I book a true one-way without paying for the return?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Yes, but it depends on aircraft availability. If an empty leg or repositioning flight matches your route, you pay only for the one-way. If no match exists, we optimize the repositioning cost rather than charging the full round-trip rate. We always quote transparently.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          How much can I save on a one-way private jet?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Savings vary by route and timing. Empty-leg one-ways typically save 40–70% versus standard charter. Repositioning-optimized one-ways save 25–45%. The more flexible you are on departure time, the higher your potential savings.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Are empty-leg flights safe?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Absolutely. Empty-leg flights are operated by the same FAA Part 135 certified operators and crews as full-price charters. The aircraft, pilots, and maintenance standards are identical. The only difference is the price.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          What if my empty leg is cancelled?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>If the original charter that triggered the empty leg changes, the empty leg may be cancelled. We monitor this closely and will immediately offer alternatives — either another empty leg or a repositioning-optimized charter at the best available rate. Your deposit is fully refundable if we cannot provide a suitable replacement.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="pj1-container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 20h24l-4-8H8l-4 8z" fill="#fff"/><path d="M8 20l-4 4v2h24v-2l-4-4" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="16" cy="10" r="2" fill="#34D399"/></svg>
+          Private Jet One
+        </div>
+        <p class="footer-desc">On-demand private jet charter and empty-leg marketplace. Instant quotes, no membership required.</p>
+        <a href="https://privatejetone.vip/widget?utm_source=onewayprivatejet.com&utm_medium=emd" class="footer-cta">Quote my one-way</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#how">How It Works</a>
+          <a href="#deals">Live Deals</a>
+          <a href="#aircraft">Aircraft</a>
+          <a href="#why">Why Us</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Private Jet One is an air charter broker. Private Jet One does not own or operate aircraft. All flights are operated by Part 135 certified direct air carriers that meet FAA safety standards and carry the required insurance. Private Jet One acts as an agent for the charter client.<br>© <span id="year"></span> Private Jet One. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+const Ease = {
+  linear: t=>t, easeOutQuad: t=>t*(2-t), easeOutCubic: t=>1+(--t)*t*t,
+  easeOutQuart: t=>1-(--t)*t*t*t, easeOutExpo: t=>t===1?1:1-Math.pow(2,-10*t),
+  easeOutBack: t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)},
+  easeInOutCubic: t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  easeInOutExpo: t=>t===0?0:t===1?1:t<0.5?Math.pow(2,20*t-10)/2:(2-Math.pow(2,-20*t+10))/2,
+  easeInOutBack: t=>{const c1=1.70158,c2=c1*1.525;return t<0.5?(Math.pow(2*t,2)*((c2+1)*2*t-c2))/2:(Math.pow(2*t-2,2)*((c2+1)*(t*2-2)+c2)+2)/2}
+};
+function $(sel,ctx){return Array.from((ctx||document).querySelectorAll(sel));}
+function prefersReducedMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+
+function animate({duration=1000,easing='easeOutQuart',from,to,onUpdate,onComplete,delay=0}){
+  if(prefersReducedMotion()){onUpdate(to);onComplete&&onComplete();return;}
+  const easeFn=Ease[easing]||Ease.easeOutQuart;
+  const startTime=performance.now()+delay;
+  let rafId;
+  function tick(now){
+    if(now<startTime){rafId=requestAnimationFrame(tick);return;}
+    const elapsed=now-startTime;
+    const progress=Math.min(elapsed/duration,1);
+    const eased=easeFn(progress);
+    const value=from+(to-from)*eased;
+    onUpdate(value);
+    if(progress<1){rafId=requestAnimationFrame(tick);}
+    else{onComplete&&onComplete();}
+  }
+  rafId=requestAnimationFrame(tick);
+}
+
+function initScrollTriggers(){
+  const elements=$('[data-scroll]');
+  if(!elements.length)return;
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el=entry.target;
+        const delay=parseInt(el.dataset.delay||'0',10);
+        const duration=parseInt(el.dataset.duration||'800',10);
+        const easing=el.dataset.easing||'easeOutCubic';
+        const stagger=parseInt(el.dataset.stagger||'0',10);
+        setTimeout(()=>{
+          el.classList.add('pj1-revealed');
+          el.style.transition=`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}`;
+          el.style.opacity='1';el.style.transform='none';
+          if(stagger&&el.children.length){
+            Array.from(el.children).forEach((child,i)=>{child.style.transitionDelay=`${i*stagger}ms`;});}
+        },delay);
+        observer.unobserve(el);
+      }
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+  elements.forEach(el=>{
+    const type=el.dataset.scroll||'fade-up';
+    el.classList.add('pj1-hidden',`pj1-scroll-${type}`);
+    el.style.opacity='0';
+    switch(type){
+      case 'fade-up':el.style.transform='translateY(40px)';break;
+      case 'fade-down':el.style.transform='translateY(-40px)';break;
+      case 'fade-left':el.style.transform='translateX(-40px)';break;
+      case 'fade-right':el.style.transform='translateX(40px)';break;
+      case 'scale-up':el.style.transform='scale(0.85)';break;
+      case 'scale-down':el.style.transform='scale(1.15)';break;
+      case 'rotate-in':el.style.transform='rotate(-5deg) scale(0.9)';break;
+      case 'clip-reveal':el.style.clipPath='inset(100% 0 0 0)';break;
+      case 'blur-in':el.style.filter='blur(20px)';break;
+      default:el.style.transform='translateY(30px)';
+    }
+    observer.observe(el);
+  });
+}
+
+function initCounters(){
+  $('[data-counter]').forEach(el=>{
+    const target=parseFloat(el.dataset.counter)||0;
+    const prefix=el.dataset.prefix||'';
+    const suffix=el.dataset.suffix||'';
+    const decimals=parseInt(el.dataset.decimals||'0',10);
+    const duration=parseInt(el.dataset.counterDuration||'2000',10);
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          animate({from:0,to:target,duration,easing:'easeOutExpo',
+            onUpdate:v=>{el.textContent=prefix+v.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suffix;}});
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:0.5});
+    obs.observe(el);
+  });
+}
+
+function initCanvasEffects(){
+  $('[data-canvas]').forEach(canvas=>{
+    const type=canvas.dataset.canvas;
+    const color=canvas.dataset.canvasColor||'255,255,255';
+    if(type==='trails'){
+      const ctx=canvas.getContext('2d');
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+      const trails=Array.from({length:5},()=>({
+        points:[],x:Math.random()*w,y:Math.random()*h,
+        vx:(Math.random()-0.5)*2,vy:(Math.random()-0.5)*0.5
+      }));
+      let rafId;
+      function draw(){
+        ctx.fillStyle='rgba(245,240,232,0.05)';
+        ctx.fillRect(0,0,w,h);
+        trails.forEach(t=>{
+          t.x+=t.vx;t.y+=t.vy;
+          if(t.x<0||t.x>w)t.vx*=-1;
+          if(t.y<0||t.y>h)t.vy*=-1;
+          t.points.push({x:t.x,y:t.y});
+          if(t.points.length>80)t.points.shift();
+          ctx.beginPath();
+          t.points.forEach((p,i)=>{if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+          ctx.strokeStyle=`rgba(${color},0.4)`;
+          ctx.lineWidth=1.5;
+          ctx.stroke();
+        });
+        rafId=requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  });
+}
+
+function initSmoothScroll(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const targetId=a.getAttribute('href');
+      if(targetId==='#')return;
+      const targetEl=document.querySelector(targetId);
+      if(targetEl){e.preventDefault();targetEl.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+}
+
+function initHoverEffects(){
+  $('[data-magnetic]').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      const rect=btn.getBoundingClientRect();
+      const x=e.clientX-rect.left-rect.width/2;
+      const y=e.clientY-rect.top-rect.height/2;
+      btn.style.transform=`translate(${x*0.3}px,${y*0.3}px)`;
+    });
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.transition='transform 0.4s ease';});
+    btn.addEventListener('mouseenter',()=>{btn.style.transition='none';});
+  });
+  $('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const rect=card.getBoundingClientRect();
+      const x=(e.clientX-rect.left)/rect.width-0.5;
+      const y=(e.clientY-rect.top)/rect.height-0.5;
+      card.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='perspective(1000px) rotateY(0) rotateX(0)';card.style.transition='transform 0.5s ease';});
+  });
+  $('[data-glow]').forEach(el=>{
+    el.style.position='relative';el.style.overflow='hidden';
+    const glow=document.createElement('div');
+    glow.style.cssText='position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, var(--glow-color, rgba(255,255,255,0.15)) 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s;z-index:0;';
+    el.appendChild(glow);
+    el.addEventListener('mousemove',e=>{
+      const rect=el.getBoundingClientRect();
+      glow.style.left=(e.clientX-rect.left)+'px';
+      glow.style.top=(e.clientY-rect.top)+'px';
+      glow.style.opacity='1';
+    });
+    el.addEventListener('mouseleave',()=>{glow.style.opacity='0';});
+  });
+}
+
+function initStickyHeader(){
+  const header=document.querySelector('[data-sticky-header]');
+  if(!header)return;
+  let lastScroll=0;
+  window.addEventListener('scroll',()=>{
+    const current=window.scrollY;
+    if(current>100){header.classList.add('pj1-header-scrolled');header.style.transform=current>lastScroll?'translateY(-100%)':'translateY(0)';}
+    else{header.classList.remove('pj1-header-scrolled');header.style.transform='translateY(0)';}
+    lastScroll=current;
+  },{passive:true});
+}
+
+function initAccordion(){
+  $('[data-accordion]').forEach(group=>{
+    const items=Array.from(group.children);
+    items.forEach(item=>{
+      const trigger=item.querySelector('[data-accordion-trigger]')||item.firstElementChild;
+      const content=item.querySelector('[data-accordion-content]')||item.children[1];
+      if(!content)return;
+      content.style.maxHeight='0';content.style.overflow='hidden';content.style.transition='max-height 0.5s ease';
+      trigger.addEventListener('click',()=>{
+        const isOpen=item.classList.contains('open');
+        items.forEach(i=>{
+          i.classList.remove('open');
+          const c=i.querySelector('[data-accordion-content]')||i.children[1];
+          if(c)c.style.maxHeight='0';
+        });
+        if(!isOpen){item.classList.add('open');content.style.maxHeight=content.scrollHeight+'px';}
+      });
+    });
+  });
+}
+
+function initScrollProgress(){
+  const bar=document.querySelector('[data-scroll-progress]');
+  if(!bar)return;
+  window.addEventListener('scroll',()=>{
+    const scrolled=window.scrollY;
+    const total=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=(scrolled/total)*100;
+    bar.style.width=pct+'%';
+  },{passive:true});
+}
+
+function initSplitText(){
+  $('[data-split]').forEach(el=>{
+    const mode=el.dataset.split;
+    const text=el.textContent;
+    el.innerHTML='';el.style.overflow='hidden';
+    if(mode==='words'){
+      text.split(' ').forEach((word,i)=>{
+        const span=document.createElement('span');span.style.display='inline-block';span.style.overflow='hidden';span.style.marginRight='0.3em';
+        const inner=document.createElement('span');inner.textContent=word;inner.style.display='inline-block';inner.style.opacity='0';inner.style.transform='translateY(110%)';
+        inner.style.transition=`opacity 0.7s ease ${i*0.08}s, transform 0.7s ease ${i*0.08}s`;
+        span.appendChild(inner);el.appendChild(span);
+      });
+    } else if(mode==='chars'){
+      text.split('').forEach((char,i)=>{
+        const span=document.createElement('span');span.textContent=char===' '?'\u00A0':char;
+        span.style.display='inline-block';span.style.opacity='0';span.style.transform='translateY(100%)';
+        span.style.transition=`opacity 0.6s ease ${i*0.03}s, transform 0.6s ease ${i*0.03}s`;span.className='pj1-split-char';
+        el.appendChild(span);
+      });
+    }
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          el.querySelectorAll('span span, .pj1-split-char').forEach(s=>{s.style.opacity='1';s.style.transform='translateY(0)';});
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:0.2});
+    obs.observe(el);
+  });
+}
+
+function init(){
+  initScrollTriggers();
+  initSplitText();
+  initCounters();
+  initCanvasEffects();
+  initSmoothScroll();
+  initHoverEffects();
+  initStickyHeader();
+  initAccordion();
+  initScrollProgress();
+  document.body.style.opacity='1';
+  document.getElementById('year').textContent=new Date().getFullYear();
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jet Card vs Charter — Cost, Fees & Breakeven Compared (2026)</title>
+  <meta name="description" content="Jet card or on-demand charter? Compare upfront cost, hourly rates, hidden fees and the flight-hours breakeven. See which saves you money — get an instant charter quote.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== PJ1 RESET ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { min-height: 100vh; line-height: 1.5; text-rendering: optimizeLegibility; font-family: 'Plus Jakarta Sans', sans-serif; }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; }
+    input, button, textarea, select { font: inherit; color: inherit; }
+    p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+    ul, ol { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; cursor: pointer; }
+
+    /* ===== PJ1 ANIMATION BASE ===== */
+    [data-scroll] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    [data-scroll].pj1-visible { opacity: 1; transform: translateY(0); }
+    [data-scroll="scale"] { opacity: 0; transform: scale(0.95) translateY(24px); }
+    [data-scroll="scale"].pj1-visible { opacity: 1; transform: scale(1) translateY(0); }
+    [data-scroll="fade"] { opacity: 0; transform: none; }
+    [data-scroll="fade"].pj1-visible { opacity: 1; }
+    [data-scroll="left"] { opacity: 0; transform: translateX(-40px); }
+    [data-scroll="left"].pj1-visible { opacity: 1; transform: translateX(0); }
+    [data-scroll="right"] { opacity: 0; transform: translateX(40px); }
+    [data-scroll="right"].pj1-visible { opacity: 1; transform: translateX(0); }
+    [data-scroll-delay="1"] { transition-delay: 0.1s; }
+    [data-scroll-delay="2"] { transition-delay: 0.2s; }
+    [data-scroll-delay="3"] { transition-delay: 0.3s; }
+    [data-scroll-delay="4"] { transition-delay: 0.4s; }
+    [data-scroll-delay="5"] { transition-delay: 0.5s; }
+    [data-scroll-delay="6"] { transition-delay: 0.6s; }
+    [data-stagger-child] { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    [data-stagger-child].pj1-visible { opacity: 1; transform: translateY(0); }
+
+    [data-sticky-header] { transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+    [data-sticky-header].pj1-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+
+    [data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 101; width: 0%; transition: width 0.1s linear; background: #166534; }
+
+    [data-marquee] { overflow: hidden; white-space: nowrap; }
+
+    [data-accordion-item].pj1-open [data-accordion-icon] { transform: rotate(180deg); }
+    [data-accordion-icon] { transition: transform 0.3s ease; }
+
+    [data-tilt] { will-change: transform; }
+    .pj1-glow { position: absolute; pointer-events: none; transition: opacity 0.3s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      [data-scroll] { opacity: 1; transform: none; }
+    }
+
+    /* ===== CUSTOM THEME ===== */
+    :root {
+      --bg: #F5F0E8;
+      --bg-2: #EDE6D8;
+      --accent: #166534;
+      --accent-light: #22C55E;
+      --text: #1a1a1a;
+      --text-muted: #5c5c5c;
+      --text-light: #8a8a8a;
+      --card: #ffffff;
+      --card-border: rgba(0,0,0,0.06);
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+
+    body { background: var(--bg); color: var(--text); }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .container { padding: 0 40px; } }
+
+    /* Header */
+    .header { padding: 16px 0; position: relative; z-index: 100; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 1.25rem; color: var(--accent); letter-spacing: -0.5px; }
+    .header-cta { display: none; }
+    @media (min-width: 640px) {
+      .header-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: #fff; padding: 10px 20px; border-radius: 100px; font-weight: 600; font-size: 0.875rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+      .header-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(22,101,52,0.3); }
+    }
+
+    /* Hero */
+    .hero { position: relative; padding: 80px 0 100px; overflow: hidden; }
+    .hero-canvas { position: absolute; inset: 0; z-index: 0; }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .hero-label { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); background: rgba(22,101,52,0.08); padding: 6px 14px; border-radius: 100px; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 24px; color: var(--text); }
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-muted); line-height: 1.6; max-width: 600px; margin-bottom: 36px; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22,101,52,0.35); }
+    .hero-cta svg { width: 18px; height: 18px; }
+
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 48px; }
+    @media (min-width: 640px) { .hero-stats { grid-template-columns: repeat(3, 1fr); } }
+    .hero-stat { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-sm); padding: 20px; }
+    .hero-stat-value { font-size: 1.75rem; font-weight: 800; color: var(--accent); line-height: 1; }
+    .hero-stat-label { font-size: 0.75rem; color: var(--text-light); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    /* Section base */
+    .section { padding: 72px 0; }
+    @media (min-width: 768px) { .section { padding: 100px 0; } }
+    .section-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .section-sub { font-size: 1.125rem; color: var(--text-muted); line-height: 1.6; max-width: 640px; margin-bottom: 48px; }
+    .section-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); background: rgba(22,101,52,0.08); padding: 5px 12px; border-radius: 100px; margin-bottom: 16px; }
+
+    /* Comparison Table */
+    .compare-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    .compare-table th, .compare-table td { padding: 18px 20px; text-align: left; }
+    .compare-table thead th { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); border-bottom: 2px solid var(--card-border); }
+    .compare-table thead th:nth-child(2) { color: var(--accent); }
+    .compare-table thead th:nth-child(3) { color: var(--text-muted); }
+    .compare-table tbody tr { transition: background 0.2s ease; }
+    .compare-table tbody tr:hover { background: rgba(22,101,52,0.03); }
+    .compare-table tbody td { border-bottom: 1px solid var(--card-border); font-size: 0.95rem; }
+    .compare-table tbody td:first-child { font-weight: 600; color: var(--text); }
+    .compare-table tbody td:nth-child(2) { font-weight: 700; color: var(--accent); }
+    .compare-table tbody td:nth-child(3) { color: var(--text-muted); }
+    .compare-table .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 100px; margin-left: 8px; }
+    .tag-green { background: rgba(22,101,52,0.1); color: var(--accent); }
+    .tag-neutral { background: rgba(0,0,0,0.05); color: var(--text-muted); }
+    .compare-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+
+    /* Breakeven */
+    .breakeven-grid { display: grid; gap: 24px; }
+    @media (min-width: 768px) { .breakeven-grid { grid-template-columns: 1fr 1fr; } }
+    .breakeven-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .breakeven-card .card-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-light); margin-bottom: 12px; }
+    .breakeven-card .card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+    .breakeven-card.green { border-color: rgba(22,101,52,0.15); }
+    .breakeven-card.green .card-title { color: var(--accent); }
+    .breakeven-math { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+    .math-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--card-border); font-size: 0.95rem; }
+    .math-row .val { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .math-row.total { border-bottom: none; border-top: 2px solid var(--text); padding-top: 14px; margin-top: 4px; }
+    .math-row.total .val { font-size: 1.15rem; color: var(--accent); }
+    .math-note { font-size: 0.8rem; color: var(--text-light); font-style: italic; margin-top: 12px; }
+    .breakeven-result { background: var(--accent); color: #fff; border-radius: var(--radius); padding: 28px; text-align: center; margin-top: 24px; }
+    .breakeven-result .result-num { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+    .breakeven-result .result-label { font-size: 0.875rem; opacity: 0.9; margin-top: 8px; }
+
+    /* Decision Cards */
+    .cards-grid { display: grid; gap: 20px; }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+    .decision-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); transition: box-shadow 0.3s ease; position: relative; overflow: hidden; }
+    .decision-card:hover { box-shadow: var(--shadow-lg); }
+    .decision-card .card-icon { width: 48px; height: 48px; border-radius: 12px; background: rgba(22,101,52,0.08); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: var(--accent); }
+    .decision-card .card-icon svg { width: 24px; height: 24px; }
+    .decision-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .decision-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* Lead Capture */
+    .lead-form { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 36px 32px; box-shadow: var(--shadow-lg); max-width: 640px; margin: 0 auto; }
+    .form-grid { display: grid; gap: 16px; }
+    @media (min-width: 640px) { .form-grid { grid-template-columns: 1fr 1fr; } }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .form-field input, .form-field select { padding: 12px 16px; border: 1px solid var(--card-border); border-radius: var(--radius-sm); background: var(--bg); font-size: 0.95rem; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .form-field input:focus, .form-field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(22,101,52,0.1); }
+    .form-submit { width: 100%; margin-top: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--accent); color: #fff; padding: 16px 32px; border-radius: 100px; font-weight: 700; font-size: 1rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(22,101,52,0.35); }
+    .form-privacy { text-align: center; font-size: 0.75rem; color: var(--text-light); margin-top: 16px; }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius-sm); margin-bottom: 12px; overflow: hidden; }
+    .faq-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 24px; font-size: 1rem; font-weight: 600; text-align: left; color: var(--text); }
+    .faq-trigger svg { width: 20px; height: 20px; color: var(--text-light); flex-shrink: 0; margin-left: 12px; }
+    .faq-content { padding: 0 24px; color: var(--text-muted); line-height: 1.7; font-size: 0.95rem; }
+    .faq-content p { margin-bottom: 16px; }
+
+    /* Footer */
+    .footer { background: var(--text); color: #a0a0a0; padding: 48px 0 32px; margin-top: 40px; }
+    .footer-inner { display: flex; flex-direction: column; gap: 24px; }
+    .footer-logo { font-weight: 800; font-size: 1.1rem; color: #fff; }
+    .footer-disclaimer { font-size: 0.8rem; line-height: 1.6; max-width: 720px; color: #888; }
+    .footer-bottom { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+    .footer-copyright { font-size: 0.8rem; color: #666; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { font-size: 0.8rem; color: #888; transition: color 0.2s ease; }
+    .footer-links a:hover { color: #fff; }
+
+    /* Marquee strip */
+    .marquee-strip { background: var(--accent); color: #fff; padding: 14px 0; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
+    .marquee-strip span { display: inline-flex; align-items: center; gap: 8px; margin: 0 24px; }
+    .marquee-strip span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); }
+
+    /* Aurora canvas override for green */
+    .hero-canvas canvas { opacity: 0.6; }
+  </style>
+</head>
+<body>
+  <!-- Scroll Progress -->
+  <div data-scroll-progress></div>
+
+  <!-- Header -->
+  <header data-sticky-header data-scroll-threshold="80" class="header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">Private Jet One</div>
+        <a href="https://privatejetone.vip/widget?utm_source=jetcardvscharter.com&utm_medium=emd" class="header-cta">
+          Get Instant Quote
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" data-canvas="aurora">
+    <div class="hero-canvas"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-label" data-scroll data-scroll-delay="1">2026 Decision Guide</div>
+        <h1 data-split="words">Jet Card vs On-Demand Charter: Which Actually Saves You Money?</h1>
+        <p class="hero-sub" data-scroll data-scroll-delay="2">A side-by-side on cost, commitment, flexibility and hidden fees — plus the flight-hours breakeven that tells you which one fits your year.</p>
+        <a href="https://privatejetone.vip/widget?utm_source=jetcardvscharter.com&utm_medium=emd" class="hero-cta" data-scroll data-scroll-delay="3" data-glow="rgba(22,101,52,0.15)">
+          Skip the deposit — get an on-demand quote in minutes
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+
+        <div class="hero-stats" data-scroll data-scroll-delay="4">
+          <div class="hero-stat" data-scroll data-scroll-delay="1">
+            <div class="hero-stat-value" data-counter="250" data-prefix="$" data-suffix="k+" data-duration="1800">$0k+</div>
+            <div class="hero-stat-label">Typical Jet Card Deposit</div>
+          </div>
+          <div class="hero-stat" data-scroll data-scroll-delay="2">
+            <div class="hero-stat-value" data-counter="50" data-suffix="+" data-duration="1500">0+</div>
+            <div class="hero-stat-label">Hours/Year to Break Even</div>
+          </div>
+          <div class="hero-stat" data-scroll data-scroll-delay="3">
+            <div class="hero-stat-value" data-counter="0" data-prefix="$" data-suffix="" data-duration="1000">$0</div>
+            <div class="hero-stat-label">On-Demand Upfront Cost</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip" data-marquee data-marquee-speed="0.8">
+    <span>No Membership Required</span>
+    <span>Instant Quotes</span>
+    <span>14 CFR Part 295 Broker</span>
+    <span>FAA Part 135 Operators</span>
+    <span>Transparent Pricing</span>
+    <span>No Peak-Day Blackouts</span>
+    <span>Aircraft Flexibility</span>
+    <span>No Capital Tied Up</span>
+  </div>
+
+  <!-- Comparison Table -->
+  <section class="section" id="comparison">
+    <div class="container">
+      <div class="section-badge" data-scroll>Head-to-Head</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1">Jet Card vs On-Demand Charter</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2">Every line below is a real cost or constraint you will hit. Hover any row for detail.</p>
+
+      <div class="compare-card" data-scroll="scale" data-scroll-delay="3">
+        <div style="overflow-x:auto;">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Jet Card</th>
+                <th>On-Demand Charter</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-scroll data-stagger-child>
+                <td>Upfront Cost</td>
+                <td>$100,000 – $300,000+ <span class="tag tag-green">Capital at risk</span></td>
+                <td>$0 <span class="tag tag-neutral">Pay per trip</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Hourly Rate</td>
+                <td>$9,000 – $13,000 / hr <span class="tag tag-green">Locked rate</span></td>
+                <td>Market rate — often competitive <span class="tag tag-neutral">Varies</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Peak / Blackout Days</td>
+                <td>Capped or surcharged <span class="tag tag-green">Limited</span></td>
+                <td>Always quotable <span class="tag tag-neutral">No blackout</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Aircraft Flexibility</td>
+                <td>One category only <span class="tag tag-green">Light / Midsize</span></td>
+                <td>Any class, any mission <span class="tag tag-neutral">Full fleet</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Capital Tied Up</td>
+                <td>Yes — your money, their balance sheet <span class="tag tag-green">Locked</span></td>
+                <td>No — pay as you fly <span class="tag tag-neutral">Free cash</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Expiry / Forfeiture Risk</td>
+                <td>Unused hours expire <span class="tag tag-green">Use it or lose it</span></td>
+                <td>None — zero commitment <span class="tag tag-neutral">No risk</span></td>
+              </tr>
+              <tr data-scroll data-stagger-child>
+                <td>Best For</td>
+                <td>50+ flight hours / year <span class="tag tag-green">Heavy flyers</span></td>
+                <td>&lt;50 flight hours / year <span class="tag tag-neutral">Most travelers</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Breakeven Explainer -->
+  <section class="section" style="background:var(--bg-2);" id="breakeven">
+    <div class="container">
+      <div class="section-badge" data-scroll>The Math</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1">The Flight-Hours Breakeven</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2">Here is a worked example for a typical light-jet card vs. brokered charter. The numbers change with aircraft size, but the logic holds.</p>
+
+      <div class="breakeven-grid" data-scroll data-scroll-delay="3">
+        <div class="breakeven-card green" data-tilt="12">
+          <div class="card-label">Jet Card</div>
+          <div class="card-title">25-Hour Light Jet Card</div>
+          <div class="breakeven-math">
+            <div class="math-row"><span>Upfront deposit</span><span class="val">$250,000</span></div>
+            <div class="math-row"><span>Locked hourly rate</span><span class="val">$10,000 / hr</span></div>
+            <div class="math-row"><span>Hours included</span><span class="val">25 hrs</span></div>
+            <div class="math-row"><span>Peak-day surcharge</span><span class="val">+10–30%</span></div>
+            <div class="math-row"><span>Expiry</span><span class="val">12–24 months</span></div>
+            <div class="math-row total"><span>Effective cost per hour</span><span class="val">$10,000+</span></div>
+          </div>
+          <div class="math-note">*Does not include positioning, fuel surcharges or taxi time billed as flight time on some programs.</div>
+        </div>
+
+        <div class="breakeven-card" data-tilt="12">
+          <div class="card-label">On-Demand Charter</div>
+          <div class="card-title">Brokered Light Jet</div>
+          <div class="breakeven-math">
+            <div class="math-row"><span>Upfront deposit</span><span class="val">$0</span></div>
+            <div class="math-row"><span>Market hourly rate</span><span class="val">$11,000 / hr</span></div>
+            <div class="math-row"><span>Hours flown</span><span class="val">25 hrs</span></div>
+            <div class="math-row"><span>Peak-day markup</span><span class="val">None</span></div>
+            <div class="math-row"><span>Expiry</span><span class="val">None</span></div>
+            <div class="math-row total"><span>Total out-of-pocket</span><span class="val">$275,000</span></div>
+          </div>
+          <div class="math-note">*You pay only for the trips you actually take. No forfeiture, no sunk cost, no capital at risk.</div>
+        </div>
+      </div>
+
+      <div class="breakeven-result" data-scroll data-scroll-delay="4">
+        <div class="result-num" data-counter="42" data-suffix=" hrs" data-duration="2000">0 hrs</div>
+        <div class="result-label">The crossover point where a jet card starts to beat on-demand charter<br>for a typical light-jet program (factoring in sunk capital and forfeiture risk).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- When a Jet Card Makes Sense -->
+  <section class="section" id="when-card">
+    <div class="container">
+      <div class="section-badge" data-scroll>When It Works</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1">When a Jet Card Does Make Sense</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2">We are not anti-card. We are anti-waste. If you check every box below, a card may be the right tool.</p>
+
+      <div class="cards-grid" data-scroll data-stagger="100">
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>You Fly 50+ Hours a Year</h3>
+          <p>At that volume the locked hourly rate and waived positioning can offset the upfront deposit and forfeiture risk.</p>
+        </div>
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3>One Aircraft Category Works</h3>
+          <p>You never need a turboprop for short hops or a large cabin for transcon. Every mission fits the same jet class.</p>
+        </div>
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Predictable Schedule</h3>
+          <p>You know your calendar 6–12 months out. You will burn the hours before expiry. No surprise cancellations that shift demand.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Broker Without Lock-In -->
+  <section class="section" style="background:var(--bg-2);" id="broker">
+    <div class="container">
+      <div class="section-badge" data-scroll>The Alternative</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1">Why a Broker Gives Card-Like Service Without Lock-In</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2">A good broker does everything a card program promises — and removes the things you hate.</p>
+
+      <div class="cards-grid" data-scroll data-stagger="100">
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+          </div>
+          <h3>No Capital at Risk</h3>
+          <p>Your cash stays in your account. You earn interest on it. You never worry about a provider's solvency or unused balances.</p>
+        </div>
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="m19 12-4-4"/><path d="m19 12-4 4"/></svg>
+          </div>
+          <h3>Right Aircraft, Every Time</h3>
+          <p>Light jet for Denver. Super-mid for London. Turboprop for the short hop to the vineyard. The fleet is the entire charter market.</p>
+        </div>
+        <div class="decision-card" data-stagger-child data-tilt="10" data-glow="rgba(22,101,52,0.08)">
+          <div class="card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Your Broker Is Your Advocate</h3>
+          <p>When a card program has a problem, you talk to a call center. When a broker has a problem, they move heaven and earth — because they answer to you, not a corporate policy manual.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead Capture -->
+  <section class="section" id="quote">
+    <div class="container">
+      <div class="section-badge" data-scroll>Get Pricing</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1" style="text-align:center;">See Your On-Demand Numbers</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2" style="text-align:center; margin-left:auto; margin-right:auto;">Tell us your typical route and yearly hours. We will run the breakeven for your specific mission and send a no-obligation quote.</p>
+
+      <div class="lead-form" data-scroll="scale" data-scroll-delay="3">
+        <form onsubmit="event.preventDefault(); alert('Thank you. A charter advisor will contact you within 15 minutes.');">
+          <div class="form-grid">
+            <div class="form-field">
+              <label>First Name</label>
+              <input type="text" placeholder="John" required>
+            </div>
+            <div class="form-field">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith" required>
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" placeholder="john@company.com" required>
+            </div>
+            <div class="form-field">
+              <label>Phone</label>
+              <input type="tel" placeholder="(555) 000-0000">
+            </div>
+            <div class="form-field" style="grid-column:1/-1;">
+              <label>Typical Route</label>
+              <input type="text" placeholder="e.g. Teterboro, NJ → Miami, FL" required>
+            </div>
+            <div class="form-field" style="grid-column:1/-1;">
+              <label>Estimated Hours per Year</label>
+              <select required>
+                <option value="">Select range</option>
+                <option value="under-25">Under 25 hours</option>
+                <option value="25-50">25 – 50 hours</option>
+                <option value="50-75">50 – 75 hours</option>
+                <option value="75-100">75 – 100 hours</option>
+                <option value="100-plus">100+ hours</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Get My Breakeven & Quote</button>
+          <p class="form-privacy">No spam. No card required. Reply STOP anytime. We are a 14 CFR Part 295 broker.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background:var(--bg-2);" id="faq">
+    <div class="container">
+      <div class="section-badge" data-scroll>FAQ</div>
+      <h2 class="section-title" data-scroll data-scroll-delay="1" style="text-align:center;">Common Questions</h2>
+      <p class="section-sub" data-scroll data-scroll-delay="2" style="text-align:center; margin-left:auto; margin-right:auto;">Straight answers on jet cards, charter brokers, and how to choose.</p>
+
+      <div class="faq-list" data-scroll data-scroll-delay="3" data-accordion="single">
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            What happens to unused jet card hours?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>Most jet card programs expire unused hours after 12–24 months. Some allow rollover for a fee; others do not. That means if your schedule changes — a new CEO, a moved headquarters, a health event — you can forfeit five or six figures. On-demand charter has zero expiry because you pay only when you fly.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            Is a jet card tax-deductible for business?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>Business use of a jet card may be deductible, but the upfront deposit is a prepaid expense, not an immediate deduction. You amortize the cost as you fly. On-demand charter invoices are deductible in the year incurred. Talk to your CPA about timing and documentation — we are not tax advisors.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            Can I get the same aircraft quality on-demand?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>Yes. A broker sources from the same FAA Part 135 operators that supply card programs. The difference is choice: you can pick the exact tail number, the exact interior, the exact year. You are not limited to the card fleet. Every flight is operated by a licensed carrier with full insurance and ARGUS or Wyvern ratings on request.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            How fast can a broker really arrange a flight?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>For common routes in the U.S., 2–4 hours is standard for departure. For remote locations or specific aircraft requests, 6–24 hours. If you need guaranteed 2-hour response at 3 a.m. on Christmas, a card with a dedicated fleet may win. For 95% of trips, a broker is faster than you think.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            Do brokers mark up the price?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>Brokers are compensated by the operator, by the client, or by a blend of both. Reputable brokers disclose their fee structure upfront. At Private Jet One, we quote all-in pricing: flight cost, taxes, landing fees, catering, and our management fee. No hidden charges. You see the number before you say yes.</p>
+            </div>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            What if my needs change mid-year?
+            <svg data-accordion-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div data-accordion-content>
+            <div class="faq-content">
+              <p>With a jet card, you are committed. You can sometimes downgrade or transfer hours for a fee, but the capital is sunk. With on-demand charter, you simply change the route, the aircraft, or the date. You pay nothing for trips you do not take. Flexibility is the single biggest reason executives under 50 hours choose charter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">Private Jet One</div>
+        <p class="footer-disclaimer">Private Jet One is an air charter broker under 14 CFR Part 295, not a direct air carrier. All flights are operated by FAA-licensed Part 135 carriers holding operational control.</p>
+        <div class="footer-bottom">
+          <p class="footer-copyright">&copy; 2026 Private Jet One. All rights reserved.</p>
+          <div class="footer-links">
+            <a href="#comparison">Comparison</a>
+            <a href="#breakeven">Breakeven</a>
+            <a href="#faq">FAQ</a>
+            <a href="#quote">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PJ1 ENGINE (embedded) -->
+  <script>
+  (function() {
+    'use strict';
+    const init = () => {
+      initScroll(); initSplit(); initCounter(); initTilt(); initGlow();
+      initCanvas(); initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+    };
+
+    const initScroll = () => {
+      const els = document.querySelectorAll('[data-scroll]');
+      if (!els.length) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.classList.add('pj1-visible');
+            const stagger = parseInt(el.dataset.stagger || '0');
+            if (stagger > 0) {
+              el.querySelectorAll('[data-stagger-child]').forEach((child, i) => {
+                setTimeout(() => child.classList.add('pj1-visible'), i * stagger);
+              });
+            }
+            if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(el => observer.observe(el));
+    };
+
+    const initSplit = () => {
+      document.querySelectorAll('[data-split]').forEach(el => {
+        const type = el.dataset.split || 'chars';
+        const text = el.textContent.trim();
+        el.innerHTML = '';
+        el.style.opacity = '1';
+        if (type === 'chars') {
+          [...text].forEach((char, i) => {
+            const span = document.createElement('span');
+            span.textContent = char === ' ' ? '\u00A0' : char;
+            span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+            span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i * 0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i * 0.025}s`;
+            el.appendChild(span);
+          });
+          requestAnimationFrame(() => {
+            el.querySelectorAll('span').forEach(span => {
+              span.style.opacity = '1'; span.style.transform = 'translateY(0) rotate(0deg)';
+            });
+          });
+        } else if (type === 'words') {
+          text.split(/\s+/).forEach((word, i) => {
+            const span = document.createElement('span');
+            span.textContent = word;
+            span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+            span.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
+            el.appendChild(span);
+          });
+          requestAnimationFrame(() => {
+            el.querySelectorAll('span').forEach(span => {
+              span.style.opacity = '1'; span.style.transform = 'translateY(0)';
+            });
+          });
+        }
+      });
+    };
+
+    const initCounter = () => {
+      const els = document.querySelectorAll('[data-counter]');
+      if (!els.length) return;
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.dataset.counter);
+            const duration = parseInt(el.dataset.duration) || 2000;
+            const prefix = el.dataset.prefix || '';
+            const suffix = el.dataset.suffix || '';
+            const decimals = parseInt(el.dataset.decimals) || 0;
+            const startTime = performance.now();
+            const tick = (now) => {
+              const elapsed = now - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              const ease = 1 - Math.pow(1 - progress, 3);
+              const current = (ease * target).toFixed(decimals);
+              el.textContent = prefix + Number(current).toLocaleString() + suffix;
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+            observer.unobserve(el);
+          }
+        });
+      }, { threshold: 0.4 });
+      els.forEach(el => observer.observe(el));
+    };
+
+    const initTilt = () => {
+      document.querySelectorAll('[data-tilt]').forEach(el => {
+        el.style.transformStyle = 'preserve-3d';
+        el.style.transition = 'transform 0.25s ease-out';
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const max = parseFloat(el.dataset.tilt) || 15;
+          const rx = (y - 0.5) * -max;
+          const ry = (x - 0.5) * max;
+          el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+        });
+      });
+    };
+
+    const initGlow = () => {
+      document.querySelectorAll('[data-glow]').forEach(el => {
+        const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+        el.style.position = 'relative';
+        el.style.overflow = 'hidden';
+        const glow = document.createElement('div');
+        glow.className = 'pj1-glow';
+        glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+        el.appendChild(glow);
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          glow.style.left = (e.clientX - rect.left) + 'px';
+          glow.style.top = (e.clientY - rect.top) + 'px';
+          glow.style.opacity = '1';
+        });
+        el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+      });
+    };
+
+    const initCanvas = () => {
+      document.querySelectorAll('[data-canvas]').forEach(el => {
+        const type = el.dataset.canvas;
+        const canvas = document.createElement('canvas');
+        canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+        el.style.position = 'relative';
+        el.insertBefore(canvas, el.firstChild);
+        const ctx = canvas.getContext('2d');
+        let w, h, animId;
+        const resize = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = canvas.width = el.offsetWidth * dpr;
+          h = canvas.height = el.offsetHeight * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+        resize();
+        window.addEventListener('resize', resize);
+        const stop = () => { if (animId) cancelAnimationFrame(animId); };
+
+        if (type === 'aurora') {
+          const waves = [
+            { y: 0.35, amp: 0.12, freq: 0.002, speed: 0.0006, color: 'rgba(22,101,52,0.18)' },
+            { y: 0.55, amp: 0.18, freq: 0.003, speed: 0.0008, color: 'rgba(34,197,94,0.14)' },
+            { y: 0.75, amp: 0.10, freq: 0.0018, speed: 0.0004, color: 'rgba(148,163,184,0.12)' }
+          ];
+          let time = 0;
+          const draw = () => {
+            ctx.clearRect(0, 0, w / (window.devicePixelRatio || 1), h / (window.devicePixelRatio || 1));
+            time += 1;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W = w / dpr, H = h / dpr;
+            waves.forEach(wave => {
+              ctx.fillStyle = wave.color;
+              ctx.beginPath();
+              ctx.moveTo(0, H);
+              for (let x = 0; x <= W; x += 4) {
+                const y = H * wave.y + Math.sin(x * wave.freq + time * wave.speed) * H * wave.amp;
+                ctx.lineTo(x, y);
+              }
+              ctx.lineTo(W, H);
+              ctx.closePath();
+              ctx.fill();
+            });
+            animId = requestAnimationFrame(draw);
+          };
+          draw();
+        } else if (type === 'particles') {
+          const count = parseInt(el.dataset.particleCount) || 60;
+          const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+          const particles = [];
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const W0 = () => w / dpr;
+          const H0 = () => h / dpr;
+          for (let i = 0; i < count; i++) {
+            particles.push({
+              x: Math.random() * W0(), y: Math.random() * H0(),
+              r: Math.random() * 2.5 + 0.5,
+              vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2,
+              opacity: Math.random() * 0.5 + 0.2
+            });
+          }
+          const draw = () => {
+            const W = W0(), H = H0();
+            ctx.clearRect(0, 0, W, H);
+            particles.forEach(p => {
+              p.x += p.vx; p.y += p.vy;
+              if (p.y < -20) p.y = H + 20;
+              if (p.y > H + 20) p.y = -20;
+              if (p.x < -20) p.x = W + 20;
+              if (p.x > W + 20) p.x = -20;
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              const alpha = (p.opacity * 0.6).toFixed(2);
+              ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+              ctx.fill();
+            });
+            for (let i = 0; i < particles.length; i++) {
+              for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) {
+                  ctx.beginPath();
+                  ctx.moveTo(particles[i].x, particles[i].y);
+                  ctx.lineTo(particles[j].x, particles[j].y);
+                  const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                  ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')');
+                  ctx.lineWidth = 1;
+                  ctx.stroke();
+                }
+              }
+            }
+            animId = requestAnimationFrame(draw);
+          };
+          draw();
+        }
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else if (type === 'aurora') { let time = 0; draw(); }
+        });
+      });
+    };
+
+    const initAccordion = () => {
+      document.querySelectorAll('[data-accordion]').forEach(el => {
+        const items = el.querySelectorAll('[data-accordion-item]');
+        const single = el.dataset.accordion === 'single';
+        items.forEach(item => {
+          const trigger = item.querySelector('[data-accordion-trigger]');
+          const content = item.querySelector('[data-accordion-content]');
+          if (!trigger || !content) return;
+          content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+          trigger.addEventListener('click', () => {
+            const isOpen = item.classList.contains('pj1-open');
+            if (single) {
+              items.forEach(i => {
+                i.classList.remove('pj1-open');
+                const c = i.querySelector('[data-accordion-content]');
+                if (c) c.style.maxHeight = '0';
+              });
+            }
+            if (!isOpen) {
+              item.classList.add('pj1-open');
+              content.style.maxHeight = content.scrollHeight + 'px';
+            } else {
+              item.classList.remove('pj1-open');
+              content.style.maxHeight = '0';
+            }
+          });
+        });
+      });
+    };
+
+    const initStickyHeader = () => {
+      const header = document.querySelector('[data-sticky-header]');
+      if (!header) return;
+      const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+      const onScroll = () => {
+        if (window.scrollY > threshold) header.classList.add('pj1-sticky');
+        else header.classList.remove('pj1-sticky');
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    };
+
+    const initScrollProgress = () => {
+      const bar = document.querySelector('[data-scroll-progress]');
+      if (!bar) return;
+      window.addEventListener('scroll', () => {
+        const st = window.scrollY;
+        const dh = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = dh > 0 ? (st / dh) * 100 : 0;
+        bar.style.width = pct + '%';
+      }, { passive: true });
+    };
+
+    const initMarquee = () => {
+      document.querySelectorAll('[data-marquee]').forEach(el => {
+        const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+        const content = el.innerHTML.trim();
+        el.innerHTML = '';
+        const track = document.createElement('div');
+        track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+        track.innerHTML = content + content + content + content;
+        el.appendChild(track);
+        let x = 0;
+        const step = () => {
+          x -= speed;
+          const itemW = track.scrollWidth / 4;
+          if (Math.abs(x) >= itemW) x = 0;
+          track.style.transform = `translateX(${x}px)`;
+          requestAnimationFrame(step);
+        };
+        step();
+      });
+    };
+
+    document.addEventListener('DOMContentLoaded', init);
+  })();
+  </script>
+</body>
+</html>

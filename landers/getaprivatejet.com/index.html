@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get a Private Jet Today | Instant 3-Option Quotes | Private Jet One</title>
+  <meta name="description" content="Get a private jet fast — give us your route and date and receive three priced aircraft options in minutes. 24/7 concierge, no membership. Part 135 operators.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ============ PJ1 RESET ============ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1C1C1C; background: #F5F0E8; overflow-x: hidden; opacity: 0; transition: opacity 0.5s ease; }
+    ul, ol { list-style: none; }
+    input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+    button { cursor: pointer; }
+    img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    .pj1-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    @media (min-width: 768px) { .pj1-container { padding: 0 40px; } }
+    @media (min-width: 1024px) { .pj1-container { padding: 0 60px; } }
+    .pj1-section { padding: 80px 0; }
+    @media (min-width: 768px) { .pj1-section { padding: 120px 0; } }
+    .pj1-hidden { opacity: 0; }
+    .pj1-revealed { opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; transition: opacity 0.8s ease, transform 0.8s ease, clip-path 0.8s ease, filter 0.8s ease !important; }
+    [data-scroll] { will-change: opacity, transform, filter, clip-path; }
+    .pj1-scroll-fade-up { opacity: 0; transform: translateY(40px); }
+    .pj1-scroll-fade-down { opacity: 0; transform: translateY(-40px); }
+    .pj1-scroll-fade-left { opacity: 0; transform: translateX(-40px); }
+    .pj1-scroll-fade-right { opacity: 0; transform: translateX(40px); }
+    .pj1-scroll-scale-up { opacity: 0; transform: scale(0.85); }
+    .pj1-scroll-scale-down { opacity: 0; transform: scale(1.15); }
+    .pj1-scroll-rotate-in { opacity: 0; transform: rotate(-5deg) scale(0.9); }
+    .pj1-scroll-clip-reveal { opacity: 0; clip-path: inset(100% 0 0 0); }
+    .pj1-scroll-blur-in { opacity: 0; filter: blur(20px); }
+    [data-glow] { --glow-color: rgba(201,169,110,0.2); }
+    [data-magnetic] { transition: transform 0.4s ease; }
+    [data-tilt] { transition: transform 0.5s ease; transform-style: preserve-3d; }
+    [data-sticky-header] { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease; }
+    .pj1-header-scrolled { background: rgba(245,240,232,0.95) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; box-shadow: 0 1px 20px rgba(0,0,0,0.08) !important; }
+    [data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 1001; background: linear-gradient(90deg, #C9A96E, #E8DFD0); transition: width 0.1s linear; }
+    [data-canvas] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    [data-accordion] [data-accordion-content] { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+    [data-accordion] .open [data-accordion-content] { max-height: 500px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } [data-scroll] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; } }
+
+    /* ============ SITE-SPECIFIC STYLES ============ */
+    :root { --cream: #F5F0E8; --charcoal: #1C1C1C; --gold: #C9A96E; --gold-light: #E8DFD0; --white: #FFFFFF; }
+    html { font-size: clamp(14px, 0.8vw + 12px, 18px); }
+
+    /* Header */
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+    .logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; color: var(--charcoal); }
+    .nav-desktop { display: none; gap: 32px; align-items: center; }
+    .nav-desktop a { font-size: 0.85rem; font-weight: 500; color: var(--charcoal); opacity: 0.7; transition: opacity 0.3s; }
+    .nav-desktop a:hover { opacity: 1; }
+    .cta-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--gold); color: var(--charcoal); font-weight: 600; font-size: 0.85rem; padding: 12px 24px; border-radius: 4px; transition: background 0.3s, transform 0.3s; }
+    .cta-btn:hover { background: #B8985E; transform: translateY(-1px); }
+    .cta-btn-small { font-size: 0.75rem; padding: 8px 16px; }
+    @media (min-width: 768px) { .nav-desktop { display: flex; } }
+
+    /* Hero */
+    .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; padding-top: 80px; }
+    .hero-inner { position: relative; z-index: 2; text-align: center; max-width: 900px; padding: 60px 0; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw + 1rem, 4.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--charcoal); margin-bottom: 24px; }
+    .hero h1 span span { display: inline-block; }
+    .subhead { font-size: clamp(1rem, 1vw + 0.8rem, 1.25rem); color: var(--charcoal); opacity: 0.7; max-width: 680px; margin: 0 auto 40px; line-height: 1.6; font-weight: 400; }
+    .hero-cta { margin-bottom: 32px; }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--gold); color: var(--charcoal); font-weight: 700; font-size: 1rem; padding: 16px 40px; border-radius: 4px; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 20px rgba(201,169,110,0.3); }
+    .btn-primary:hover { background: #B8985E; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,169,110,0.4); }
+    .lead-form { background: var(--white); padding: 24px; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.06); max-width: 520px; margin: 0 auto; }
+    .lead-form-row { display: flex; flex-direction: column; gap: 12px; }
+    @media (min-width: 640px) { .lead-form-row { flex-direction: row; } }
+    .lead-form input { flex: 1; padding: 14px 16px; border: 1px solid var(--gold-light); border-radius: 4px; font-size: 0.9rem; background: var(--cream); }
+    .lead-form input:focus { border-color: var(--gold); }
+    .lead-form button { background: var(--charcoal); color: var(--cream); font-weight: 600; padding: 14px 24px; border-radius: 4px; font-size: 0.9rem; transition: background 0.3s; white-space: nowrap; }
+    .lead-form button:hover { background: #333; }
+    .lead-form-note { font-size: 0.7rem; color: var(--charcoal); opacity: 0.5; margin-top: 10px; }
+
+    /* Steps */
+    .steps { background: var(--white); }
+    .section-title { font-size: clamp(1.8rem, 3vw + 0.5rem, 3rem); font-weight: 800; letter-spacing: -0.02em; color: var(--charcoal); margin-bottom: 60px; text-align: center; }
+    .steps-grid { display: grid; gap: 32px; }
+    @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card { padding: 40px 32px; border: 1px solid var(--gold-light); border-radius: 12px; transition: border-color 0.3s, box-shadow 0.3s; }
+    .step-card:hover { border-color: var(--gold); box-shadow: 0 8px 30px rgba(0,0,0,0.04); }
+    .step-num { font-size: 0.75rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; display: block; }
+    .step-card h3 { font-size: 1.25rem; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+    .step-card p { font-size: 0.95rem; color: var(--charcoal); opacity: 0.65; line-height: 1.6; }
+
+    /* Cabins */
+    .cabins-grid { display: grid; gap: 24px; }
+    @media (min-width: 640px) { .cabins-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .cabins-grid { grid-template-columns: repeat(4, 1fr); } }
+    .cabin-card { background: var(--white); border-radius: 16px; padding: 36px 28px; position: relative; overflow: hidden; border: 1px solid var(--gold-light); }
+    .cabin-tier { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 16px; display: block; }
+    .cabin-card h3 { font-size: 1.4rem; font-weight: 700; color: var(--charcoal); margin-bottom: 8px; line-height: 1.2; }
+    .cabin-model { font-size: 0.85rem; color: var(--charcoal); opacity: 0.5; margin-bottom: 24px; display: block; }
+    .specs { display: flex; flex-direction: column; gap: 10px; }
+    .specs li { font-size: 0.9rem; color: var(--charcoal); opacity: 0.7; display: flex; align-items: center; gap: 8px; }
+    .specs li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .price-tag { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--gold-light); font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+
+    /* Why */
+    .why { background: var(--white); }
+    .why-grid { display: grid; gap: 40px; }
+    @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+    .why-item { text-align: center; }
+    .why-icon { width: 56px; height: 56px; border-radius: 50%; background: var(--cream); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; }
+    .why-item h3 { font-size: 1.15rem; font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+    .why-item p { font-size: 0.9rem; color: var(--charcoal); opacity: 0.65; line-height: 1.7; max-width: 320px; margin: 0 auto; }
+
+    /* FAQ */
+    .faq-wrapper { max-width: 800px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--gold-light); }
+    [data-accordion-trigger] { width: 100%; text-align: left; padding: 24px 0; font-size: 1.05rem; font-weight: 600; color: var(--charcoal); display: flex; justify-content: space-between; align-items: center; cursor: pointer; background: none; border: none; }
+    [data-accordion-trigger]::after { content: '+'; font-size: 1.5rem; font-weight: 300; color: var(--gold); transition: transform 0.3s; }
+    .open [data-accordion-trigger]::after { transform: rotate(45deg); }
+    [data-accordion-content] p { padding: 0 0 24px 0; font-size: 0.95rem; color: var(--charcoal); opacity: 0.65; line-height: 1.7; max-width: 90%; }
+
+    /* Footer */
+    footer { background: var(--charcoal); color: var(--cream); padding: 80px 0 40px; }
+    .footer-grid { display: grid; gap: 40px; margin-bottom: 60px; }
+    @media (min-width: 768px) { .footer-grid { grid-template-columns: 1fr auto; align-items: center; } }
+    .footer-brand .logo { color: var(--cream); font-size: 1.2rem; margin-bottom: 8px; display: inline-block; }
+    .footer-brand p { font-size: 0.85rem; opacity: 0.5; }
+    .footer-cta { display: flex; flex-direction: column; gap: 12px; }
+    .footer-cta .btn-primary { background: var(--gold); color: var(--charcoal); }
+    .compliance { border-top: 1px solid rgba(245,240,232,0.1); padding-top: 24px; margin-bottom: 24px; }
+    .compliance p { font-size: 0.75rem; opacity: 0.45; line-height: 1.6; max-width: 800px; }
+    .copyright p { font-size: 0.75rem; opacity: 0.35; }
+  </style>
+</head>
+<body>
+
+  <div data-scroll-progress></div>
+
+  <header data-sticky-header style="background: transparent;">
+    <div class="pj1-container header-inner">
+      <a href="/" class="logo">Private Jet One</a>
+      <nav class="nav-desktop">
+        <a href="#how">How it works</a>
+        <a href="#cabins">Aircraft</a>
+        <a href="#why">Why us</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://privatejetone.vip/widget?utm_source=getaprivatejet.com&utm_medium=emd" class="cta-btn cta-btn-small">Get my jet — instant quote</a>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <canvas data-canvas="particles" data-canvas-color="201,169,110"></canvas>
+    <div class="pj1-container hero-inner">
+      <h1 data-split="words">Get a private jet. Today if you need it.</h1>
+      <p class="subhead" data-scroll="fade-up" data-delay="400">Tell us your route and date — receive three priced aircraft options in minutes, from a 24/7 concierge with <span data-counter="174" data-suffix="">174</span>-country coverage. No membership, no jet card required.</p>
+      <div class="hero-cta" data-scroll="fade-up" data-delay="600">
+        <a href="https://privatejetone.vip/widget?utm_source=getaprivatejet.com&utm_medium=emd" class="btn-primary">Get my jet — instant quote</a>
+      </div>
+      <div class="lead-form" data-scroll="fade-up" data-delay="800">
+        <div class="lead-form-row">
+          <input type="text" placeholder="Your name" aria-label="Your name">
+          <input type="email" placeholder="Email address" aria-label="Email address">
+          <input type="text" placeholder="Route (e.g. LAX → TEB)" aria-label="Route">
+          <button type="button">Request options</button>
+        </div>
+        <p class="lead-form-note">A concierge will reply within minutes. No spam, ever.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps pj1-section" id="how">
+    <div class="pj1-container">
+      <h2 class="section-title" data-scroll="fade-up">3 steps to wheels-up</h2>
+      <div class="steps-grid">
+        <div class="step-card" data-scroll="fade-up" data-delay="100">
+          <span class="step-num">01</span>
+          <h3>Tell us route + date</h3>
+          <p>Share your departure city, destination, and preferred departure time. One sentence is enough — our concierge reads it instantly.</p>
+        </div>
+        <div class="step-card" data-scroll="fade-up" data-delay="200">
+          <span class="step-num">02</span>
+          <h3>Compare 3 instant options</h3>
+          <p>We source three real aircraft with confirmed availability, priced side by side. Each quote includes aircraft type, seating, flight time, and all-in estimate.</p>
+        </div>
+        <div class="step-card" data-scroll="fade-up" data-delay="300">
+          <span class="step-num">03</span>
+          <h3>Confirm and fly</h3>
+          <p>Pick the jet that fits your schedule and budget. We handle the contract, catering, and ground transport. Wheels up on your timeline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cabins pj1-section" id="cabins">
+    <div class="pj1-container">
+      <h2 class="section-title" data-scroll="fade-up">Pick your cabin</h2>
+      <div class="cabins-grid">
+        <div class="cabin-card" data-tilt data-scroll="fade-up" data-delay="100">
+          <span class="cabin-tier">Light Jet</span>
+          <h3>Citation CJ3</h3>
+          <span class="cabin-model">Cessna Citation CJ3</span>
+          <ul class="specs">
+            <li>6 seats</li>
+            <li>~1,000 mi range</li>
+            <li>Ideal for regional hops</li>
+          </ul>
+          <div class="price-tag">From $3,900/hr</div>
+        </div>
+        <div class="cabin-card" data-tilt data-scroll="fade-up" data-delay="200">
+          <span class="cabin-tier">Midsize</span>
+          <h3>Citation XLS / Hawker 900XP</h3>
+          <span class="cabin-model">Transcon-capable with a stop</span>
+          <ul class="specs">
+            <li>8 seats</li>
+            <li>Stand-up cabin</li>
+            <li>Full lavatory + galley</li>
+          </ul>
+          <div class="price-tag">From $5,200/hr</div>
+        </div>
+        <div class="cabin-card" data-tilt data-scroll="fade-up" data-delay="300">
+          <span class="cabin-tier">Super-Midsize</span>
+          <h3>Challenger 350</h3>
+          <span class="cabin-model">True coast-to-coast nonstop</span>
+          <ul class="specs">
+            <li>9 seats</li>
+            <li>Flat-floor cabin</li>
+            <li>Transcontinental range</li>
+          </ul>
+          <div class="price-tag">From $7,500/hr</div>
+        </div>
+        <div class="cabin-card" data-tilt data-scroll="fade-up" data-delay="400">
+          <span class="cabin-tier">Heavy / Ultra-Long</span>
+          <h3>Gulfstream G650 / Global 6000</h3>
+          <span class="cabin-model">Nonstop intercontinental</span>
+          <ul class="specs">
+            <li>13+ seats</li>
+            <li>Private bedroom options</li>
+            <li>14,000+ mi range</li>
+          </ul>
+          <div class="price-tag">From $11,500/hr</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why pj1-section" id="why">
+    <div class="pj1-container">
+      <h2 class="section-title" data-scroll="fade-up">Why book through us</h2>
+      <div class="why-grid">
+        <div class="why-item" data-scroll="fade-up" data-delay="100">
+          <div class="why-icon">⚡</div>
+          <h3>Instant 3-option quotes</h3>
+          <p>No waiting for callbacks. We return three priced aircraft options in minutes, not hours, so you can decide fast and move on.</p>
+        </div>
+        <div class="why-item" data-scroll="fade-up" data-delay="200">
+          <div class="why-icon">✓</div>
+          <h3>ARGUS / Wyvern-rated Part 135</h3>
+          <p>Every operator in our network is vetted, insured, and audited. Your safety is never outsourced to a spreadsheet.</p>
+        </div>
+        <div class="why-item" data-scroll="fade-up" data-delay="300">
+          <div class="why-icon">◈</div>
+          <h3>Total discretion</h3>
+          <p>Your travel details stay between you and your concierge. No public databases, no shared manifests, no exceptions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq pj1-section" id="faq">
+    <div class="pj1-container">
+      <h2 class="section-title" data-scroll="fade-up">Frequently asked questions</h2>
+      <div class="faq-wrapper" data-accordion>
+        <div class="faq-item">
+          <button data-accordion-trigger>How fast can I actually get a jet?</button>
+          <div data-accordion-content><p>For same-day requests, we can often have wheels up within 2–4 hours of confirmation. For next-day or future travel, you receive quotes within minutes and can lock the aircraft immediately.</p></div>
+        </div>
+        <div class="faq-item">
+          <button data-accordion-trigger>Do I need a membership or jet card?</button>
+          <div data-accordion-content><p>No. Private Jet One is a pay-as-you-go broker. You book flight by flight with no upfront capital, no monthly fees, and no expiring hours.</p></div>
+        </div>
+        <div class="faq-item">
+          <button data-accordion-trigger>What does the price include?</button>
+          <div data-accordion-content><p>Your quote is an all-in estimate covering aircraft and crew, fuel, landing fees, and segment taxes. Catering, ground transport, and de-icing are quoted separately when relevant so there are no surprises.</p></div>
+        </div>
+        <div class="faq-item">
+          <button data-accordion-trigger>Who operates the flights?</button>
+          <div data-accordion-content><p>All flights are operated by FAA-licensed Part 135 air carriers. We broker the charter; the operator holds full operational control and meets ARGUS or Wyvern safety standards.</p></div>
+        </div>
+        <div class="faq-item">
+          <button data-accordion-trigger>Can I choose my catering and ground transport?</button>
+          <div data-accordion-content><p>Yes. Your concierge arranges everything from dietary-specific catering to tarmac vehicle transfers. Requests are confirmed before departure, not after.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="pj1-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo">Private Jet One</span>
+          <p>Air charter brokerage. 24/7 worldwide.</p>
+        </div>
+        <div class="footer-cta">
+          <a href="https://privatejetone.vip/widget?utm_source=getaprivatejet.com&utm_medium=emd" class="btn-primary">Get my jet — instant quote</a>
+        </div>
+      </div>
+      <div class="compliance">
+        <p>Private Jet One is an air charter broker under 14 CFR Part 295, not a direct air carrier. All flights are operated by FAA-licensed Part 135 carriers holding operational control.</p>
+      </div>
+      <div class="copyright">
+        <p>© Private Jet One. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ============ PJ1 ENGINE (verbatim) ============ */
+    (function (global) {
+      'use strict';
+      const PJ1 = { version: '1.0.0', observers: [], rafIds: [], canvasInstances: [], smoothScroll: null, initialized: false };
+      const Ease = {
+        linear: t => t,
+        easeOutQuad: t => t * (2 - t),
+        easeOutCubic: t => 1 + (--t) * t * t,
+        easeOutQuart: t => 1 - (--t) * t * t * t,
+        easeOutExpo: t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+        easeOutBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+        easeInOutCubic: t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+        easeInOutExpo: t => t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2,
+        easeInOutBack: t => { const c1 = 1.70158, c2 = c1 * 1.525; return t < 0.5 ? (Math.pow(2 * t, 2) * ((c2 + 1) * 2 * t - c2)) / 2 : (Math.pow(2 * t - 2, 2) * ((c2 + 1) * (t * 2 - 2) + c2) + 2) / 2; }
+      };
+      function $(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
+      function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function random(min, max) { return Math.random() * (max - min) + min; }
+      function prefersReducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      function animate({ duration = 1000, easing = 'easeOutQuart', from, to, onUpdate, onComplete, delay = 0 }) {
+        if (prefersReducedMotion()) { onUpdate(to); onComplete && onComplete(); return; }
+        const easeFn = Ease[easing] || Ease.easeOutQuart;
+        const startTime = performance.now() + delay;
+        let rafId;
+        function tick(now) {
+          if (now < startTime) { rafId = requestAnimationFrame(tick); return; }
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = easeFn(progress);
+          const value = from + (to - from) * eased;
+          onUpdate(value);
+          if (progress < 1) { rafId = requestAnimationFrame(tick); }
+          else { onComplete && onComplete(); PJ1.rafIds = PJ1.rafIds.filter(id => id !== rafId); }
+        }
+        rafId = requestAnimationFrame(tick);
+        PJ1.rafIds.push(rafId);
+        return { stop: () => cancelAnimationFrame(rafId) };
+      }
+      function initScrollTriggers() {
+        const elements = $('[data-scroll]');
+        if (!elements.length) return;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const type = el.dataset.scroll || 'fade-up';
+              const delay = parseInt(el.dataset.delay || '0', 10);
+              const duration = parseInt(el.dataset.duration || '800', 10);
+              const easing = el.dataset.easing || 'easeOutCubic';
+              const stagger = parseInt(el.dataset.stagger || '0', 10);
+              setTimeout(() => {
+                el.classList.add('pj1-revealed');
+                el.style.transition = `opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}`;
+                el.style.opacity = '1';
+                el.style.transform = 'none';
+                if (stagger && el.children.length) {
+                  Array.from(el.children).forEach((child, i) => { child.style.transitionDelay = `${i * stagger}ms`; });
+                }
+              }, delay);
+              observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        elements.forEach(el => {
+          const type = el.dataset.scroll || 'fade-up';
+          el.classList.add('pj1-hidden', `pj1-scroll-${type}`);
+          el.style.opacity = '0';
+          switch(type) {
+            case 'fade-up': el.style.transform = 'translateY(40px)'; break;
+            case 'fade-down': el.style.transform = 'translateY(-40px)'; break;
+            case 'fade-left': el.style.transform = 'translateX(-40px)'; break;
+            case 'fade-right': el.style.transform = 'translateX(40px)'; break;
+            case 'scale-up': el.style.transform = 'scale(0.85)'; break;
+            case 'scale-down': el.style.transform = 'scale(1.15)'; break;
+            case 'rotate-in': el.style.transform = 'rotate(-5deg) scale(0.9)'; break;
+            case 'clip-reveal': el.style.clipPath = 'inset(100% 0 0 0)'; break;
+            case 'blur-in': el.style.filter = 'blur(20px)'; break;
+            default: el.style.transform = 'translateY(30px)';
+          }
+          observer.observe(el);
+        });
+        PJ1.observers.push(observer);
+      }
+      function initSplitText() {
+        $('[data-split]').forEach(el => {
+          const mode = el.dataset.split;
+          const text = el.textContent;
+          el.innerHTML = '';
+          el.style.overflow = 'hidden';
+          if (mode === 'chars') {
+            text.split('').forEach((char, i) => {
+              const span = document.createElement('span');
+              span.textContent = char === ' ' ? '\u00A0' : char;
+              span.style.display = 'inline-block';
+              span.style.opacity = '0';
+              span.style.transform = 'translateY(100%)';
+              span.style.transition = `opacity 0.6s ease ${i * 0.03}s, transform 0.6s ease ${i * 0.03}s`;
+              span.className = 'pj1-split-char';
+              el.appendChild(span);
+            });
+          } else if (mode === 'words') {
+            text.split(' ').forEach((word, i) => {
+              const span = document.createElement('span');
+              span.style.display = 'inline-block';
+              span.style.overflow = 'hidden';
+              span.style.marginRight = '0.3em';
+              const inner = document.createElement('span');
+              inner.textContent = word;
+              inner.style.display = 'inline-block';
+              inner.style.opacity = '0';
+              inner.style.transform = 'translateY(110%)';
+              inner.style.transition = `opacity 0.7s ease ${i * 0.08}s, transform 0.7s ease ${i * 0.08}s`;
+              span.appendChild(inner);
+              el.appendChild(span);
+            });
+          } else if (mode === 'lines') {
+            const lines = text.split(/\n/);
+            lines.forEach((line, i) => {
+              const div = document.createElement('div');
+              div.style.overflow = 'hidden';
+              const inner = document.createElement('span');
+              inner.textContent = line;
+              inner.style.display = 'block';
+              inner.style.opacity = '0';
+              inner.style.transform = 'translateY(100%)';
+              inner.style.transition = `opacity 0.8s ease ${i * 0.15}s, transform 0.8s ease ${i * 0.15}s`;
+              div.appendChild(inner);
+              el.appendChild(div);
+            });
+          }
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                el.querySelectorAll('span span, .pj1-split-char').forEach(s => { s.style.opacity = '1'; s.style.transform = 'translateY(0)'; });
+                obs.unobserve(el);
+              }
+            });
+          }, { threshold: 0.2 });
+          obs.observe(el);
+          PJ1.observers.push(obs);
+        });
+      }
+      function initParallax() {
+        const elements = $('[data-parallax]').map(el => ({ el, speed: parseFloat(el.dataset.parallax) || 0.3 }));
+        if (!elements.length) return;
+        let ticking = false;
+        function update() {
+          const scrollY = window.scrollY || window.pageYOffset;
+          const wh = window.innerHeight;
+          elements.forEach(({ el, speed }) => {
+            const rect = el.getBoundingClientRect();
+            const visible = rect.top < wh && rect.bottom > 0;
+            if (visible) { const offset = (rect.top - wh * 0.5) * speed; el.style.transform = `translateY(${offset}px)`; }
+          });
+          ticking = false;
+        }
+        window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(update); ticking = true; } }, { passive: true });
+      }
+      function initCounters() {
+        $('[data-counter]').forEach(el => {
+          const target = parseFloat(el.dataset.counter) || 0;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const duration = parseInt(el.dataset.counterDuration || '2000', 10);
+          const obs = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                animate({ from: 0, to: target, duration, easing: 'easeOutExpo', onUpdate: v => { el.textContent = prefix + v.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix; } });
+                obs.unobserve(el);
+              }
+            });
+          }, { threshold: 0.5 });
+          obs.observe(el);
+          PJ1.observers.push(obs);
+        });
+      }
+      const CanvasFX = {
+        particles: function(canvas, options) {
+          const ctx = canvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.scale(dpr, dpr);
+          const count = options.count || 60;
+          const color = options.color || '255,255,255';
+          const particles = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, r: Math.random() * 2 + 0.5, alpha: Math.random() * 0.6 + 0.2 }));
+          let rafId;
+          function draw() {
+            ctx.clearRect(0, 0, w, h);
+            particles.forEach(p => {
+              p.x += p.vx; p.y += p.vy;
+              if (p.x < 0) p.x = w; if (p.x > w) p.x = 0;
+              if (p.y < 0) p.y = h; if (p.y > h) p.y = 0;
+              ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color}, ${p.alpha})`; ctx.fill();
+            });
+            for (let i = 0; i < particles.length; i++) {
+              for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x; const dy = particles[i].y - particles[j].y; const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 120) { ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y); ctx.strokeStyle = `rgba(${color}, ${0.1 * (1 - dist / 120)})`; ctx.lineWidth = 0.5; ctx.stroke(); }
+              }
+            }
+            rafId = requestAnimationFrame(draw);
+          }
+          draw();
+          PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+        },
+        grid: function(canvas, options) {
+          const ctx = canvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.scale(dpr, dpr);
+          const color = options.color || '255,255,255';
+          const spacing = options.spacing || 40;
+          let time = 0, rafId;
+          function draw() {
+            ctx.clearRect(0, 0, w, h);
+            time += 0.005;
+            for (let x = 0; x < w; x += spacing) {
+              for (let y = 0; y < h; y += spacing) {
+                const dist = Math.sqrt((x - w/2)**2 + (y - h/2)**2);
+                const wave = Math.sin(dist * 0.01 - time * 3) * 0.5 + 0.5;
+                const alpha = wave * 0.15;
+                ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color}, ${alpha})`; ctx.fill();
+              }
+            }
+            rafId = requestAnimationFrame(draw);
+          }
+          draw();
+          PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+        },
+        trails: function(canvas, options) {
+          const ctx = canvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.scale(dpr, dpr);
+          const color = options.color || '255,255,255';
+          const trails = Array.from({ length: 5 }, () => ({ points: [], x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 0.5, hue: Math.random() * 60 }));
+          let rafId;
+          function draw() {
+            ctx.fillStyle = 'rgba(0,0,0,0.05)'; ctx.fillRect(0, 0, w, h);
+            trails.forEach(t => {
+              t.x += t.vx; t.y += t.vy;
+              if (t.x < 0 || t.x > w) t.vx *= -1; if (t.y < 0 || t.y > h) t.vy *= -1;
+              t.points.push({ x: t.x, y: t.y }); if (t.points.length > 80) t.points.shift();
+              ctx.beginPath(); t.points.forEach((p, i) => { if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+              ctx.strokeStyle = `rgba(${color}, 0.4)`; ctx.lineWidth = 1.5; ctx.stroke();
+            });
+            rafId = requestAnimationFrame(draw);
+          }
+          draw();
+          PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+        },
+        stars: function(canvas, options) {
+          const ctx = canvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.scale(dpr, dpr);
+          const color = options.color || '255,255,255';
+          const stars = Array.from({ length: 150 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.5 + 0.3, twinkle: Math.random() * Math.PI * 2 }));
+          let rafId;
+          function draw() {
+            ctx.clearRect(0, 0, w, h);
+            stars.forEach(s => { s.twinkle += 0.02; const alpha = 0.3 + Math.sin(s.twinkle) * 0.3; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(${color}, ${alpha})`; ctx.fill(); });
+            rafId = requestAnimationFrame(draw);
+          }
+          draw();
+          PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+        },
+        aurora: function(canvas, options) {
+          const ctx = canvas.getContext('2d');
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = canvas.clientWidth, h = canvas.clientHeight;
+          canvas.width = w * dpr; canvas.height = h * dpr;
+          ctx.scale(dpr, dpr);
+          const colors = options.colors || ['64,224,208', '0,191,255', '138,43,226'];
+          let time = 0, rafId;
+          function draw() {
+            time += 0.003;
+            ctx.clearRect(0, 0, w, h);
+            colors.forEach((color, i) => {
+              const gradient = ctx.createLinearGradient(0, 0, w, 0);
+              const offset = Math.sin(time + i * 2) * 0.3 + 0.5;
+              gradient.addColorStop(0, `rgba(${color}, 0)`); gradient.addColorStop(offset, `rgba(${color}, 0.15)`); gradient.addColorStop(1, `rgba(${color}, 0)`);
+              ctx.fillStyle = gradient;
+              ctx.beginPath();
+              for (let x = 0; x <= w; x += 10) { const y = h * 0.3 + Math.sin(x * 0.005 + time + i) * 80 + Math.sin(x * 0.01 + time * 2) * 40; if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
+              ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
+            });
+            rafId = requestAnimationFrame(draw);
+          }
+          draw();
+          PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+        }
+      };
+      function initCanvasEffects() {
+        $('[data-canvas]').forEach(canvas => {
+          const type = canvas.dataset.canvas;
+          const color = canvas.dataset.canvasColor;
+          const options = color ? { color } : {};
+          if (CanvasFX[type]) CanvasFX[type](canvas, options);
+        });
+      }
+      function initSmoothScroll() {
+        if (prefersReducedMotion()) return;
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+          a.addEventListener('click', e => {
+            const targetId = a.getAttribute('href');
+            if (targetId === '#') return;
+            const targetEl = document.querySelector(targetId);
+            if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+          });
+        });
+      }
+      function initHoverEffects() {
+        $('[data-magnetic]').forEach(btn => {
+          btn.addEventListener('mousemove', e => { const rect = btn.getBoundingClientRect(); const x = e.clientX - rect.left - rect.width / 2; const y = e.clientY - rect.top - rect.height / 2; btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`; });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = ''; btn.style.transition = 'transform 0.4s ease'; });
+          btn.addEventListener('mouseenter', () => { btn.style.transition = 'none'; });
+        });
+        $('[data-tilt]').forEach(card => {
+          card.addEventListener('mousemove', e => { const rect = card.getBoundingClientRect(); const x = (e.clientX - rect.left) / rect.width - 0.5; const y = (e.clientY - rect.top) / rect.height - 0.5; card.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; });
+          card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0)'; card.style.transition = 'transform 0.5s ease'; });
+        });
+      }
+      function initMarquee() {
+        $('[data-marquee]').forEach(el => {
+          const speed = parseFloat(el.dataset.marquee) || 1;
+          const direction = el.dataset.marqueeDir || 'left';
+          const content = el.innerHTML;
+          el.innerHTML = `<div class="pj1-marquee-inner">${content}${content}</div>`;
+          const inner = el.querySelector('.pj1-marquee-inner');
+          inner.style.display = 'flex'; inner.style.whiteSpace = 'nowrap'; inner.style.willChange = 'transform';
+          let pos = 0;
+          function tick() {
+            pos += direction === 'left' ? -speed : speed;
+            const halfWidth = inner.scrollWidth / 2;
+            if (direction === 'left' && pos <= -halfWidth) pos = 0;
+            if (direction === 'right' && pos >= 0) pos = -halfWidth;
+            inner.style.transform = `translateX(${pos}px)`;
+            requestAnimationFrame(tick);
+          }
+          tick();
+        });
+      }
+      function initMouseGlow() {
+        $('[data-glow]').forEach(el => {
+          el.style.position = 'relative'; el.style.overflow = 'hidden';
+          const glow = document.createElement('div');
+          glow.style.cssText = 'position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle, var(--glow-color, rgba(255,255,255,0.15)) 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.3s;z-index:0;';
+          el.appendChild(glow);
+          el.addEventListener('mousemove', e => { const rect = el.getBoundingClientRect(); glow.style.left = (e.clientX - rect.left) + 'px'; glow.style.top = (e.clientY - rect.top) + 'px'; glow.style.opacity = '1'; });
+          el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+        });
+      }
+      function initStickyHeader() {
+        const header = document.querySelector('[data-sticky-header]');
+        if (!header) return;
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+          const current = window.scrollY;
+          if (current > 100) { header.classList.add('pj1-header-scrolled'); header.style.transform = current > lastScroll ? 'translateY(-100%)' : 'translateY(0)'; }
+          else { header.classList.remove('pj1-header-scrolled'); header.style.transform = 'translateY(0)'; }
+          lastScroll = current;
+        }, { passive: true });
+      }
+      function initAccordion() {
+        $('[data-accordion]').forEach(group => {
+          const items = Array.from(group.children);
+          items.forEach(item => {
+            const trigger = item.querySelector('[data-accordion-trigger]') || item.firstElementChild;
+            const content = item.querySelector('[data-accordion-content]') || item.children[1];
+            if (!content) return;
+            content.style.maxHeight = '0'; content.style.overflow = 'hidden'; content.style.transition = 'max-height 0.5s ease';
+            trigger.addEventListener('click', () => {
+              const isOpen = item.classList.contains('open');
+              items.forEach(i => { i.classList.remove('open'); const c = i.querySelector('[data-accordion-content]') || i.children[1]; if (c) c.style.maxHeight = '0'; });
+              if (!isOpen) { item.classList.add('open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+            });
+          });
+        });
+      }
+      function initScrollProgress() {
+        const bar = document.querySelector('[data-scroll-progress]');
+        if (!bar) return;
+        window.addEventListener('scroll', () => { const scrolled = window.scrollY; const total = document.documentElement.scrollHeight - window.innerHeight; const pct = (scrolled / total) * 100; bar.style.width = pct + '%'; }, { passive: true });
+      }
+      function scrambleText(el, finalText, duration = 1200) {
+        const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        let frame = 0;
+        const totalFrames = duration / 30;
+        const interval = setInterval(() => {
+          el.textContent = finalText.split('').map((char, i) => { if (char === ' ') return ' '; if (frame / totalFrames > i / finalText.length) return char; return chars[Math.floor(Math.random() * chars.length)]; }).join('');
+          frame++;
+          if (frame > totalFrames) { clearInterval(interval); el.textContent = finalText; }
+        }, 30);
+      }
+      function initScramble() {
+        $('[data-scramble]').forEach(el => {
+          const finalText = el.textContent; el.textContent = '';
+          const obs = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { scrambleText(el, finalText); obs.unobserve(el); } }); }, { threshold: 0.5 });
+          obs.observe(el); PJ1.observers.push(obs);
+        });
+      }
+      PJ1.init = function () {
+        if (PJ1.initialized) return;
+        PJ1.initialized = true;
+        initScrollTriggers(); initSplitText(); initParallax(); initCounters(); initCanvasEffects(); initSmoothScroll(); initHoverEffects(); initMarquee(); initMouseGlow(); initStickyHeader(); initAccordion(); initScrollProgress(); initScramble();
+        document.body.style.opacity = '1';
+      };
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', PJ1.init); } else { PJ1.init(); }
+      global.PJ1 = PJ1;
+    })(window);
+  </script>
+</body>
+</html>

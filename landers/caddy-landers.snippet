@@ -1,0 +1,19 @@
+﻿
+# ============================================================================
+# PJ1 EMD LANDERS (50 exact-match .com domains) — added 2026-06-16.
+# Each domain serves its own static single-file lander from
+# /srv/landers/<domain>/index.html (host volume ./landers, see compose).
+# Appended BELOW the privatejetone.vip blocks; does NOT modify them. Caddy
+# auto-provisions Let's Encrypt certs (HTTP-01 over :80 via the CF proxy).
+# www.<domain> 301s to the bare apex.
+# ============================================================================
+bestprivatejetcompany.com buyajetseat.com chartercostcalculator.com cheapestwaytoflyprivate.com cheapjetcharter.com cheapprivatejetflights.com compareprivatejets.com costtoflyprivate.com deadheadflights.com emptylegalerts.com emptylegsnearme.com flyprivatecheap.com getaprivatejet.com howmuchtocharterajet.com howmuchtoflyprivate.com instantcharterquote.com instantjetquote.com jetbytheseat.com jetcardvscharter.com jetcostperhour.com jetdealfinder.com jetpricecalculator.com lastminutejetdeals.com lastminuteprivatejet.com onewayprivatejet.com privatejetcharternearme.com privatejetcostperperson.com privatejetforaday.com privatejethamptons.com privatejetlatovegas.com privatejetlondontodubai.com privatejetlondontonewyork.com privatejetlondontonice.com privatejetnytomiami.com privatejetpricelist.com privatejettoaspen.com privatejettocabo.com privatejettodubai.com privatejettoibiza.com privatejettolasvegas.com privatejettomykonos.com privatejettopalmbeach.com privatejettothehamptons.com privatejetvsfirstclass.com samedayprivatejet.com semiprivateflights.com sharedjetflights.com splitjetcost.com teterborojets.com uberforjets.com {
+	encode zstd gzip
+	root * /srv/landers/{host}
+	try_files {path} {path}/ /index.html
+	file_server
+}
+
+www.bestprivatejetcompany.com www.buyajetseat.com www.chartercostcalculator.com www.cheapestwaytoflyprivate.com www.cheapjetcharter.com www.cheapprivatejetflights.com www.compareprivatejets.com www.costtoflyprivate.com www.deadheadflights.com www.emptylegalerts.com www.emptylegsnearme.com www.flyprivatecheap.com www.getaprivatejet.com www.howmuchtocharterajet.com www.howmuchtoflyprivate.com www.instantcharterquote.com www.instantjetquote.com www.jetbytheseat.com www.jetcardvscharter.com www.jetcostperhour.com www.jetdealfinder.com www.jetpricecalculator.com www.lastminutejetdeals.com www.lastminuteprivatejet.com www.onewayprivatejet.com www.privatejetcharternearme.com www.privatejetcostperperson.com www.privatejetforaday.com www.privatejethamptons.com www.privatejetlatovegas.com www.privatejetlondontodubai.com www.privatejetlondontonewyork.com www.privatejetlondontonice.com www.privatejetnytomiami.com www.privatejetpricelist.com www.privatejettoaspen.com www.privatejettocabo.com www.privatejettodubai.com www.privatejettoibiza.com www.privatejettolasvegas.com www.privatejettomykonos.com www.privatejettopalmbeach.com www.privatejettothehamptons.com www.privatejetvsfirstclass.com www.samedayprivatejet.com www.semiprivateflights.com www.sharedjetflights.com www.splitjetcost.com www.teterborojets.com www.uberforjets.com {
+	redir https://{labels.1}.{labels.0}{uri} permanent
+}

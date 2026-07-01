@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Private Jet One — Global Autonomous Brokerage Architecture</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --bg:#0b0e1a; --panel:#11152a; --panel2:#0e1224;
+    --gold:#d4af37; --gold2:#f0d98a; --ink:#e8ecf6; --muted:#8b93b0;
+    --line:#222a47; --core:#1f7a4d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%, #16203f 0%, var(--bg) 60%);
+       color:var(--ink);font-family:'Segoe UI',system-ui,Arial,sans-serif;line-height:1.5}
+  header{padding:48px 24px 18px;text-align:center}
+  .kicker{letter-spacing:.42em;color:var(--gold);font-size:12px;text-transform:uppercase}
+  h1{margin:.25em 0 .1em;font-size:38px;font-weight:800}
+  h1 .one{color:var(--gold)}
+  .sub{color:var(--muted);max-width:760px;margin:6px auto 0;font-size:15px}
+  .tag{display:inline-block;margin-top:14px;padding:6px 16px;border:1px solid var(--gold);
+       border-radius:999px;color:var(--gold2);font-size:13px;letter-spacing:.05em}
+  section{max-width:1180px;margin:34px auto;padding:0 22px}
+  h2{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);
+     border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+  .diagram{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;overflow:auto}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;margin-top:12px}
+  .legend b{color:var(--ink)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:12px}
+  .card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);
+        border:1px solid var(--line);border-radius:12px;padding:14px 14px 13px;position:relative;transition:.15s}
+  .card:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .card .L{position:absolute;top:12px;right:14px;font-size:30px;font-weight:800;color:rgba(212,175,55,.22)}
+  .card h3{margin:0 0 2px;font-size:16px}
+  .card .role{color:var(--gold2);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .card p{margin:7px 0 0;color:var(--muted);font-size:12.6px}
+  .core{position:absolute;bottom:12px;left:14px;font-size:10px;color:#7CFFB2;
+        border:1px solid #1f7a4d;border-radius:6px;padding:1px 6px;letter-spacing:.08em}
+  .pad{padding-bottom:30px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .box h4{margin:0 0 8px;color:var(--gold2);font-size:15px}
+  .box ul{margin:0;padding-left:18px}
+  .box li{margin:5px 0;font-size:13.4px;color:#cdd4e8}
+  .warn{border-color:#5a4a1f;background:#1a1606}
+  .warn h4{color:#f0c040}
+  footer{color:var(--muted);text-align:center;padding:26px;font-size:12px}
+  .flow{font-family:'Cascadia Code',Consolas,monospace;font-size:12px;color:var(--gold2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">A Charter Jet One Company</div>
+  <h1>PRIVATE&nbsp;JET&nbsp;<span class="one">ONE</span></h1>
+  <div class="sub">The world's first fully autonomous, AI-agent-run private jet brokerage.
+  The entire planet flows in → an army of agents runs every step → operators fly → clients come back. Forever.</div>
+  <div class="tag">⚡ Your jet. One minute. One call.</div>
+</header>
+
+<section>
+  <h2>The Machine — Client ⇄ Private Jet One ⇄ Operator</h2>
+  <div class="diagram">
+    <pre class="mermaid">
+flowchart TB
+  subgraph WORLD["&#127757; THE ENTIRE WORLD &mdash; Demand"]
+    direction LR
+    G1["Google searchers"]
+    G2["Instagram / TikTok / YouTube"]
+    G3["Referrals &amp; VIPs"]
+    G4["Family offices &amp; concierges"]
+    G5["Returning clients"]
+  end
+
+  subgraph DEMAND["&#129522; DEMAND INTELLIGENCE &mdash; we know WHO &amp; capture every search"]
+    direction LR
+    ATLAS["ATLAS&#183;programmatic SEO (1000s of route pages)"]
+    IRIS["IRIS&#183;visitor de-anonymize + intent data"]
+    MAGNET["MAGNET&#183;paid ads + retargeting"]
+  end
+
+  subgraph BRAIN["&#129504; PRIVATE JET ONE &mdash; HERMES Orchestrator (the brain)"]
+    direction TB
+    RADAR["RADAR&#183;capture + qualify"]
+    QUILL["QUILL&#183;instant quote under 60s"]
+    PRISM["PRISM&#183;dynamic pricing + margin"]
+    SAFE["SENTINEL&#183;safety vetting &nbsp;|&nbsp; GUARDIAN&#183;KYC/AML"]
+    KEY["KEYSTONE&#183;contract + e-sign"]
+    LEDGER["LEDGER&#183;pay + escrow"]
+    CONC["JUNO + VEGA&#183;24/7 chat + voice concierge"]
+    OPSX["DISPATCH&#183;ops/FBO &nbsp;|&nbsp; NIMBUS&#183;live flight watch"]
+    ECHO["ECHO&#183;retain + empty-leg matching"]
+    RADAR --> QUILL --> PRISM --> SAFE --> KEY --> LEDGER --> CONC --> OPSX --> ECHO
+  end
+
+  subgraph SUPPLY["&#9992;&#65039; SUPPLY &mdash; Avinode + 7,000+ operators worldwide"]
+    direction LR
+    AVI["Avinode Marketplace API"]
+    OPS["Operators (live availability)"]
+    PNODE["Paynode escrow"]
+  end
+
+  FLY["&#9992;&#65039;&nbsp; OPERATOR FLIES THE CLIENT"]
+
+  WORLD ==> DEMAND
+  DEMAND ==>|"land on PJ1"| BRAIN
+  BRAIN ==>|"RFQ + payment OUT &#9658;"| SUPPLY
+  SUPPLY ==>|"&#9668; availability + quotes IN"| BRAIN
+  SUPPLY ==> FLY
+  FLY ==>|"post-flight &rarr; re-engage &#8635;"| WORLD
+    </pre>
+    <div class="legend">
+      <span><span class="dot" style="background:#d4af37"></span><b>Gold flow</b> = a client's journey</span>
+      <span><span class="dot" style="background:#1f7a4d"></span><b>Brain</b> = autonomous agents</span>
+      <span>💵 Money: client pays IN → margin kept → operator paid OUT via escrow</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <h2>The Agent Army — A to Z (every dimension of the business)</h2>
+  <div class="grid" id="azgrid"></div>
+</section>
+
+<section class="pad">
+  <h2>"I must know WHO searched" — the Demand Intelligence layer</h2>
+  <div class="two">
+    <div class="box">
+      <h4>✅ What we CAN do (legally + powerfully)</h4>
+      <ul>
+        <li><b>Capture the search itself</b> — ATLAS builds a page for every city-pair, so the searcher lands on <i>you</i>, not a competitor.</li>
+        <li><b>De-anonymize site visitors</b> — IRIS uses tools like RB2B / Vector / Clearbit Reveal to identify the company (and often the person) behind anonymous traffic.</li>
+        <li><b>Buy intent signals</b> — Bombora / 6sense / ZoomInfo show which companies are actively researching private travel <i>right now</i>.</li>
+        <li><b>Enrich every lead</b> — Apollo / Clearbit turn one email into a full profile: net worth signals, company, role, travel patterns.</li>
+        <li><b>Retarget + lookalikes</b> — MAGNET follows every visitor across Google/Meta and finds 10,000 more people just like your best clients.</li>
+        <li><b>Identity graphs</b> — match HNW/UHNW audiences for outreach.</li>
+      </ul>
+    </div>
+    <div class="box warn">
+      <h4>⚠️ The honest line (so we never get sued)</h4>
+      <ul>
+        <li>Google does <b>not</b> hand you the name of everyone who types "private jet." Nobody can legally do that.</li>
+        <li>What we <b>can</b> do is win the search, ID the ones who visit, and buy intent on the rest — that captures ~90% of the value of "knowing who."</li>
+        <li>All of it must respect <b>GDPR / CCPA</b> — consent banners, opt-outs, proper data handling. We build this in from day one (GUARDIAN owns it).</li>
+        <li>Done right, this is <i>more</i> valuable than a name list: you reach people <b>at the moment they want to fly.</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Private Jet One &mdash; architecture v1 &middot; a Charter Jet One company &middot; built for global autonomous scale
+</footer>
+
+<script>
+  const AZ = [
+   ["A","ATLAS","SEO &amp; Content","Builds &amp; maintains 1000s of programmatic route pages so every search lands on PJ1.",1],
+   ["B","BEACON","Brand &amp; Social","Runs Instagram, TikTok, LinkedIn, YouTube — always-on luxury presence &amp; viral content.",0],
+   ["C","CLOSER","Sales &amp; Negotiation","Handles objections, re-quotes, holds aircraft, converts the quote into a booking.",1],
+   ["D","DISPATCH","Ops Coordination","Confirms operator, FBO, slots, crew, ground transport, catering.",1],
+   ["E","ECHO","CRM &amp; Retention","Stores preferences, predicts the next trip, matches empty legs to each client.",1],
+   ["F","FORECAST","Demand &amp; Pricing AI","Predicts demand, surge windows, and repositioning costs to optimize margin.",0],
+   ["G","GUARDIAN","KYC / AML / Fraud","ID checks, OFAC sanctions/PEP screening, source-of-funds, GDPR/CCPA compliance.",1],
+   ["H","HERMES","The Orchestrator","The brain. Routes every trip between agents and escalates to humans when needed.",1],
+   ["I","IRIS","Identity &amp; Intent","De-anonymizes visitors, buys intent data — tells you WHO is in-market now.",1],
+   ["J","JUNO","24/7 Chat Concierge","Tireless text/WhatsApp concierge — booking, changes, questions, any timezone.",1],
+   ["K","KEYSTONE","Contracts &amp; Legal","Generates charter agreement + 14 CFR Part 295 broker disclosure, e-sign.",1],
+   ["L","LEDGER","Payments &amp; Escrow","Collects client funds, pays operators via escrow, reconciles per-trip P&amp;L.",1],
+   ["M","MAGNET","Paid Acquisition","Google Ads, Meta, retargeting, lookalike audiences — fills the funnel.",1],
+   ["N","NIMBUS","Live Flight Watch","Tracks flights, weather, delays; proactively rebooks on disruption.",1],
+   ["O","ORACLE","Market Intelligence","Watches competitor pricing &amp; availability; keeps PJ1 sharpest on price.",0],
+   ["P","PRISM","Dynamic Pricing","Operator cost + margin + taxes + fuel → the all-in client price, optimized.",1],
+   ["Q","QUILL","Instant Quote Engine","Turns a request into a beautiful good/better/best quote in under 60 seconds.",1],
+   ["R","RADAR","Lead Capture","Captures &amp; qualifies every inquiry across web, chat, WhatsApp, phone, email.",1],
+   ["S","SENTINEL","Safety Vetting","Verifies Part 135 cert, ARGUS/Wyvern rating, insurance — kills unsafe lift.",1],
+   ["T","TESSERA","Lifestyle Logistics","Hotels, cars, yachts, dining, events — the full luxury trip, not just the jet.",0],
+   ["U","URSA","Analytics &amp; BI","The data warehouse + dashboards — every KPI, every trip, real-time.",0],
+   ["V","VEGA","Voice Concierge","Human-sounding AI phone agent for inbound + outbound calls, 24/7.",1],
+   ["W","WHISPER","Localization","Speaks every language — the entire world books in its own tongue.",0],
+   ["X","XENO","Partnerships &amp; API","Plugs into family offices, hotels, concierge networks; opens new demand.",0],
+   ["Y","YIELD","Revenue Optimization","Upsells jet cards, memberships, add-ons; maximizes lifetime value.",0],
+   ["Z","ZEPHYR","Reputation &amp; NPS","Collects reviews, monitors sentiment, protects the 5-star brand.",0],
+  ];
+  const grid = document.getElementById('azgrid');
+  grid.innerHTML = AZ.map(function(a){
+    return '<div class="card"><div class="L">'+a[0]+'</div>'+
+      '<div class="role">'+a[2]+'</div>'+
+      '<h3>'+a[1]+'</h3><p>'+a[3]+'</p>'+
+      (a[4]? '<span class="core">PHASE 1 CORE</span>':'')+'</div>';
+  }).join('');
+
+  mermaid.initialize({ startOnLoad:true, theme:'dark',
+    themeVariables:{ primaryColor:'#11152a', primaryBorderColor:'#d4af37',
+      primaryTextColor:'#e8ecf6', lineColor:'#d4af37', fontSize:'13px',
+      clusterBkg:'#0e1224', clusterBorder:'#2a3358' } });
+</script>
+</body>
+</html>

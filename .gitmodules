@@ -1,0 +1,9 @@
+[submodule "jet"]
+	path = jet
+	url = https://github.com/ms478293/jet.git
+[submodule "landers/private-jetone"]
+	path = landers/private-jetone
+	url = https://github.com/ms478293/private-jetone.git
+[submodule "landers/jesko-jets"]
+	path = landers/jesko-jets
+	url = https://github.com/sdhami0071-ai/jesko-jets.git

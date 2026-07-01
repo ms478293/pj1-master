@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheap Private Jet Flights 2026 | Live Deals & Empty Legs</title>
+  <meta name="description" content="Browse cheap private jet flights and empty-leg deals updated daily — discounted one-ways from $4,200. Set a price alert or request a leg now.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ===== PJ1 Reset ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { min-height: 100vh; line-height: 1.5; text-rendering: optimizeLegibility; }
+    img, picture, video, canvas, svg { display: block; max-width: 100%; }
+    input, button, textarea, select { font: inherit; color: inherit; }
+    p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+    ul, ol { list-style: none; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; cursor: pointer; }
+
+    /* ===== PJ1 Animation Base ===== */
+    [data-scroll] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    [data-scroll].pj1-visible { opacity: 1; transform: translateY(0); }
+    [data-scroll="scale"] { opacity: 0; transform: scale(0.95) translateY(24px); }
+    [data-scroll="scale"].pj1-visible { opacity: 1; transform: scale(1) translateY(0); }
+    [data-scroll="fade"] { opacity: 0; transform: none; }
+    [data-scroll="fade"].pj1-visible { opacity: 1; }
+    [data-scroll="left"] { opacity: 0; transform: translateX(-40px); }
+    [data-scroll="left"].pj1-visible { opacity: 1; transform: translateX(0); }
+    [data-scroll="right"] { opacity: 0; transform: translateX(40px); }
+    [data-scroll="right"].pj1-visible { opacity: 1; transform: translateX(0); }
+    [data-scroll-delay="1"] { transition-delay: 0.1s; }
+    [data-scroll-delay="2"] { transition-delay: 0.2s; }
+    [data-scroll-delay="3"] { transition-delay: 0.3s; }
+    [data-scroll-delay="4"] { transition-delay: 0.4s; }
+    [data-scroll-delay="5"] { transition-delay: 0.5s; }
+    [data-scroll-delay="6"] { transition-delay: 0.6s; }
+    [data-stagger-child] { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    [data-stagger-child].pj1-visible { opacity: 1; transform: translateY(0); }
+    [data-sticky-header] { transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+    [data-sticky-header].pj1-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.08); }
+    [data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 101; width: 0%; transition: width 0.1s linear; }
+    [data-marquee] { overflow: hidden; white-space: nowrap; }
+    [data-accordion-item].pj1-open [data-accordion-icon] { transform: rotate(180deg); }
+    [data-accordion-icon] { transition: transform 0.3s ease; }
+    [data-tilt] { will-change: transform; }
+    .pj1-glow { position: absolute; pointer-events: none; transition: opacity 0.3s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      [data-scroll] { opacity: 1; transform: none; }
+    }
+
+    /* ===== Design Tokens ===== */
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --accent: #EF4444;
+      --accent-light: #FEF2F2;
+      --border: #E5E7EB;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.06);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.10);
+      --max: 1200px;
+      --pad: clamp(1rem, 4vw, 3rem);
+    }
+
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); }
+
+    /* ===== Header ===== */
+    .header { background: transparent; }
+    .header-inner { max-width: var(--max); margin: 0 auto; padding: 1rem var(--pad); display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 0.5rem; }
+    .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2s infinite; }
+    @keyframes pulse-dot { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5); opacity: 0.6; } }
+    .header-btn { background: var(--text); color: #fff; padding: 0.55rem 1.1rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .header-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+    /* ===== Hero ===== */
+    .hero { position: relative; overflow: hidden; padding: 6rem var(--pad) 4rem; }
+    .hero-inner { max-width: var(--max); margin: 0 auto; position: relative; z-index: 2; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent-light); color: var(--accent); padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1.5rem; }
+    .hero-badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse-dot 2s infinite; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; max-width: 800px; margin-bottom: 1rem; }
+    .hero p { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--text-secondary); max-width: 640px; line-height: 1.6; margin-bottom: 2rem; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--accent); color: #fff; padding: 0.9rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s ease, box-shadow 0.2s ease; box-shadow: 0 8px 24px rgba(239,68,68,0.25); position: relative; overflow: hidden; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(239,68,68,0.35); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 0.9rem 1.6rem; border-radius: 999px; font-weight: 700; font-size: 0.95rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn-secondary:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #D1D5DB; }
+
+    /* ===== Deal Feed ===== */
+    .deals { padding: 4rem var(--pad); }
+    .deals-inner { max-width: var(--max); margin: 0 auto; }
+    .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .section-title { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; }
+    .section-sub { color: var(--text-secondary); font-size: 0.95rem; max-width: 480px; }
+    .deal-scroll { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+    .deal-card { flex: 0 0 300px; scroll-snap-align: start; background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); padding: 1.5rem; box-shadow: var(--shadow); transition: transform 0.25s ease, box-shadow 0.25s ease; position: relative; overflow: hidden; }
+    .deal-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .deal-badge { position: absolute; top: 1rem; right: 1rem; background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.6rem; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; animation: badge-pulse 2s infinite; }
+    @keyframes badge-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); } 50% { box-shadow: 0 0 0 6px rgba(239,68,68,0); } }
+    .deal-route { display: flex; align-items: center; gap: 0.75rem; font-weight: 800; font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .deal-arrow { color: var(--text-secondary); }
+    .deal-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 1rem; }
+    .deal-meta span { display: flex; align-items: center; gap: 0.3rem; }
+    .deal-seats { background: var(--accent-light); color: var(--accent); padding: 0.15rem 0.5rem; border-radius: 4px; font-weight: 600; font-size: 0.75rem; }
+    .deal-price { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 1rem; }
+    .deal-price .slash { font-size: 0.9rem; color: var(--text-secondary); text-decoration: line-through; }
+    .deal-price .from { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
+    .deal-price .from span { font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); }
+    .deal-btn { width: 100%; background: var(--text); color: #fff; padding: 0.65rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.85rem; transition: background 0.2s ease; text-align: center; display: block; }
+    .deal-btn:hover { background: #374151; }
+
+    /* ===== Alert Section ===== */
+    .alert { padding: 4rem var(--pad); background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .alert-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .alert h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .alert p { color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .alert-form { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+    .alert-form input { flex: 1 1 260px; padding: 0.8rem 1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.9rem; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .alert-form input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(239,68,68,0.1); }
+    .alert-form button { background: var(--accent); color: #fff; padding: 0.8rem 1.4rem; border-radius: var(--radius-sm); font-weight: 700; font-size: 0.9rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .alert-form button:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(239,68,68,0.25); }
+
+    /* ===== Explainer ===== */
+    .explainer { padding: 4rem var(--pad); }
+    .explainer-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .explainer-inner { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .explainer h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; margin-bottom: 1rem; }
+    .explainer p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1rem; }
+    .explainer ul { display: flex; flex-direction: column; gap: 0.75rem; }
+    .explainer li { display: flex; align-items: flex-start; gap: 0.75rem; color: var(--text-secondary); font-size: 0.95rem; }
+    .explainer li svg { flex-shrink: 0; margin-top: 2px; }
+    .explainer-visual { background: linear-gradient(135deg, #FEF2F2 0%, #FFF 100%); border-radius: var(--radius); border: 1px solid var(--border); padding: 2rem; display: flex; align-items: center; justify-content: center; min-height: 280px; }
+    .explainer-visual svg { width: 100%; max-width: 320px; height: auto; }
+
+    /* ===== Steps ===== */
+    .steps { padding: 4rem var(--pad); background: var(--surface); border-top: 1px solid var(--border); }
+    .steps-inner { max-width: var(--max); margin: 0 auto; }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
+    .step-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.75rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .step-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+    .step-num { width: 40px; height: 40px; background: var(--accent); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-bottom: 1rem; }
+    .step-card h3 { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .step-card p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== FAQ ===== */
+    .faq { padding: 4rem var(--pad); }
+    .faq-inner { max-width: 720px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 0; font-weight: 700; font-size: 1rem; text-align: left; color: var(--text); }
+    .faq-trigger svg { flex-shrink: 0; margin-left: 1rem; }
+    .faq-content { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; padding-right: 2rem; }
+    .faq-content p { padding-bottom: 1.25rem; }
+
+    /* ===== Footer ===== */
+    .footer { background: #111827; color: #9CA3AF; padding: 3rem var(--pad); font-size: 0.85rem; }
+    .footer-inner { max-width: var(--max); margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 2rem; }
+    @media (min-width: 768px) { .footer-inner { grid-template-columns: 1.5fr 1fr 1fr 1fr; } }
+    .footer-brand { font-weight: 800; color: #fff; font-size: 1.1rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .footer p { line-height: 1.7; max-width: 340px; }
+    .footer h4 { color: #fff; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .footer a { display: block; margin-bottom: 0.5rem; transition: color 0.2s ease; }
+    .footer a:hover { color: #fff; }
+    .footer-legal { border-top: 1px solid #374151; margin-top: 2rem; padding-top: 1.5rem; grid-column: 1 / -1; text-align: center; line-height: 1.7; }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div data-scroll-progress style="background: var(--accent);"></div>
+
+  <!-- Sticky Header -->
+  <header data-sticky-header data-scroll-threshold="60" class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-dot"></span>
+        Private Jet One
+      </div>
+      <a href="https://privatejetone.vip/widget?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="header-btn" data-glow="rgba(255,255,255,0.12)">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" data-canvas="particles" data-particle-color="rgba(239,68,68,0.5)" data-particle-count="70">
+    <div class="hero-inner">
+      <div class="hero-badge" data-scroll data-scroll-delay="1">
+        <span class="hero-badge-dot"></span>
+        Updated today — 12 new empty legs
+      </div>
+      <h1 data-split="words">Cheap Private Jet Flights — Live Deals & Empty Legs.</h1>
+      <p data-scroll data-scroll-delay="2">Discounted private flights and repositioning empty legs, updated constantly. Grab one today or set a price alert for your route.</p>
+      <div class="hero-cta" data-scroll data-scroll-delay="3">
+        <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="btn-primary" data-glow="rgba(255,255,255,0.15)">
+          Browse All Cheap Flights
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="https://privatejetone.vip/widget?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="btn-secondary" data-glow="rgba(0,0,0,0.06)">
+          Get a Custom Low Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deal Feed -->
+  <section class="deals" id="deals">
+    <div class="deals-inner">
+      <div class="section-header" data-scroll>
+        <div>
+          <h2 class="section-title">Today's cheap flights</h2>
+          <p class="section-sub">Live empty-leg and one-way deals — when the aircraft needs to reposition, you save up to 75%.</p>
+        </div>
+      </div>
+      <div class="deal-scroll" data-scroll data-scroll="scale" data-stagger="120">
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-68%</span>
+          <div class="deal-route">
+            <span>Teterboro</span>
+            <span class="deal-arrow">→</span>
+            <span>Miami</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 14–16</span>
+            <span class="deal-seats">6 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$13,200</span>
+            <span class="from">$4,200 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-55%</span>
+          <div class="deal-route">
+            <span>Los Angeles</span>
+            <span class="deal-arrow">→</span>
+            <span>Las Vegas</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 14</span>
+            <span class="deal-seats">8 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$9,800</span>
+            <span class="from">$4,400 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-72%</span>
+          <div class="deal-route">
+            <span>Chicago</span>
+            <span class="deal-arrow">→</span>
+            <span>Aspen</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 15–17</span>
+            <span class="deal-seats">7 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$18,500</span>
+            <span class="from">$5,200 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-60%</span>
+          <div class="deal-route">
+            <span>Dallas</span>
+            <span class="deal-arrow">→</span>
+            <span>Denver</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 16</span>
+            <span class="deal-seats">6 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$12,000</span>
+            <span class="from">$4,800 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-65%</span>
+          <div class="deal-route">
+            <span>San Francisco</span>
+            <span class="deal-arrow">→</span>
+            <span>Seattle</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 15</span>
+            <span class="deal-seats">8 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$14,500</span>
+            <span class="from">$5,100 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+        <div class="deal-card" data-tilt="12" data-stagger-child>
+          <span class="deal-badge">-58%</span>
+          <div class="deal-route">
+            <span>Boston</span>
+            <span class="deal-arrow">→</span>
+            <span>West Palm Beach</span>
+          </div>
+          <div class="deal-meta">
+            <span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Jun 17–18</span>
+            <span class="deal-seats">7 seats</span>
+          </div>
+          <div class="deal-price">
+            <span class="slash">$11,200</span>
+            <span class="from">$4,700 <span>one-way</span></span>
+          </div>
+          <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd" class="deal-btn">Request This Leg</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Price Alert -->
+  <section class="alert">
+    <div class="alert-inner" data-scroll>
+      <h2>Set a price alert</h2>
+      <p>Get notified the moment an empty leg or discounted one-way matches your route and budget.</p>
+      <form class="alert-form" onsubmit="event.preventDefault(); alert('Thanks! You will be notified when matching deals appear.');">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">Create Alert</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Explainer -->
+  <section class="explainer">
+    <div class="explainer-inner">
+      <div data-scroll data-scroll-delay="1">
+        <h2>Why empty legs are so cheap</h2>
+        <p>An empty leg is a repositioning flight — the aircraft needs to get to its next pickup point with no passengers. Rather than fly empty, operators discount the leg by 50–75%.</p>
+        <p>You get the same aircraft, same crew, and same FBO experience at a fraction of the charter cost. The trade-off: you fly on the operator's schedule within a narrow window.</p>
+        <ul>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Same aircraft & crew as a full charter
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Discounts of 50–75% off standard pricing
+          </li>
+          <li>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Updated throughout the day as operators report legs
+          </li>
+        </ul>
+      </div>
+      <div class="explainer-visual" data-scroll data-scroll="right" data-scroll-delay="2">
+        <svg viewBox="0 0 320 200" fill="none">
+          <rect x="20" y="140" width="80" height="40" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+          <text x="60" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#EF4444">A → B</text>
+          <text x="60" y="178" text-anchor="middle" font-size="9" fill="#9CA3AF">Paid charter</text>
+          <rect x="220" y="140" width="80" height="40" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+          <text x="260" y="165" text-anchor="middle" font-size="12" font-weight="700" fill="#EF4444">B → A</text>
+          <text x="260" y="178" text-anchor="middle" font-size="9" fill="#9CA3AF">Empty leg</text>
+          <path d="M100 160 Q160 100 220 160" stroke="#EF4444" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arrowRed)"/>
+          <defs><marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L8 3 L0 6" fill="none" stroke="#EF4444" stroke-width="2"/></marker></defs>
+          <circle cx="160" cy="60" r="30" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+          <text x="160" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="#EF4444">-68%</text>
+          <text x="160" y="72" text-anchor="middle" font-size="9" fill="#9CA3AF">Your savings</text>
+          <line x1="160" y1="90" x2="160" y2="120" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 4"/>
+          <circle cx="160" cy="120" r="4" fill="#EF4444"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="steps-inner">
+      <div class="section-header" data-scroll>
+        <div>
+          <h2 class="section-title">How to book a deal fast</h2>
+          <p class="section-sub">Empty legs move in minutes. Here is the fastest way to lock one in.</p>
+        </div>
+      </div>
+      <div class="steps-grid" data-scroll data-stagger="150">
+        <div class="step-card" data-stagger-child>
+          <div class="step-num">1</div>
+          <h3>Browse the live feed</h3>
+          <p>Scroll through today's discounted legs. Filter by departure city, date window, or aircraft type.</p>
+        </div>
+        <div class="step-card" data-stagger-child>
+          <div class="step-num">2</div>
+          <h3>Tap "Request This Leg"</h3>
+          <p>Submit your details in under 60 seconds. We ping the operator instantly to confirm availability.</p>
+        </div>
+        <div class="step-card" data-stagger-child>
+          <div class="step-num">3</div>
+          <h3>Confirm & wheels up</h3>
+          <p>Once the operator confirms, lock it with a signed agreement and departure-time payment. Fly within hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="faq-inner">
+      <div class="section-header" data-scroll>
+        <h2 class="section-title">Frequently asked questions</h2>
+      </div>
+      <div data-accordion="single" data-scroll>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            What is an empty leg?
+            <svg data-accordion-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div data-accordion-content>
+            <p>An empty leg is a one-way flight where the aircraft must reposition with no passengers. Operators sell these seats at 50–75% off to recover some operating cost. You get the exact same plane, crew, and service as a paid charter.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            Can I bring pets or extra luggage?
+            <svg data-accordion-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div data-accordion-content>
+            <p>Yes. Most empty legs allow pets and standard luggage loads. Just mention it in your request so the operator can confirm weight-and-balance before you book. Golf bags and skis are usually fine on midsize or larger aircraft.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            How far in advance do I need to book?
+            <svg data-accordion-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div data-accordion-content>
+            <p>Empty legs are first-come, first-served. Some deals are posted 24–72 hours ahead; others appear same-day. The fastest clients request within minutes of the alert. We recommend setting a price alert for your preferred routes.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            Are the prices really all-inclusive?
+            <svg data-accordion-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div data-accordion-content>
+            <p>Quoted empty-leg prices include aircraft, crew, fuel, and FBO fees. Catering, de-icing, and international handling may be additional. Your final quote itemizes every line before you sign — no hidden fees.</p>
+          </div>
+        </div>
+        <div class="faq-item" data-accordion-item>
+          <button class="faq-trigger" data-accordion-trigger>
+            What happens if the trip cancels?
+            <svg data-accordion-icon width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div data-accordion-content>
+            <p>Empty legs are tied to the original charter. If the primary trip changes, the empty leg may be adjusted or cancelled. We notify you immediately and offer alternatives. We recommend travel insurance for time-sensitive trips.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand"><span class="logo-dot" style="background:#EF4444;"></span>Private Jet One</div>
+        <p>Your broker for empty-leg deals, custom charters, and group pricing across North America and beyond.</p>
+      </div>
+      <div>
+        <h4>Deals</h4>
+        <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd">Live Empty Legs</a>
+        <a href="https://privatejetone.vip/empty-legs?utm_source=cheapprivatejetflights.com&utm_medium=emd">One-Way Deals</a>
+        <a href="https://privatejetone.vip/widget?utm_source=cheapprivatejetflights.com&utm_medium=emd">Custom Quote</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Safety</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+      <div class="footer-legal">
+        Private Jet One is an air charter broker and does not own, operate, or maintain aircraft. All flights are operated by FAA-certificated Part 135 air carriers. Prices are estimates and subject to aircraft availability, routing, and scheduling. Empty-leg availability changes in real time and is not guaranteed until a signed agreement and deposit are received.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== PJ1 Engine Inline ===== */
+    const PJ1 = (function() {
+      'use strict';
+      const init = () => {
+        initScroll(); initSplit(); initCounter(); initTilt(); initGlow();
+        initCanvas(); initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+      };
+      const initScroll = () => {
+        const els = document.querySelectorAll('[data-scroll]');
+        if (!els.length) return;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              el.classList.add('pj1-visible');
+              const stagger = parseInt(el.dataset.stagger || '0');
+              if (stagger > 0) {
+                el.querySelectorAll('[data-stagger-child]').forEach((child, i) => {
+                  setTimeout(() => child.classList.add('pj1-visible'), i * stagger);
+                });
+              }
+              if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        els.forEach(el => observer.observe(el));
+      };
+      const initSplit = () => {
+        document.querySelectorAll('[data-split]').forEach(el => {
+          const type = el.dataset.split || 'chars';
+          const text = el.textContent.trim();
+          el.innerHTML = '';
+          el.style.opacity = '1';
+          if (type === 'chars') {
+            [...text].forEach((char, i) => {
+              const span = document.createElement('span');
+              span.textContent = char === ' ' ? '\u00A0' : char;
+              span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+              span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s`;
+              el.appendChild(span);
+            });
+            requestAnimationFrame(() => {
+              el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0) rotate(0deg)'; });
+            });
+          } else if (type === 'words') {
+            text.split(/\s+/).forEach((word, i) => {
+              const span = document.createElement('span');
+              span.textContent = word;
+              span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+              span.style.transition = `opacity 0.5s ease ${i*0.08}s, transform 0.5s ease ${i*0.08}s`;
+              el.appendChild(span);
+            });
+            requestAnimationFrame(() => {
+              el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0)'; });
+            });
+          }
+        });
+      };
+      const initCounter = () => {
+        const els = document.querySelectorAll('[data-counter]');
+        if (!els.length) return;
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              const el = entry.target;
+              const target = parseFloat(el.dataset.counter);
+              const duration = parseInt(el.dataset.duration) || 2000;
+              const prefix = el.dataset.prefix || '';
+              const suffix = el.dataset.suffix || '';
+              const decimals = parseInt(el.dataset.decimals) || 0;
+              const startTime = performance.now();
+              const tick = (now) => {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 3);
+                const current = (ease * target).toFixed(decimals);
+                el.textContent = prefix + Number(current).toLocaleString() + suffix;
+                if (progress < 1) requestAnimationFrame(tick);
+              };
+              requestAnimationFrame(tick);
+              observer.unobserve(el);
+            }
+          });
+        }, { threshold: 0.4 });
+        els.forEach(el => observer.observe(el));
+      };
+      const initTilt = () => {
+        document.querySelectorAll('[data-tilt]').forEach(el => {
+          el.style.transformStyle = 'preserve-3d';
+          el.style.transition = 'transform 0.25s ease-out';
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            const max = parseFloat(el.dataset.tilt) || 15;
+            const rx = (y - 0.5) * -max;
+            const ry = (x - 0.5) * max;
+            el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+          });
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+          });
+        });
+      };
+      const initGlow = () => {
+        document.querySelectorAll('[data-glow]').forEach(el => {
+          const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+          el.style.position = 'relative';
+          el.style.overflow = 'hidden';
+          const glow = document.createElement('div');
+          glow.className = 'pj1-glow';
+          glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+          el.appendChild(glow);
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            glow.style.left = (e.clientX - rect.left) + 'px';
+            glow.style.top = (e.clientY - rect.top) + 'px';
+            glow.style.opacity = '1';
+          });
+          el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+        });
+      };
+      const initCanvas = () => {
+        document.querySelectorAll('[data-canvas]').forEach(el => {
+          const type = el.dataset.canvas;
+          const canvas = document.createElement('canvas');
+          canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+          el.style.position = 'relative';
+          el.insertBefore(canvas, el.firstChild);
+          const ctx = canvas.getContext('2d');
+          let w, h, animId;
+          const resize = () => {
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            w = canvas.width = el.offsetWidth * dpr;
+            h = canvas.height = el.offsetHeight * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resize();
+          window.addEventListener('resize', resize);
+          const stop = () => { if (animId) cancelAnimationFrame(animId); };
+          if (type === 'aurora') {
+            const waves = [
+              { y: 0.35, amp: 0.12, freq: 0.002, speed: 0.0006, color: 'rgba(30,41,59,0.25)' },
+              { y: 0.55, amp: 0.18, freq: 0.003, speed: 0.0008, color: 'rgba(232,213,183,0.22)' },
+              { y: 0.75, amp: 0.10, freq: 0.0018, speed: 0.0004, color: 'rgba(148,163,184,0.15)' }
+            ];
+            let time = 0;
+            const draw = () => {
+              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              const W = w / dpr, H = h / dpr;
+              ctx.clearRect(0, 0, W, H);
+              time += 1;
+              waves.forEach(wave => {
+                ctx.fillStyle = wave.color;
+                ctx.beginPath();
+                ctx.moveTo(0, H);
+                for (let x = 0; x <= W; x += 4) {
+                  const y = H * wave.y + Math.sin(x * wave.freq + time * wave.speed) * H * wave.amp;
+                  ctx.lineTo(x, y);
+                }
+                ctx.lineTo(W, H);
+                ctx.closePath();
+                ctx.fill();
+              });
+              animId = requestAnimationFrame(draw);
+            };
+            draw();
+          } else if (type === 'particles') {
+            const count = parseInt(el.dataset.particleCount) || 60;
+            const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+            const particles = [];
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            const W0 = () => w / dpr;
+            const H0 = () => h / dpr;
+            for (let i = 0; i < count; i++) {
+              particles.push({
+                x: Math.random() * W0(), y: Math.random() * H0(),
+                r: Math.random() * 2.5 + 0.5,
+                vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2,
+                opacity: Math.random() * 0.5 + 0.2
+              });
+            }
+            const draw = () => {
+              const W = W0(), H = H0();
+              ctx.clearRect(0, 0, W, H);
+              particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+                if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                const alpha = (p.opacity * 0.6).toFixed(2);
+                ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+                ctx.fill();
+              });
+              for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                  const dx = particles[i].x - particles[j].x;
+                  const dy = particles[i].y - particles[j].y;
+                  const dist = Math.sqrt(dx*dx + dy*dy);
+                  if (dist < 120) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                    ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')');
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                  }
+                }
+              }
+              animId = requestAnimationFrame(draw);
+            };
+            draw();
+          }
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stop();
+            else if (type === 'aurora') { let time = 0; draw(); }
+          });
+        });
+      };
+      const initAccordion = () => {
+        document.querySelectorAll('[data-accordion]').forEach(el => {
+          const items = el.querySelectorAll('[data-accordion-item]');
+          const single = el.dataset.accordion === 'single';
+          items.forEach(item => {
+            const trigger = item.querySelector('[data-accordion-trigger]');
+            const content = item.querySelector('[data-accordion-content]');
+            if (!trigger || !content) return;
+            content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+            trigger.addEventListener('click', () => {
+              const isOpen = item.classList.contains('pj1-open');
+              if (single) {
+                items.forEach(i => { i.classList.remove('pj1-open'); const c = i.querySelector('[data-accordion-content]'); if (c) c.style.maxHeight = '0'; });
+              }
+              if (!isOpen) { item.classList.add('pj1-open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+              else { item.classList.remove('pj1-open'); content.style.maxHeight = '0'; }
+            });
+          });
+        });
+      };
+      const initStickyHeader = () => {
+        const header = document.querySelector('[data-sticky-header]');
+        if (!header) return;
+        const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+        const onScroll = () => {
+          if (window.scrollY > threshold) header.classList.add('pj1-sticky');
+          else header.classList.remove('pj1-sticky');
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      };
+      const initScrollProgress = () => {
+        const bar = document.querySelector('[data-scroll-progress]');
+        if (!bar) return;
+        window.addEventListener('scroll', () => {
+          const st = window.scrollY;
+          const dh = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = dh > 0 ? (st / dh) * 100 : 0;
+          bar.style.width = pct + '%';
+        }, { passive: true });
+      };
+      const initMarquee = () => {
+        document.querySelectorAll('[data-marquee]').forEach(el => {
+          const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+          const content = el.innerHTML.trim();
+          el.innerHTML = '';
+          const track = document.createElement('div');
+          track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+          track.innerHTML = content + content + content + content;
+          el.appendChild(track);
+          let x = 0;
+          const step = () => {
+            x -= speed;
+            const itemW = track.scrollWidth / 4;
+            if (Math.abs(x) >= itemW) x = 0;
+            track.style.transform = `translateX(${x}px)`;
+            requestAnimationFrame(step);
+          };
+          step();
+        });
+      };
+      return { init };
+    })();
+    document.addEventListener('DOMContentLoaded', PJ1.init);
+  </script>
+</body>
+</html>

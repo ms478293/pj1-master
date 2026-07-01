@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jet Cost Per Hour 2026 | Hourly Rates by Aircraft Class</title>
+<meta name="description" content="Private jet cost per hour by class — turboprop to ultra-long. Real 2026 hourly rates, example tail types, and what the rate includes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* === RESET === */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.5; color: #1a1a1a; background: #FAFAFA; overflow-x: hidden; }
+img, svg, canvas, video { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+
+/* === PJ1 BASE === */
+[data-scroll] { opacity: 0; transform: translateY(24px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+[data-scroll].pj1-visible { opacity: 1; transform: translateY(0); }
+[data-scroll="scale"] { opacity: 0; transform: scale(0.95) translateY(24px); }
+[data-scroll="scale"].pj1-visible { opacity: 1; transform: scale(1) translateY(0); }
+[data-scroll="fade"] { opacity: 0; transform: none; }
+[data-scroll="fade"].pj1-visible { opacity: 1; }
+[data-scroll="left"] { opacity: 0; transform: translateX(-40px); }
+[data-scroll="left"].pj1-visible { opacity: 1; transform: translateX(0); }
+[data-scroll="right"] { opacity: 0; transform: translateX(40px); }
+[data-scroll="right"].pj1-visible { opacity: 1; transform: translateX(0); }
+[data-scroll-delay="1"] { transition-delay: 0.1s; }
+[data-scroll-delay="2"] { transition-delay: 0.2s; }
+[data-scroll-delay="3"] { transition-delay: 0.3s; }
+[data-scroll-delay="4"] { transition-delay: 0.4s; }
+[data-scroll-delay="5"] { transition-delay: 0.5s; }
+[data-stagger-child] { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+[data-stagger-child].pj1-visible { opacity: 1; transform: translateY(0); }
+[data-sticky-header] { transition: background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+[data-sticky-header].pj1-sticky { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 20px rgba(0,0,0,0.06); }
+[data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 101; width: 0%; transition: width 0.1s linear; background: #059669; }
+[data-accordion] [data-accordion-content] { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.4s ease; }
+[data-accordion-item].pj1-open [data-accordion-content] { max-height: 500px; }
+[data-accordion-item].pj1-open [data-accordion-icon] { transform: rotate(180deg); }
+[data-accordion-icon] { transition: transform 0.3s ease; }
+[data-tilt] { will-change: transform; transform-style: preserve-3d; transition: transform 0.25s ease-out; }
+.pj1-glow { position: absolute; pointer-events: none; transition: opacity 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+*, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+[data-scroll] { opacity: 1; transform: none; }
+}
+
+/* === CUSTOM === */
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .container { padding: 0 40px; } }
+@media (min-width: 1024px) { .container { padding: 0 60px; } }
+.section { padding: 80px 0; }
+@media (min-width: 768px) { .section { padding: 120px 0; } }
+.mono { font-family: 'Space Mono', monospace; }
+
+.header { background: transparent; padding: 16px 0; position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em; }
+.nav { display: none; }
+@media (min-width: 768px) { .nav { display: flex; gap: 32px; align-items: center; } }
+.nav a { font-size: 0.85rem; font-weight: 500; opacity: 0.6; transition: opacity 0.2s; }
+.nav a:hover { opacity: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.85rem; transition: all 0.2s ease; }
+.btn-primary { background: #059669; color: #fff; }
+.btn-primary:hover { background: #047857; transform: translateY(-1px); }
+.btn-secondary { background: rgba(0,0,0,0.04); color: #1a1a1a; border: 1px solid rgba(0,0,0,0.08); }
+.btn-secondary:hover { background: rgba(0,0,0,0.06); }
+
+.header.pj1-sticky { background: rgba(250,250,250,0.92); }
+
+.hero { position: relative; min-height: 85vh; display: flex; align-items: center; padding-top: 100px; padding-bottom: 60px; overflow: hidden; }
+.hero .container { position: relative; z-index: 1; }
+.hero-grid { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; } }
+.hero-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; color: #111; }
+.hero-subtitle { font-size: clamp(1rem, 1.5vw, 1.15rem); opacity: 0.6; max-width: 520px; margin-bottom: 32px; line-height: 1.6; }
+.cta-row { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+
+.table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid rgba(0,0,0,0.08); background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.04); }
+.pj1-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.pj1-table th { text-align: left; padding: 16px 18px; background: #f5f5f5; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #666; white-space: nowrap; }
+.pj1-table td { padding: 16px 18px; border-top: 1px solid rgba(0,0,0,0.05); transition: background 0.2s; }
+.pj1-table tr:hover td { background: rgba(5,150,105,0.04); }
+.price-cell { font-weight: 700; color: #059669; font-size: 1.05rem; }
+
+.cards-grid { display: grid; gap: 20px; }
+@media (min-width: 768px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+.card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; padding: 28px; transition: box-shadow 0.2s, transform 0.2s; }
+.card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); transform: translateY(-2px); }
+.card-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(5,150,105,0.1); color: #059669; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; margin-bottom: 16px; }
+.card-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+.card-text { font-size: 0.85rem; opacity: 0.6; line-height: 1.6; }
+
+.clarifier-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .clarifier-grid { grid-template-columns: repeat(2, 1fr); } }
+.clarifier-card { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 16px; padding: 32px; position: relative; overflow: hidden; }
+.clarifier-title { font-weight: 700; font-size: 1.2rem; margin-bottom: 12px; }
+.clarifier-list { list-style: none; }
+.clarifier-list li { padding: 8px 0; font-size: 0.9rem; opacity: 0.7; display: flex; align-items: flex-start; gap: 10px; }
+.clarifier-list li::before { content: '—'; opacity: 0.3; }
+
+.faq-item { border-bottom: 1px solid rgba(0,0,0,0.08); }
+.faq-trigger { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 20px 0; font-size: 1rem; font-weight: 600; text-align: left; color: #111; }
+.faq-content { font-size: 0.9rem; opacity: 0.7; line-height: 1.7; padding-bottom: 20px; max-width: 720px; }
+
+footer { background: #111; color: #f5f5f5; padding: 80px 0 40px; }
+.footer-grid { display: grid; gap: 40px; margin-bottom: 60px; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1fr auto; align-items: center; } }
+.footer-brand .logo { font-size: 1.2rem; margin-bottom: 8px; display: inline-block; }
+.footer-brand p { font-size: 0.85rem; opacity: 0.5; }
+.footer-cta { display: flex; flex-direction: column; gap: 12px; }
+.compliance { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; margin-bottom: 24px; }
+.compliance p { font-size: 0.75rem; color: rgba(245,245,245,0.4); line-height: 1.6; max-width: 800px; }
+.copyright { font-size: 0.75rem; opacity: 0.35; }
+
+.section-label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #059669; margin-bottom: 12px; }
+.section-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 700; line-height: 1.15; margin-bottom: 16px; color: #111; }
+.section-desc { font-size: 1rem; opacity: 0.55; max-width: 600px; line-height: 1.6; margin-bottom: 48px; }
+
+.lead-form { background: #fff; border: 1px solid rgba(0,0,0,0.06); border-radius: 12px; padding: 20px; margin-top: 20px; }
+.lead-form-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 12px; color: #111; }
+.lead-form-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .lead-form-grid { grid-template-columns: 1fr 1fr auto; } }
+.lead-form-grid input { width: 100%; padding: 10px 12px; background: rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; color: #1a1a1a; font-size: 0.85rem; }
+.lead-form-grid button { padding: 10px 16px; font-size: 0.8rem; }
+
+.trust-marquee { padding: 20px 0; background: rgba(0,0,0,0.02); border-top: 1px solid rgba(0,0,0,0.06); border-bottom: 1px solid rgba(0,0,0,0.06); margin-top: 40px; overflow: hidden; }
+.trust-marquee span { display: inline-block; padding: 0 32px; font-size: 0.75rem; opacity: 0.35; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.hero-grid-canvas { position: absolute; inset: 0; z-index: 0; }
+
+@media (max-width: 640px) {
+.hero-title { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+
+<div data-scroll-progress></div>
+
+<header class="header" data-sticky-header data-scroll-threshold="50">
+<div class="container header-inner">
+<a href="#" class="logo">Private Jet One</a>
+<nav class="nav">
+<a href="#rates">Rates</a>
+<a href="#includes">What's Included</a>
+<a href="#clarifier">Clarifier</a>
+<a href="#faq">FAQ</a>
+<a href="https://privatejetone.vip/widget?utm_source=jetcostperhour.com&utm_medium=emd" class="btn btn-primary">Get a Firm Hourly Quote</a>
+</nav>
+</div>
+</header>
+
+<section class="hero" id="rates">
+<div class="hero-grid-canvas" id="heroCanvasContainer"></div>
+<div class="container">
+<div class="hero-grid">
+<div>
+<h1 class="hero-title" data-split="chars">Private Jet Cost Per Hour — Every Class, Real 2026 Rates.</h1>
+<p class="hero-subtitle">From $1,800 to $14,000 an hour depending on the aircraft. Here's the full hourly-rate table by class and tail type, what drives it, and how to get a firm number.</p>
+<div class="cta-row" data-scroll data-scroll-delay="2">
+<a href="https://privatejetone.vip/widget?utm_source=jetcostperhour.com&utm_medium=emd" class="btn btn-primary">Get a Firm Hourly Quote</a>
+</div>
+<div class="lead-form" data-scroll data-scroll-delay="3">
+<div class="lead-form-title">Get rates sent to your inbox</div>
+<div class="lead-form-grid">
+<input type="text" placeholder="Your name">
+<input type="email" placeholder="Email address">
+<button class="btn btn-secondary" onclick="alert('Thanks — rates sent to your inbox.')">Send Rates</button>
+</div>
+</div>
+</div>
+<div class="table-wrap" data-scroll="scale" data-scroll-delay="1" data-tilt="8" data-glow="rgba(5,150,105,0.12)">
+<table class="pj1-table">
+<thead>
+<tr>
+<th>Class</th>
+<th>Example Tail</th>
+<th>Seats</th>
+<th>2026 Rate / hr</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Turboprop</strong></td><td>King Air 350</td><td>8</td><td class="price-cell mono" data-counter="1800" data-prefix="$" data-suffix="" data-duration="1500">$1,800</td></tr>
+<tr><td><strong>Light</strong></td><td>Citation CJ3 / Phenom 300</td><td>6–7</td><td class="price-cell mono" data-counter="3200" data-prefix="$" data-suffix="" data-duration="1500">$3,200</td></tr>
+<tr><td><strong>Midsize</strong></td><td>Hawker 900XP / Learjet 60</td><td>8</td><td class="price-cell mono" data-counter="4400" data-prefix="$" data-suffix="" data-duration="1500">$4,400</td></tr>
+<tr><td><strong>Super-mid</strong></td><td>Challenger 350 / Citation X</td><td>9</td><td class="price-cell mono" data-counter="6500" data-prefix="$" data-suffix="" data-duration="1500">$6,500</td></tr>
+<tr><td><strong>Heavy</strong></td><td>Gulfstream G450 / Falcon 2000</td><td>12–14</td><td class="price-cell mono" data-counter="9500" data-prefix="$" data-suffix="" data-duration="1500">$9,500</td></tr>
+<tr><td><strong>Ultra-long</strong></td><td>Global 6000 / G650</td><td>13–16</td><td class="price-cell mono" data-counter="13500" data-prefix="$" data-suffix="" data-duration="1500">$13,500</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="trust-marquee" data-marquee data-marquee-speed="0.8">
+<span>Part 135 Operators</span>
+<span>•</span>
+<span>Real 2026 Rates</span>
+<span>•</span>
+<span>No Hidden Fees</span>
+<span>•</span>
+<span>Instant Quotes</span>
+<span>•</span>
+<span>24/7 Concierge</span>
+<span>•</span>
+<span>Worldwide Fleet</span>
+<span>•</span>
+</div>
+</section>
+
+<section class="section" id="includes">
+<div class="container">
+<div class="section-label" data-scroll>What's included</div>
+<h2 class="section-title" data-scroll>What's In (and Not In) the Hourly Rate</h2>
+<p class="section-desc" data-scroll>The hourly rate covers aircraft, crew, fuel, and standard landing. Here's what else shows up on the invoice.</p>
+<div class="cards-grid" data-scroll data-stagger="100">
+<div class="card" data-stagger-child>
+<div class="card-icon">✓</div>
+<div class="card-title">Aircraft & Crew</div>
+<p class="card-text">Captain, first officer (on larger jets), and the aircraft itself including all standard maintenance and insurance.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon">✓</div>
+<div class="card-title">Fuel & Oil</div>
+<p class="card-text">Jet-A fuel for the quoted flight hours, including taxi and climb. Fuel surcharges may apply if prices spike.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon">✓</div>
+<div class="card-title">Standard Landing</div>
+<p class="card-text">One landing and handling cycle per quoted leg. Additional stops or premium airports cost extra.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(220,38,38,0.08);color:#DC2626;">✕</div>
+<div class="card-title">Repositioning</div>
+<p class="card-text">The empty leg to get the aircraft to your origin is almost never included in the hourly rate.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(220,38,38,0.08);color:#DC2626;">✕</div>
+<div class="card-title">FET 7.5%</div>
+<p class="card-text">Federal Excise Tax is added to the base flight cost. It is not baked into the quoted hourly rate.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(220,38,38,0.08);color:#DC2626;">✕</div>
+<div class="card-title">Catering & Ground</div>
+<p class="card-text">Premium meals, champagne, ground transport, and Wi-Fi are billed separately on most invoices.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="clarifier">
+<div class="container">
+<div class="section-label" data-scroll>Clarifier</div>
+<h2 class="section-title" data-scroll>Hourly Rate vs. Total Trip Cost</h2>
+<p class="section-desc" data-scroll>Don't multiply hours by rate and stop. Here's what turns an hourly rate into an all-in trip total.</p>
+<div class="clarifier-grid" data-scroll data-stagger="120">
+<div class="clarifier-card" data-stagger-child data-tilt="6">
+<div class="clarifier-title">The Hourly Rate</div>
+<ul class="clarifier-list">
+<li>Quoted per flight hour (wheels-up to wheels-down)</li>
+<li>Usually 6-minute minimums</li>
+<li>Excludes taxi, wait, and repositioning</li>
+<li>Excludes taxes and fees</li>
+<li>Good for comparing aircraft classes</li>
+</ul>
+</div>
+<div class="clarifier-card" data-stagger-child data-tilt="6">
+<div class="clarifier-title">The Total Trip Cost</div>
+<ul class="clarifier-list">
+<li>Base flight hours × hourly rate</li>
+<li>Plus repositioning / empty-leg fee</li>
+<li>Plus FET 7.5%</li>
+<li>Plus landing, handling, parking</li>
+<li>Plus catering, crew, and ground transport</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="differs">
+<div class="container">
+<div class="section-label" data-scroll>Why rates differ</div>
+<h2 class="section-title" data-scroll>Why Two Jets in the Same Class Can Differ</h2>
+<p class="section-desc" data-scroll>Not every midsize jet costs $4,400. Age, home base, owner preference, and demand all move the needle.</p>
+<div class="cards-grid" data-scroll data-stagger="100">
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">1</div>
+<div class="card-title">Aircraft Age & Refit</div>
+<p class="card-text">A 2010 Hawker 900XP with original interior costs less than a 2022 Citation Latitude with a new cabin. Newer = higher rate.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">2</div>
+<div class="card-title">Home Base Distance</div>
+<p class="card-text">If the jet is already at your origin airport, you skip repositioning. If it's 400 nm away, you pay for that empty leg.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">3</div>
+<div class="card-title">Owner Minimums</div>
+<p class="card-text">Some owners require 2-hour daily minimums. A 45-minute flight can still bill as 2 hours. Always check.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">4</div>
+<div class="card-title">Peak Demand</div>
+<p class="card-text">Holiday weekends, major sporting events, and Fashion Week can push rates 20–50% above baseline.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">5</div>
+<div class="card-title">Fuel Surcharge</div>
+<p class="card-text">When jet fuel spikes above contract thresholds, operators add a per-hour surcharge. It can be $200–$800/hr.</p>
+</div>
+<div class="card" data-stagger-child>
+<div class="card-icon" style="background:rgba(5,150,105,0.1);color:#059669;">6</div>
+<div class="card-title">Insurance & Safety</div>
+<p class="card-text">ARGUS Platinum or Wyvern Wingman operators often charge a premium for their higher safety and audit standards.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="faq">
+<div class="container">
+<div class="section-label" data-scroll>FAQ</div>
+<h2 class="section-title" data-scroll>Common Questions</h2>
+<div data-accordion="single" data-scroll data-scroll-delay="1">
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Does the hourly rate include fuel?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Yes — the quoted hourly rate is all-inclusive for the aircraft, crew, and standard fuel for the flight. Fuel surcharges may apply if jet fuel prices spike above the operator's contract threshold, but this is rare on most 2026 quotes.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>What's the difference between a turboprop and a light jet?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Turboprops like the King Air 350 use propeller engines and fly slower (280–320 knots), but they're extremely efficient for short hops. Light jets like the Citation CJ3 cruise at 400+ knots and fly higher, above most weather. For trips under 500 nm, a turboprop is often half the cost with nearly the same comfort.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Can I negotiate the hourly rate?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Sometimes. Brokers can negotiate on repositioning, daily minimums, and dead-legs. The published hourly rate itself is harder to move because it's set by the aircraft owner. Your best leverage is flexibility on dates and airports.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>Why is an ultra-long jet $13,500/hr?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content">Ultra-long jets like the Global 6000 and G650 cost $60–$70 million new, burn 500+ gallons per hour, require two pilots plus a cabin attendant, and carry expensive insurance and maintenance reserves. The hourly rate reflects the capital cost, not just the fuel.</div>
+</div>
+</div>
+<div class="faq-item" data-accordion-item>
+<button class="faq-trigger" data-accordion-trigger>
+<span>How do I get a firm number today?</span>
+<span data-accordion-icon>▼</span>
+</button>
+<div data-accordion-content>
+<div class="faq-content"><a href="https://privatejetone.vip/widget?utm_source=jetcostperhour.com&utm_medium=emd" style="color:#059669;font-weight:600;">Click here</a> to enter your route and date. We'll return three priced aircraft options from Part 135 operators with a firm hourly rate and all-in total in under 10 minutes.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<span class="logo">Private Jet One</span>
+<p>Air charter brokerage. 24/7 worldwide.</p>
+</div>
+<div class="footer-cta">
+<a href="https://privatejetone.vip/widget?utm_source=jetcostperhour.com&utm_medium=emd" class="btn btn-primary">Get a Firm Hourly Quote</a>
+<div class="inline-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+<input type="email" placeholder="Email for rate alerts" style="flex:1;min-width:200px;padding:10px 12px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:6px;color:#f5f5f5;font-size:0.85rem;">
+<button class="btn btn-secondary" onclick="alert('Thanks for subscribing.')" style="padding:10px 16px;font-size:0.8rem;">Subscribe</button>
+</div>
+</div>
+</div>
+<div class="compliance">
+<p>Private Jet One is an air charter broker under 14 CFR Part 295, not a direct air carrier. All flights are operated by FAA-licensed Part 135 carriers holding operational control.</p>
+</div>
+<div class="copyright">
+<p>© Private Jet One. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+<script>
+/* === PJ1 ENGINE === */
+const PJ1 = (function() {
+  'use strict';
+  const init = () => {
+    initScroll(); initSplit(); initCounter(); initTilt(); initGlow(); initCanvas(); initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+  };
+  const initScroll = () => {
+    const els = document.querySelectorAll('[data-scroll]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('pj1-visible');
+          const stagger = parseInt(el.dataset.stagger || '0');
+          if (stagger > 0) {
+            const children = el.querySelectorAll('[data-stagger-child]');
+            children.forEach((child, i) => { setTimeout(() => child.classList.add('pj1-visible'), i * stagger); });
+          }
+          if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => observer.observe(el));
+  };
+  const initSplit = () => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const type = el.dataset.split || 'chars';
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      el.style.opacity = '1';
+      if (type === 'chars') {
+        [...text].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? ' ' : char;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+          span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0) rotate(0deg)'; }); });
+      } else if (type === 'words') {
+        text.split(/\s+/).forEach((word, i) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+          span.style.transition = `opacity 0.5s ease ${i*0.08}s, transform 0.5s ease ${i*0.08}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0)'; }); });
+      }
+    });
+  };
+  const initCounter = () => {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.counter);
+          const duration = parseInt(el.dataset.duration) || 2000;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals) || 0;
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = (ease * target).toFixed(decimals);
+            el.textContent = prefix + Number(current).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => observer.observe(el));
+  };
+  const initTilt = () => {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.style.transformStyle = 'preserve-3d';
+      el.style.transition = 'transform 0.25s ease-out';
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const max = parseFloat(el.dataset.tilt) || 15;
+        const rx = (y - 0.5) * -max;
+        const ry = (x - 0.5) * max;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)'; });
+    });
+  };
+  const initGlow = () => {
+    document.querySelectorAll('[data-glow]').forEach(el => {
+      const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const glow = document.createElement('div');
+      glow.className = 'pj1-glow';
+      glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+      el.appendChild(glow);
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - rect.left) + 'px';
+        glow.style.top = (e.clientY - rect.top) + 'px';
+        glow.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    });
+  };
+  const initCanvas = () => {
+    document.querySelectorAll('[data-canvas]').forEach(el => {
+      const type = el.dataset.canvas;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      el.style.position = 'relative';
+      el.insertBefore(canvas, el.firstChild);
+      const ctx = canvas.getContext('2d');
+      let w, h, animId;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = el.offsetWidth * dpr;
+        h = canvas.height = el.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      const stop = () => { if (animId) cancelAnimationFrame(animId); };
+      if (type === 'particles') {
+        const count = parseInt(el.dataset.particleCount) || 60;
+        const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+        const particles = [];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W0 = () => w / dpr;
+        const H0 = () => h / dpr;
+        for (let i = 0; i < count; i++) {
+          particles.push({ x: Math.random() * W0(), y: Math.random() * H0(), r: Math.random() * 2.5 + 0.5, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2, opacity: Math.random() * 0.5 + 0.2 });
+        }
+        const draw = () => {
+          const W = W0(), H = H0();
+          ctx.clearRect(0, 0, W, H);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -20) p.y = H + 20;
+            if (p.y > H + 20) p.y = -20;
+            if (p.x < -20) p.x = W + 20;
+            if (p.x > W + 20) p.x = -20;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            const alpha = (p.opacity * 0.6).toFixed(2);
+            ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+            ctx.fill();
+          });
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x;
+              const dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')');
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
+            }
+          }
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    });
+  };
+  const initAccordion = () => {
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const items = el.querySelectorAll('[data-accordion-item]');
+      const single = el.dataset.accordion === 'single';
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+        if (!trigger || !content) return;
+        content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('pj1-open');
+          if (single) {
+            items.forEach(i => {
+              i.classList.remove('pj1-open');
+              const c = i.querySelector('[data-accordion-content]');
+              if (c) c.style.maxHeight = '0';
+            });
+          }
+          if (!isOpen) {
+            item.classList.add('pj1-open');
+            content.style.maxHeight = content.scrollHeight + 'px';
+          } else {
+            item.classList.remove('pj1-open');
+            content.style.maxHeight = '0';
+          }
+        });
+      });
+    });
+  };
+  const initStickyHeader = () => {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+    const onScroll = () => {
+      if (window.scrollY > threshold) header.classList.add('pj1-sticky');
+      else header.classList.remove('pj1-sticky');
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  };
+  const initScrollProgress = () => {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = dh > 0 ? (st / dh) * 100 : 0;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  };
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+      const content = el.innerHTML.trim();
+      el.innerHTML = '';
+      const track = document.createElement('div');
+      track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+      track.innerHTML = content + content + content + content;
+      el.appendChild(track);
+      let x = 0;
+      const step = () => {
+        x -= speed;
+        const itemW = track.scrollWidth / 4;
+        if (Math.abs(x) >= itemW) x = 0;
+        track.style.transform = `translateX(${x}px)`;
+        requestAnimationFrame(step);
+      };
+      step();
+    });
+  };
+  return { init };
+})();
+document.addEventListener('DOMContentLoaded', PJ1.init);
+
+/* === GRID CANVAS FOR HERO === */
+(function() {
+  const container = document.getElementById('heroCanvasContainer');
+  if (!container) return;
+  const canvas = document.createElement('canvas');
+  canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;';
+  container.appendChild(canvas);
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = container.getBoundingClientRect();
+    w = canvas.width = rect.width * dpr;
+    h = canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize);
+  let offset = 0;
+  const draw = () => {
+    const W = w / Math.min(window.devicePixelRatio || 1, 2);
+    const H = h / Math.min(window.devicePixelRatio || 1, 2);
+    ctx.clearRect(0, 0, W, H);
+    const spacing = 50;
+    offset = (offset + 0.2) % spacing;
+    ctx.strokeStyle = 'rgba(5,150,105,0.08)';
+    ctx.lineWidth = 1;
+    for (let x = offset; x < W; x += spacing) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = offset; y < H; y += spacing) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

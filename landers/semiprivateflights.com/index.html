@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semi-Private Flights | Book a Private Jet Seat by the Seat | Private Jet One</title>
+<meta name="description" content="Semi-private flights with private-jet comfort at a per-seat price. Skip security lines, board small-cabin jets on popular routes. See live seats from Private Jet One.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   PJ1 Reset — inlined
+   ============================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { min-height:100vh; line-height:1.5; text-rendering:optimizeLegibility; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; }
+img,picture,video,canvas,svg { display:block; max-width:100%; }
+input,button,textarea,select { font:inherit; color:inherit; }
+p,h1,h2,h3,h4,h5,h6 { overflow-wrap:break-word; }
+ul,ol { list-style:none; }
+a { text-decoration:none; color:inherit; }
+button { border:none; background:none; cursor:pointer; }
+
+/* ============================================
+   PJ1 Animation Base Classes
+   ============================================ */
+[data-scroll] { opacity:0; transform:translateY(24px); transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+[data-scroll].pj1-visible { opacity:1; transform:translateY(0); }
+[data-scroll="scale"] { opacity:0; transform:scale(0.95) translateY(24px); }
+[data-scroll="scale"].pj1-visible { opacity:1; transform:scale(1) translateY(0); }
+[data-scroll="fade"] { opacity:0; transform:none; }
+[data-scroll="fade"].pj1-visible { opacity:1; }
+[data-scroll="left"] { opacity:0; transform:translateX(-40px); }
+[data-scroll="left"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll="right"] { opacity:0; transform:translateX(40px); }
+[data-scroll="right"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll-delay="1"] { transition-delay:0.1s; }
+[data-scroll-delay="2"] { transition-delay:0.2s; }
+[data-scroll-delay="3"] { transition-delay:0.3s; }
+[data-scroll-delay="4"] { transition-delay:0.4s; }
+[data-scroll-delay="5"] { transition-delay:0.5s; }
+[data-scroll-delay="6"] { transition-delay:0.6s; }
+[data-stagger-child] { opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease; }
+[data-stagger-child].pj1-visible { opacity:1; transform:translateY(0); }
+[data-sticky-header] { transition:background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+[data-sticky-header].pj1-sticky { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); box-shadow:0 1px 20px rgba(0,0,0,0.08); }
+[data-scroll-progress] { position:fixed; top:0; left:0; height:3px; z-index:101; width:0%; transition:width 0.1s linear; }
+[data-marquee] { overflow:hidden; white-space:nowrap; }
+[data-accordion-item].pj1-open [data-accordion-icon] { transform:rotate(180deg); }
+[data-accordion-icon] { transition:transform 0.3s ease; }
+[data-tilt] { will-change:transform; }
+.pj1-glow { position:absolute; pointer-events:none; transition:opacity 0.3s ease; }
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { animation-duration:0.01ms!important; animation-iteration-count:1!important; transition-duration:0.01ms!important; }
+  [data-scroll] { opacity:1; transform:none; }
+}
+
+/* ============================================
+   Design Tokens — Site 1: Light + Sky Blue
+   ============================================ */
+:root {
+  --bg: #FEFBF3;
+  --bg-2: #F8F4EB;
+  --surface: #FFFFFF;
+  --text: #1E293B;
+  --text-2: #475569;
+  --text-3: #94A3B8;
+  --accent: #0EA5E9;
+  --accent-light: #E0F2FE;
+  --accent-glow: rgba(14,165,233,0.15);
+  --border: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --shadow: 0 4px 24px rgba(0,0,0,0.06);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --max-w: 1200px;
+  --space: clamp(80px, 10vw, 140px);
+}
+
+/* ============================================
+   Global Layout
+   ============================================ */
+body { background:var(--bg); color:var(--text); font-weight:400; }
+.container { width:100%; max-width:var(--max-w); margin:0 auto; padding:0 24px; }
+section { padding:var(--space) 0; }
+
+/* ============================================
+   Scroll Progress Bar
+   ============================================ */
+.scroll-progress { background:linear-gradient(90deg, var(--accent), #38BDF8); }
+
+/* ============================================
+   Header
+   ============================================ */
+.header { background:transparent; }
+.header-inner { display:flex; align-items:center; justify-content:space-between; padding:20px 24px; }
+.header .logo { font-weight:800; font-size:1.25rem; color:var(--text); letter-spacing:-0.02em; }
+.header .logo span { color:var(--accent); }
+.header .nav-links { display:none; gap:32px; font-size:0.875rem; font-weight:500; color:var(--text-2); }
+.header .nav-links a:hover { color:var(--accent); }
+.header .nav-cta { display:none; background:var(--text); color:#fff; padding:10px 22px; border-radius:100px; font-size:0.8125rem; font-weight:600; transition:all 0.25s ease; }
+.header .nav-cta:hover { background:var(--accent); }
+@media (min-width:768px) { .header .nav-links { display:flex; } .header .nav-cta { display:inline-block; } }
+
+/* ============================================
+   Hero
+   ============================================ */
+.hero { position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:120px 0 80px; }
+.hero-canvas { position:absolute; inset:0; z-index:0; }
+.hero .container { position:relative; z-index:1; text-align:center; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent-light); color:var(--accent); padding:8px 18px; border-radius:100px; font-size:0.8125rem; font-weight:600; margin-bottom:28px; }
+.hero-badge .dot { width:8px; height:8px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+.hero h1 { font-size:clamp(2.2rem, 5vw, 4.2rem); font-weight:800; line-height:1.05; letter-spacing:-0.03em; max-width:900px; margin:0 auto 24px; }
+.hero p { font-size:clamp(1.05rem, 1.8vw, 1.25rem); color:var(--text-2); max-width:640px; margin:0 auto 40px; line-height:1.6; }
+.hero-ctas { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; align-items:center; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:#fff; padding:14px 32px; border-radius:100px; font-size:0.9375rem; font-weight:700; transition:all 0.25s ease; box-shadow:0 4px 20px rgba(14,165,233,0.3); }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(14,165,233,0.4); }
+.btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--surface); color:var(--text); padding:14px 32px; border-radius:100px; font-size:0.9375rem; font-weight:600; border:1px solid var(--border); transition:all 0.25s ease; }
+.btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+.hero-scroll { position:absolute; bottom:32px; left:50%; transform:translateX(-50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:8px; color:var(--text-3); font-size:0.75rem; font-weight:500; }
+.hero-scroll .mouse { width:22px; height:36px; border:2px solid var(--text-3); border-radius:12px; position:relative; }
+.hero-scroll .mouse::after { content:''; position:absolute; top:6px; left:50%; transform:translateX(-50%); width:4px; height:8px; background:var(--text-3); border-radius:2px; animation:scrollWheel 1.5s infinite; }
+@keyframes scrollWheel { 0% { top:6px; opacity:1; } 100% { top:18px; opacity:0; } }
+
+/* ============================================
+   Marquee
+   ============================================ */
+.marquee-section { padding:40px 0; background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.marquee-item { display:inline-flex; align-items:center; gap:12px; padding:0 40px; font-size:0.875rem; font-weight:600; color:var(--text-3); }
+.marquee-item svg { width:20px; height:20px; color:var(--accent); }
+
+/* ============================================
+   Section Header
+   ============================================ */
+.section-header { text-align:center; margin-bottom:60px; }
+.section-header h2 { font-size:clamp(1.8rem, 3.5vw, 2.8rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:16px; }
+.section-header p { color:var(--text-2); font-size:1.05rem; max-width:560px; margin:0 auto; line-height:1.6; }
+
+/* ============================================
+   What is Semi-Private? — 4 cards
+   ============================================ */
+.features-grid { display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:640px) { .features-grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1024px) { .features-grid { grid-template-columns:repeat(4,1fr); } }
+.feature-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:36px 28px; transition:all 0.35s ease; position:relative; overflow:hidden; }
+.feature-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:var(--accent-light); }
+.feature-card .icon { width:52px; height:52px; display:flex; align-items:center; justify-content:center; background:var(--accent-light); border-radius:var(--radius-sm); margin-bottom:20px; color:var(--accent); }
+.feature-card .icon svg { width:26px; height:26px; }
+.feature-card h3 { font-size:1.125rem; font-weight:700; margin-bottom:10px; }
+.feature-card p { font-size:0.9375rem; color:var(--text-2); line-height:1.6; }
+
+/* ============================================
+   Comparison Strip — THE EARNING FEATURE
+   ============================================ */
+.compare-section { background:var(--bg-2); }
+.compare-grid { display:grid; grid-template-columns:1fr; gap:20px; max-width:1000px; margin:0 auto; }
+@media (min-width:768px) { .compare-grid { grid-template-columns:repeat(3,1fr); } }
+.compare-col { background:var(--surface); border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); transition:all 0.4s ease; }
+.compare-col:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.compare-col.featured { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light), var(--shadow); }
+.compare-col.featured .compare-header { background:var(--accent); color:#fff; }
+.compare-header { padding:28px 24px; text-align:center; background:var(--bg-2); }
+.compare-header .label { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px; opacity:0.8; }
+.compare-header h3 { font-size:1.5rem; font-weight:800; margin-bottom:8px; }
+.compare-header .price { font-size:0.9375rem; font-weight:500; opacity:0.9; }
+.compare-body { padding:24px; }
+.compare-row { display:flex; align-items:center; justify-content:space-between; padding:14px 0; border-bottom:1px solid var(--border); font-size:0.875rem; }
+.compare-row:last-child { border-bottom:none; }
+.compare-row .label { color:var(--text-3); font-weight:500; }
+.compare-row .value { color:var(--text); font-weight:600; text-align:right; }
+.compare-col.featured .compare-row .value { color:var(--accent); }
+.compare-cta { padding:0 24px 24px; }
+.compare-cta .btn { width:100%; text-align:center; justify-content:center; padding:12px; font-size:0.875rem; }
+.compare-col.featured .compare-cta .btn { background:var(--accent); color:#fff; }
+
+/* ============================================
+   Popular Corridors — Route Cards with Tilt
+   ============================================ */
+.corridors-grid { display:grid; grid-template-columns:1fr; gap:24px; }
+@media (min-width:640px) { .corridors-grid { grid-template-columns:repeat(2,1fr); } }
+@media (min-width:1024px) { .corridors-grid { grid-template-columns:repeat(3,1fr); } }
+.corridor-card { background:var(--surface); border-radius:var(--radius); border:1px solid var(--border); overflow:hidden; transition:all 0.4s ease; position:relative; }
+.corridor-card:hover { box-shadow:var(--shadow-lg); border-color:var(--accent-light); }
+.corridor-card .route-bar { display:flex; align-items:center; justify-content:space-between; padding:24px 28px; background:linear-gradient(135deg, var(--accent-light), var(--bg)); border-bottom:1px solid var(--border); }
+.corridor-card .route-bar .from, .corridor-card .route-bar .to { font-weight:700; font-size:1.125rem; }
+.corridor-card .route-bar .arrow { color:var(--accent); }
+.corridor-card .route-body { padding:28px; }
+.corridor-card .route-meta { display:flex; justify-content:space-between; margin-bottom:16px; font-size:0.875rem; }
+.corridor-card .route-meta .key { color:var(--text-3); }
+.corridor-card .route-meta .val { font-weight:600; }
+.corridor-card .price-tag { display:inline-flex; align-items:baseline; gap:4px; background:var(--accent-light); color:var(--accent); padding:10px 18px; border-radius:100px; font-weight:700; font-size:1rem; }
+.corridor-card .price-tag .from { font-size:0.75rem; font-weight:500; opacity:0.8; }
+
+/* ============================================
+   How Seats Are Sourced
+   ============================================ */
+.steps-section { background:var(--bg-2); }
+.steps-grid { display:grid; grid-template-columns:1fr; gap:32px; }
+@media (min-width:768px) { .steps-grid { grid-template-columns:repeat(3,1fr); } }
+.step-item { text-align:center; padding:32px 24px; background:var(--surface); border-radius:var(--radius); border:1px solid var(--border); transition:all 0.35s ease; }
+.step-item:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+.step-number { width:56px; height:56px; display:flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; border-radius:50%; font-weight:800; font-size:1.25rem; margin:0 auto 20px; }
+.step-item h3 { font-size:1.125rem; font-weight:700; margin-bottom:10px; }
+.step-item p { font-size:0.9375rem; color:var(--text-2); line-height:1.6; }
+
+/* ============================================
+   Lead Capture
+   ============================================ */
+.lead-section { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.lead-box { max-width:680px; margin:0 auto; text-align:center; }
+.lead-box h2 { font-size:clamp(1.6rem, 3vw, 2.4rem); font-weight:800; margin-bottom:12px; }
+.lead-box p { color:var(--text-2); margin-bottom:36px; font-size:1rem; }
+.lead-form { display:flex; flex-direction:column; gap:16px; }
+@media (min-width:640px) { .lead-form { flex-direction:row; gap:12px; } }
+.lead-form input { flex:1; padding:14px 20px; border:1px solid var(--border); border-radius:100px; font-size:0.9375rem; outline:none; transition:all 0.25s ease; background:var(--bg); }
+.lead-form input:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-light); }
+.lead-form button { padding:14px 32px; background:var(--text); color:#fff; border-radius:100px; font-weight:700; font-size:0.9375rem; transition:all 0.25s ease; white-space:nowrap; }
+.lead-form button:hover { background:var(--accent); }
+.lead-note { margin-top:16px; font-size:0.8125rem; color:var(--text-3); }
+
+/* ============================================
+   FAQ Accordion
+   ============================================ */
+.faq-wrap { max-width:800px; margin:0 auto; }
+.faq-item { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-sm); margin-bottom:12px; overflow:hidden; transition:border-color 0.3s ease; }
+.faq-item:hover { border-color:var(--accent-light); }
+.faq-trigger { display:flex; align-items:center; justify-content:space-between; width:100%; padding:22px 26px; font-size:1rem; font-weight:600; text-align:left; color:var(--text); }
+.faq-trigger:hover { color:var(--accent); }
+.faq-icon { width:24px; height:24px; flex-shrink:0; color:var(--accent); }
+.faq-content { padding:0 26px; font-size:0.9375rem; color:var(--text-2); line-height:1.7; }
+.faq-content p { padding-bottom:22px; }
+
+/* ============================================
+   Footer
+   ============================================ */
+.footer { background:var(--text); color:#94A3B8; padding:60px 0 32px; }
+.footer-grid { display:grid; grid-template-columns:1fr; gap:40px; margin-bottom:48px; }
+@media (min-width:768px) { .footer-grid { grid-template-columns:2fr 1fr 1fr 1fr; } }
+.footer-brand .logo { font-weight:800; font-size:1.25rem; color:#fff; margin-bottom:14px; }
+.footer-brand .logo span { color:var(--accent); }
+.footer-brand p { font-size:0.875rem; line-height:1.7; max-width:320px; }
+.footer-col h4 { font-size:0.8125rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#fff; margin-bottom:18px; }
+.footer-col a { display:block; font-size:0.875rem; color:#94A3B8; margin-bottom:10px; transition:color 0.2s; }
+.footer-col a:hover { color:var(--accent); }
+.footer-legal { border-top:1px solid #334155; padding-top:28px; text-align:center; font-size:0.8125rem; line-height:1.7; color:#64748B; }
+.footer-legal p { max-width:800px; margin:0 auto 12px; }
+
+/* ============================================
+   Glow card helper
+   ============================================ */
+.glow-card { position:relative; overflow:hidden; }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" data-scroll-progress></div>
+
+<!-- Header -->
+<header class="header" data-sticky-header data-scroll-threshold="50">
+  <div class="container header-inner">
+    <a href="/" class="logo">Private<span>Jet</span>One</a>
+    <nav class="nav-links">
+      <a href="#what">What is Semi-Private?</a>
+      <a href="#compare">Compare</a>
+      <a href="#routes">Routes</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://privatejetone.vip/empty-legs?utm_source=semiprivateflights.com&utm_medium=emd" class="nav-cta">See Live Seats</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" data-canvas="aurora" id="hero">
+  <div class="hero-canvas"></div>
+  <div class="container">
+    <div class="hero-badge" data-scroll data-scroll-delay="1">
+      <span class="dot"></span>
+      Per-seat private jet access
+    </div>
+    <h1 data-split="words" data-scroll>Semi-Private Flights — Private Jet Comfort, By the Seat.</h1>
+    <p data-scroll data-scroll-delay="2">Skip the main terminal, skip the security lines, board a 6–9 seat cabin on popular routes — from a few hundred dollars a seat, not the whole jet.</p>
+    <div class="hero-ctas" data-scroll data-scroll-delay="3">
+      <a href="https://privatejetone.vip/empty-legs?utm_source=semiprivateflights.com&utm_medium=emd" class="btn-primary">See Live Semi-Private Seats →</a>
+      <a href="https://privatejetone.vip/widget?utm_source=semiprivateflights.com&utm_medium=emd" class="btn-secondary">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="mouse"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- Marquee -->
+<section class="marquee-section" data-marquee data-marquee-speed="0.6">
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>No commercial terminals</span>
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>15-minute boarding</span>
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>FAA Part 135 operators</span>
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>Per-seat pricing</span>
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>6–9 seat cabins</span>
+  <span class="marquee-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Shared with like-minded travelers</span>
+</section>
+
+<!-- What is Semi-Private? -->
+<section id="what">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>What is a Semi-Private Flight?</h2>
+      <p>A smarter middle ground between commercial first class and full charter. You buy a seat, not the jet.</p>
+    </div>
+    <div class="features-grid" data-scroll data-stagger="120">
+      <div class="feature-card" data-stagger-child data-glow="rgba(14,165,233,0.12)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        <h3>Private FBO Terminals</h3>
+        <p>Arrive at a dedicated Fixed Base Operator, not a crowded commercial terminal. Walk from car to cabin in minutes.</p>
+      </div>
+      <div class="feature-card" data-stagger-child data-glow="rgba(14,165,233,0.12)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>15-Minute Boarding</h3>
+        <p>No TSA lines, no baggage carousels, no arriving two hours early. Show up, step on, take off.</p>
+      </div>
+      <div class="feature-card" data-stagger-child data-glow="rgba(14,165,233,0.12)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>6–9 Seat Cabins</h3>
+        <p>Fly on executive turboprops or light jets configured for comfort, not packed into 150-seat metal tubes.</p>
+      </div>
+      <div class="feature-card" data-stagger-child data-glow="rgba(14,165,233,0.12)">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Per-Seat Pricing</h3>
+        <p>Pay for your seat, not the whole aircraft. Routes start from a few hundred dollars — comparable to a premium commercial fare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison Strip -->
+<section class="compare-section" id="compare">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Commercial First vs. Semi-Private vs. Full Charter</h2>
+      <p>See where semi-private fits in the travel hierarchy — and why it wins on value.</p>
+    </div>
+    <div class="compare-grid" data-scroll data-stagger="150">
+      <!-- Commercial First -->
+      <div class="compare-col" data-stagger-child data-scroll="left">
+        <div class="compare-header">
+          <div class="label">Traditional</div>
+          <h3>Commercial First</h3>
+          <div class="price">~$800–$2,500 / seat</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="label">Terminal</span><span class="value">Major hub</span></div>
+          <div class="compare-row"><span class="label">Security</span><span class="value">TSA + lines</span></div>
+          <div class="compare-row"><span class="label">Boarding</span><span class="value">45–90 min</span></div>
+          <div class="compare-row"><span class="label">Cabin</span><span class="value">12–30 seats</span></div>
+          <div class="compare-row"><span class="label">Flexibility</span><span class="value">Fixed schedule</span></div>
+          <div class="compare-row"><span class="label">Privacy</span><span class="value">Minimal</span></div>
+        </div>
+        <div class="compare-cta"><a href="https://privatejetone.vip/empty-legs?utm_source=semiprivateflights.com&utm_medium=emd" class="btn btn-secondary">See Alternatives</a></div>
+      </div>
+      <!-- Semi-Private (Featured) -->
+      <div class="compare-col featured" data-stagger-child data-scroll="scale">
+        <div class="compare-header">
+          <div class="label">Best Value</div>
+          <h3>Semi-Private</h3>
+          <div class="price">~$400–$1,800 / seat</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="label">Terminal</span><span class="value">Private FBO</span></div>
+          <div class="compare-row"><span class="label">Security</span><span class="value">Minimal / none</span></div>
+          <div class="compare-row"><span class="label">Boarding</span><span class="value">15 min</span></div>
+          <div class="compare-row"><span class="label">Cabin</span><span class="value">6–9 seats</span></div>
+          <div class="compare-row"><span class="label">Flexibility</span><span class="value">Semi-flexible</span></div>
+          <div class="compare-row"><span class="label">Privacy</span><span class="value">High</span></div>
+        </div>
+        <div class="compare-cta"><a href="https://privatejetone.vip/empty-legs?utm_source=semiprivateflights.com&utm_medium=emd" class="btn btn-primary">See Live Seats →</a></div>
+      </div>
+      <!-- Full Charter -->
+      <div class="compare-col" data-stagger-child data-scroll="right">
+        <div class="compare-header">
+          <div class="label">Ultimate</div>
+          <h3>Full Charter</h3>
+          <div class="price">~$8,000–$45,000 / flight</div>
+        </div>
+        <div class="compare-body">
+          <div class="compare-row"><span class="label">Terminal</span><span class="value">Private FBO</span></div>
+          <div class="compare-row"><span class="label">Security</span><span class="value">None</span></div>
+          <div class="compare-row"><span class="label">Boarding</span><span class="value">On-demand</span></div>
+          <div class="compare-row"><span class="label">Cabin</span><span class="value">4–16 seats</span></div>
+          <div class="compare-row"><span class="label">Flexibility</span><span class="value">Total</span></div>
+          <div class="compare-row"><span class="label">Privacy</span><span class="value">Total</span></div>
+        </div>
+        <div class="compare-cta"><a href="https://privatejetone.vip/widget?utm_source=semiprivateflights.com&utm_medium=emd" class="btn btn-secondary">Charter a Jet</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Popular Corridors -->
+<section id="routes">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Popular Semi-Private Corridors</h2>
+      <p>High-demand routes with frequent departures and competitive per-seat rates.</p>
+    </div>
+    <div class="corridors-grid" data-scroll data-stagger="120">
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">New York</span>
+          <span class="arrow">→</span>
+          <span class="to">Miami</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">Pilatus PC-12 / Phenom 300</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">2h 45m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Daily</span></div>
+          <div class="price-tag"><span class="from">from</span> $495 / seat</div>
+        </div>
+      </div>
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">Los Angeles</span>
+          <span class="arrow">→</span>
+          <span class="to">Las Vegas</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">CJ3 / King Air 350</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">1h 10m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Daily</span></div>
+          <div class="price-tag"><span class="from">from</span> $325 / seat</div>
+        </div>
+      </div>
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">Boston</span>
+          <span class="arrow">→</span>
+          <span class="to">Nantucket</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">TBM 940 / PC-12</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">45m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Weekends + Summer</span></div>
+          <div class="price-tag"><span class="from">from</span> $395 / seat</div>
+        </div>
+      </div>
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">Chicago</span>
+          <span class="arrow">→</span>
+          <span class="to">Aspen</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">Phenom 300 / CJ4</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">2h 30m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Winter Season</span></div>
+          <div class="price-tag"><span class="from">from</span> $625 / seat</div>
+        </div>
+      </div>
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">Dallas</span>
+          <span class="arrow">→</span>
+          <span class="to">Houston</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">King Air 350 / CJ3</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">50m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Daily</span></div>
+          <div class="price-tag"><span class="from">from</span> $285 / seat</div>
+        </div>
+      </div>
+      <div class="corridor-card" data-stagger-child data-tilt="12">
+        <div class="route-bar">
+          <span class="from">San Francisco</span>
+          <span class="arrow">→</span>
+          <span class="to">Palm Springs</span>
+        </div>
+        <div class="route-body">
+          <div class="route-meta"><span class="key">Aircraft</span><span class="val">Pilatus PC-12 / TBM</span></div>
+          <div class="route-meta"><span class="key">Duration</span><span class="val">1h 30m</span></div>
+          <div class="route-meta"><span class="key">Frequency</span><span class="val">Weekends</span></div>
+          <div class="price-tag"><span class="from">from</span> $375 / seat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How Seats Are Sourced -->
+<section class="steps-section">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>How Seats Are Sourced</h2>
+      <p>Every seat connects to a real, FAA-licensed aircraft. Here is how the inventory flows.</p>
+    </div>
+    <div class="steps-grid" data-scroll data-stagger="150">
+      <div class="step-item" data-stagger-child>
+        <div class="step-number">1</div>
+        <h3>Empty Leg Positions</h3>
+        <p>When a private jet repositions empty after dropping off passengers, we split that cost across available seats. You ride the empty leg at a fraction of charter price.</p>
+      </div>
+      <div class="step-item" data-stagger-child>
+        <div class="step-number">2</div>
+        <h3>Shared Charter Programs</h3>
+        <p>Part 135 operators sell individual seats on scheduled routes. We aggregate these programs and surface the best inventory in one place.</p>
+      </div>
+      <div class="step-item" data-stagger-child>
+        <div class="step-number">3</div>
+        <h3>Member-Only Networks</h3>
+        <p>We partner with semi-private membership platforms and boutique brokers to list seats that are not searchable on public travel sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lead Capture -->
+<section class="lead-section">
+  <div class="container">
+    <div class="lead-box" data-scroll>
+      <h2>Get Alerted When New Seats Drop</h2>
+      <p>Semi-private inventory moves fast. Enter your email and top route to get notified within minutes of new availability.</p>
+      <form class="lead-form" onsubmit="event.preventDefault(); alert('Thank you! You will be notified when new seats are available.');">
+        <input type="email" placeholder="Your email address" required>
+        <input type="text" placeholder="Preferred route (e.g., NYC → Miami)" required>
+        <button type="submit">Set Alert</button>
+      </form>
+      <p class="lead-note">No spam. Unsubscribe anytime. We only send real seat alerts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before booking your first semi-private seat.</p>
+    </div>
+    <div class="faq-wrap" data-accordion="single" data-scroll>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          What exactly is a semi-private flight?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>A semi-private flight is a seat on a small aircraft — typically 6 to 9 passengers — that departs from a private FBO terminal instead of a commercial airport. You share the cabin with other travelers, but the experience is closer to private aviation than first class: minimal security, no crowded gate areas, and direct boarding.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Is semi-private the same as empty leg?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Not exactly, though they overlap. An empty leg is a repositioning flight with no passengers — often sold at a steep discount. Semi-private flights include scheduled shared-charter routes, membership programs, and curated empty-leg seats sold individually. We source from all three categories to find you the best per-seat deal.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Do I go through TSA or security screening?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Most semi-private flights depart from private FBOs where security is minimal or handled by the operator under Part 135 rules. You will typically show a government-issued ID, but there are no TSA lines, no removing shoes or laptops, and no two-hour early arrival requirement.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          What happens if my flight is cancelled or delayed?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Because these flights are operated by FAA-licensed Part 135 carriers, they are subject to the same safety and operational standards as any charter flight. If a weather or mechanical delay occurs, the operator will reschedule or refund per their terms. We help you understand those terms before you book.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Can I bring luggage or a pet?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Yes. Semi-private flights typically allow one standard carry-on and one checked bag per seat. Most operators welcome pets in the cabin at no extra charge, though we recommend confirming with the specific carrier before booking. Always check the aircraft type — smaller turboprops have less cargo space than light jets.</p>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          How do I know the operator is safe and licensed?
+          <svg class="faq-icon" data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Every flight we list is operated by an FAA-certified Part 135 air carrier with a valid operating certificate, insurance, and experienced flight crews. We do not list unlicensed or grey-market operators. If you ever want to verify a carrier, we provide their certificate number and safety record before booking.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">Private<span>Jet</span>One</div>
+        <p>The fastest way to find and book private jet seats, empty legs, and shared charter flights across the United States.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="https://privatejetone.vip/empty-legs?utm_source=semiprivateflights.com&utm_medium=emd">Live Empty Legs</a>
+        <a href="https://privatejetone.vip/widget?utm_source=semiprivateflights.com&utm_medium=emd">Get a Quote</a>
+        <a href="#routes">Popular Routes</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">Safety</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Part 295 Disclosure</a>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>Private Jet One is an air charter broker under 14 CFR Part 295, not a direct air carrier. All flights are operated by FAA-licensed Part 135 carriers holding operational control.</p>
+      <p>© 2025 Private Jet One. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================
+   PJ1 Engine — customized for Site 1 (blue aurora)
+   ============================================ */
+const PJ1 = (function() {
+  'use strict';
+  const init = () => {
+    initScroll(); initSplit(); initCounter(); initTilt(); initGlow();
+    initCanvas(); initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+  };
+  const initScroll = () => {
+    const els = document.querySelectorAll('[data-scroll]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('pj1-visible');
+          const stagger = parseInt(el.dataset.stagger || '0');
+          if (stagger > 0) {
+            const children = el.querySelectorAll('[data-stagger-child]');
+            children.forEach((child, i) => { setTimeout(() => child.classList.add('pj1-visible'), i * stagger); });
+          }
+          if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => observer.observe(el));
+  };
+  const initSplit = () => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const type = el.dataset.split || 'chars';
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      el.style.opacity = '1';
+      if (type === 'chars') {
+        [...text].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+          span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0) rotate(0deg)'; }); });
+      } else if (type === 'words') {
+        text.split(/\s+/).forEach((word, i) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+          span.style.transition = `opacity 0.5s ease ${i*0.08}s, transform 0.5s ease ${i*0.08}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0)'; }); });
+      }
+    });
+  };
+  const initCounter = () => {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.counter);
+          const duration = parseInt(el.dataset.duration) || 2000;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals) || 0;
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = (ease * target).toFixed(decimals);
+            el.textContent = prefix + Number(current).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => observer.observe(el));
+  };
+  const initTilt = () => {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.style.transformStyle = 'preserve-3d';
+      el.style.transition = 'transform 0.25s ease-out';
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const max = parseFloat(el.dataset.tilt) || 15;
+        const rx = (y - 0.5) * -max;
+        const ry = (x - 0.5) * max;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)'; });
+    });
+  };
+  const initGlow = () => {
+    document.querySelectorAll('[data-glow]').forEach(el => {
+      const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const glow = document.createElement('div');
+      glow.className = 'pj1-glow';
+      glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+      el.appendChild(glow);
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - rect.left) + 'px';
+        glow.style.top = (e.clientY - rect.top) + 'px';
+        glow.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    });
+  };
+  const initCanvas = () => {
+    document.querySelectorAll('[data-canvas]').forEach(el => {
+      const type = el.dataset.canvas;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      el.style.position = 'relative';
+      el.insertBefore(canvas, el.firstChild);
+      const ctx = canvas.getContext('2d');
+      let w, h, animId;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = el.offsetWidth * dpr;
+        h = canvas.height = el.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      const stop = () => { if (animId) cancelAnimationFrame(animId); };
+      if (type === 'aurora') {
+        const waves = [
+          { y: 0.30, amp: 0.14, freq: 0.002, speed: 0.0006, color: 'rgba(14,165,233,0.20)' },
+          { y: 0.50, amp: 0.18, freq: 0.003, speed: 0.0008, color: 'rgba(56,189,248,0.16)' },
+          { y: 0.72, amp: 0.12, freq: 0.0018, speed: 0.0004, color: 'rgba(186,230,253,0.14)' }
+        ];
+        let time = 0;
+        const draw = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const W = w / dpr, H = h / dpr;
+          ctx.clearRect(0, 0, W, H);
+          time += 1;
+          waves.forEach(wave => {
+            ctx.fillStyle = wave.color;
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 4) {
+              const y = H * wave.y + Math.sin(x * wave.freq + time * wave.speed) * H * wave.amp;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+          });
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      } else if (type === 'particles') {
+        const count = parseInt(el.dataset.particleCount) || 60;
+        const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+        const particles = [];
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W0 = () => w / dpr, H0 = () => h / dpr;
+        for (let i = 0; i < count; i++) {
+          particles.push({ x: Math.random() * W0(), y: Math.random() * H0(), r: Math.random() * 2.5 + 0.5, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2, opacity: Math.random() * 0.5 + 0.2 });
+        }
+        const draw = () => {
+          const W = W0(), H = H0();
+          ctx.clearRect(0, 0, W, H);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+            if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            const alpha = (p.opacity * 0.6).toFixed(2);
+            ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+            ctx.fill();
+          });
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+                const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')'); ctx.lineWidth = 1; ctx.stroke();
+              }
+            }
+          }
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    });
+  };
+  const initAccordion = () => {
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const items = el.querySelectorAll('[data-accordion-item]');
+      const single = el.dataset.accordion === 'single';
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+        if (!trigger || !content) return;
+        content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('pj1-open');
+          if (single) {
+            items.forEach(i => { i.classList.remove('pj1-open'); const c = i.querySelector('[data-accordion-content]'); if (c) c.style.maxHeight = '0'; });
+          }
+          if (!isOpen) { item.classList.add('pj1-open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+          else { item.classList.remove('pj1-open'); content.style.maxHeight = '0'; }
+        });
+      });
+    });
+  };
+  const initStickyHeader = () => {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+    const onScroll = () => { if (window.scrollY > threshold) header.classList.add('pj1-sticky'); else header.classList.remove('pj1-sticky'); };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  };
+  const initScrollProgress = () => {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY, dh = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+    }, { passive: true });
+  };
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+      const content = el.innerHTML.trim();
+      el.innerHTML = '';
+      const track = document.createElement('div');
+      track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+      track.innerHTML = content + content + content + content;
+      el.appendChild(track);
+      let x = 0;
+      const step = () => { x -= speed; const itemW = track.scrollWidth / 4; if (Math.abs(x) >= itemW) x = 0; track.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); };
+      step();
+    });
+  };
+  return { init };
+})();
+document.addEventListener('DOMContentLoaded', PJ1.init);
+</script>
+</body>
+</html>

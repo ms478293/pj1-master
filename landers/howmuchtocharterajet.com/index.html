@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much to Charter a Jet? Full Quote Breakdown 2026</title>
+<meta name="description" content="How much does it cost to charter a private jet? See a real line-item charter quote breakdown, sample trip totals, and instant 3-option pricing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { min-height:100vh; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; line-height:1.5; color:#1E293B; background:#FAFBFC; text-rendering:optimizeLegibility; }
+img,picture,video,canvas,svg { display:block; max-width:100%; }
+input,button,textarea,select { font:inherit; color:inherit; }
+p,h1,h2,h3,h4,h5,h6 { overflow-wrap:break-word; }
+ul,ol { list-style:none; }
+a { text-decoration:none; color:inherit; }
+button { border:none; background:none; cursor:pointer; }
+
+/* ── PJ1 Base ── */
+[data-scroll] { opacity:0; transform:translateY(24px); transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+[data-scroll].pj1-visible { opacity:1; transform:translateY(0); }
+[data-scroll="scale"] { opacity:0; transform:scale(0.95) translateY(24px); }
+[data-scroll="scale"].pj1-visible { opacity:1; transform:scale(1) translateY(0); }
+[data-scroll="fade"] { opacity:0; transform:none; }
+[data-scroll="fade"].pj1-visible { opacity:1; }
+[data-scroll="left"] { opacity:0; transform:translateX(-40px); }
+[data-scroll="left"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll="right"] { opacity:0; transform:translateX(40px); }
+[data-scroll="right"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll-delay="1"] { transition-delay:0.1s; }
+[data-scroll-delay="2"] { transition-delay:0.2s; }
+[data-scroll-delay="3"] { transition-delay:0.3s; }
+[data-scroll-delay="4"] { transition-delay:0.4s; }
+[data-scroll-delay="5"] { transition-delay:0.5s; }
+[data-scroll-delay="6"] { transition-delay:0.6s; }
+[data-stagger-child] { opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease; }
+[data-stagger-child].pj1-visible { opacity:1; transform:translateY(0); }
+[data-sticky-header] { transition:background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+[data-sticky-header].pj1-sticky { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); background:rgba(255,255,255,0.92); box-shadow:0 1px 20px rgba(0,0,0,0.06); }
+[data-scroll-progress] { position:fixed; top:0; left:0; height:3px; z-index:101; width:0%; transition:width 0.1s linear; background:linear-gradient(90deg,#E8D5B7,#1E3A5F); }
+[data-marquee] { overflow:hidden; white-space:nowrap; }
+[data-accordion-item].pj1-open [data-accordion-icon] { transform:rotate(180deg); }
+[data-accordion-icon] { transition:transform 0.3s ease; }
+[data-tilt] { will-change:transform; }
+.pj1-glow { position:absolute; pointer-events:none; transition:opacity 0.3s ease; }
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:0.01ms!important; animation-iteration-count:1!important; transition-duration:0.01ms!important; }
+  [data-scroll] { opacity:1; transform:none; }
+}
+
+/* ── Custom: Variables ── */
+:root {
+  --navy:#1E3A5F;
+  --sand:#E8D5B7;
+  --sand-light:#F5EDE0;
+  --text:#1E293B;
+  --text-light:#64748B;
+  --bg:#FAFBFC;
+  --white:#FFFFFF;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 4px 24px rgba(30,58,95,0.08);
+  --shadow-lg:0 12px 40px rgba(30,58,95,0.12);
+}
+
+/* ── Layout ── */
+.container { width:100%; max-width:1200px; margin:0 auto; padding:0 24px; }
+.section { padding:80px 0; }
+@media (min-width:768px) { .section { padding:110px 0; } }
+
+/* ── Header ── */
+.site-header { padding:16px 0; position:sticky; top:0; z-index:100; }
+.site-header .container { display:flex; align-items:center; justify-content:space-between; }
+.header-brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.1rem; color:var(--navy); }
+.header-brand svg { width:28px; height:28px; stroke:var(--navy); }
+.header-nav { display:none; gap:28px; font-size:0.88rem; font-weight:500; color:var(--text-light); }
+.header-nav a:hover { color:var(--navy); }
+.header-cta { display:none; background:var(--navy); color:#fff; font-size:0.82rem; font-weight:600; padding:10px 20px; border-radius:999px; transition:transform 0.2s ease, box-shadow 0.2s ease; }
+.header-cta:hover { transform:translateY(-1px); box-shadow:0 4px 14px rgba(30,58,95,0.25); }
+@media (min-width:768px) { .header-nav,.header-cta { display:flex; } }
+
+/* ── Hero ── */
+.hero { position:relative; overflow:hidden; padding:100px 0 120px; background:var(--bg); }
+.hero-canvas { position:absolute; inset:0; z-index:0; }
+.hero .container { position:relative; z-index:1; }
+.hero-label { display:inline-block; font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--navy); background:var(--sand-light); padding:6px 14px; border-radius:999px; margin-bottom:20px; border:1px solid var(--sand); }
+.hero h1 { font-size:clamp(2rem,5vw,3.4rem); font-weight:800; line-height:1.1; color:var(--navy); max-width:800px; margin-bottom:18px; }
+.hero-sub { font-size:clamp(1rem,2.2vw,1.25rem); color:var(--text-light); max-width:680px; line-height:1.6; margin-bottom:32px; }
+.hero-cta-group { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+.btn-primary { display:inline-flex; align-items:center; gap:8px; background:var(--navy); color:#fff; font-size:0.95rem; font-weight:700; padding:14px 28px; border-radius:999px; transition:transform 0.25s ease, box-shadow 0.25s ease; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(30,58,95,0.28); }
+.btn-secondary { display:inline-flex; align-items:center; gap:8px; background:var(--white); color:var(--navy); font-size:0.95rem; font-weight:600; padding:14px 28px; border-radius:999px; border:1.5px solid var(--sand); transition:transform 0.25s ease, box-shadow 0.25s ease; }
+.btn-secondary:hover { transform:translateY(-2px); box-shadow:0 4px 16px rgba(30,58,95,0.10); border-color:var(--navy); }
+.hero-form { margin-top:36px; display:flex; flex-wrap:wrap; gap:10px; }
+.hero-form input { flex:1 1 200px; background:var(--white); border:1.5px solid #E2E8F0; border-radius:999px; padding:12px 20px; font-size:0.92rem; color:var(--text); outline:none; transition:border-color 0.2s ease, box-shadow 0.2s ease; }
+.hero-form input:focus { border-color:var(--navy); box-shadow:0 0 0 3px rgba(30,58,95,0.08); }
+.hero-form button { background:var(--sand); color:var(--navy); font-weight:700; font-size:0.88rem; padding:12px 22px; border-radius:999px; transition:transform 0.2s ease, background 0.2s ease; }
+.hero-form button:hover { transform:translateY(-1px); background:#DBC6A5; }
+
+/* ── Receipt / Invoice Section ── */
+.section-quote { background:var(--white); }
+.section-header { text-align:center; margin-bottom:56px; }
+.section-header h2 { font-size:clamp(1.6rem,3.5vw,2.4rem); font-weight:800; color:var(--navy); margin-bottom:10px; }
+.section-header p { font-size:1.05rem; color:var(--text-light); max-width:640px; margin:0 auto; }
+.receipt-card { background:var(--white); border:1px solid #E2E8F0; border-radius:var(--radius); padding:32px; box-shadow:var(--shadow); position:relative; overflow:hidden; }
+.receipt-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--sand), var(--navy)); }
+.receipt-card::after { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events:none; }
+.receipt-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:24px; position:relative; z-index:1; }
+.receipt-title { font-size:1.1rem; font-weight:700; color:var(--navy); letter-spacing:0.02em; }
+.receipt-id { font-size:0.78rem; color:var(--text-light); font-weight:500; }
+.receipt-divider { height:1px; background:repeating-linear-gradient(90deg, #CBD5E1 0, #CBD5E1 6px, transparent 6px, transparent 12px); margin:16px 0; position:relative; z-index:1; }
+.line-item { display:flex; justify-content:space-between; align-items:flex-start; padding:14px 0; border-bottom:1px solid #F1F5F9; position:relative; z-index:1; }
+.line-item:last-child { border-bottom:none; }
+.line-item .li-label { font-size:0.92rem; font-weight:600; color:var(--text); }
+.line-item .li-desc { font-size:0.8rem; color:var(--text-light); margin-top:2px; }
+.line-item .li-amount { font-size:0.95rem; font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums; }
+.line-item.total { border-top:2px solid var(--navy); border-bottom:none; margin-top:8px; padding-top:18px; }
+.line-item.total .li-label { font-size:1rem; font-weight:800; color:var(--navy); }
+.line-item.total .li-amount { font-size:1.1rem; font-weight:800; color:var(--navy); }
+
+/* ── Tables ── */
+.data-table { width:100%; border-collapse:collapse; font-size:0.92rem; }
+.data-table th { text-align:left; padding:14px 16px; font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-light); background:#F8FAFC; border-bottom:2px solid #E2E8F0; }
+.data-table td { padding:16px; border-bottom:1px solid #F1F5F9; color:var(--text); }
+.data-table tr { transition:background 0.2s ease; }
+.data-table tbody tr:hover { background:#F8FAFC; }
+.data-table .price { font-weight:700; color:var(--navy); font-variant-numeric:tabular-nums; }
+.table-wrap { overflow-x:auto; border:1px solid #E2E8F0; border-radius:var(--radius-sm); background:var(--white); box-shadow:var(--shadow); }
+
+/* ── Comparison Row ── */
+.compare-grid { display:grid; gap:20px; }
+@media (min-width:768px) { .compare-grid { grid-template-columns:repeat(3,1fr); } }
+.compare-card { background:var(--white); border:1px solid #E2E8F0; border-radius:var(--radius-sm); padding:28px; transition:transform 0.25s ease, box-shadow 0.25s ease; position:relative; }
+.compare-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.compare-card.featured { border-color:var(--navy); box-shadow:0 0 0 1px var(--navy); }
+.compare-card.featured::before { content:'Best Value'; position:absolute; top:-12px; left:20px; background:var(--navy); color:#fff; font-size:0.65rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:4px 12px; border-radius:999px; }
+.compare-title { font-size:1.05rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.compare-sub { font-size:0.82rem; color:var(--text-light); margin-bottom:16px; }
+.compare-list { font-size:0.88rem; color:var(--text); line-height:1.8; }
+.compare-list li { display:flex; align-items:flex-start; gap:8px; }
+.compare-list li::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--sand); margin-top:8px; flex-shrink:0; }
+.compare-list li.yes::before { background:#22C55E; }
+.compare-list li.no::before { background:#EF4444; }
+
+/* ── Ways to lower cost ── */
+.tip-grid { display:grid; gap:20px; }
+@media (min-width:640px) { .tip-grid { grid-template-columns:repeat(2,1fr); } }
+.tip-card { background:var(--white); border:1px solid #E2E8F0; border-radius:var(--radius-sm); padding:24px; transition:transform 0.25s ease, box-shadow 0.25s ease; }
+.tip-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+.tip-num { display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:var(--sand-light); color:var(--navy); font-weight:700; font-size:0.85rem; margin-bottom:12px; }
+.tip-title { font-size:1rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+.tip-text { font-size:0.88rem; color:var(--text-light); line-height:1.6; }
+
+/* ── FAQ ── */
+.faq-item { border-bottom:1px solid #E2E8F0; }
+.faq-trigger { width:100%; display:flex; align-items:center; justify-content:space-between; padding:20px 0; font-size:1rem; font-weight:600; color:var(--navy); text-align:left; }
+.faq-trigger svg { width:20px; height:20px; stroke:var(--navy); flex-shrink:0; }
+.faq-content { font-size:0.92rem; color:var(--text-light); line-height:1.7; padding-bottom:20px; max-width:720px; }
+
+/* ── Footer ── */
+.site-footer { background:var(--navy); color:#CBD5E1; padding:60px 0 30px; font-size:0.88rem; }
+.footer-grid { display:grid; gap:36px; margin-bottom:36px; }
+@media (min-width:768px) { .footer-grid { grid-template-columns:2fr 1fr 1fr; } }
+.footer-brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.1rem; color:#fff; margin-bottom:12px; }
+.footer-brand svg { width:28px; height:28px; stroke:#fff; }
+.footer-text { color:#94A3B8; line-height:1.6; max-width:300px; }
+.footer-col-title { font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#fff; margin-bottom:14px; }
+.footer-links { display:flex; flex-direction:column; gap:8px; }
+.footer-links a { color:#94A3B8; transition:color 0.2s ease; }
+.footer-links a:hover { color:#fff; }
+.footer-legal { border-top:1px solid rgba(255,255,255,0.12); padding-top:24px; font-size:0.78rem; color:#94A3B8; line-height:1.7; text-align:center; }
+.footer-legal strong { color:#E2E8F0; }
+
+/* ── Subtle grid background ── */
+.grid-bg { background-image:linear-gradient(#E2E8F0 1px, transparent 1px), linear-gradient(90deg, #E2E8F0 1px, transparent 1px); background-size:48px 48px; background-position:center center; opacity:0.35; position:absolute; inset:0; pointer-events:none; z-index:0; }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div data-scroll-progress></div>
+
+<!-- Header -->
+<header class="site-header" data-sticky-header data-scroll-threshold="50">
+  <div class="container">
+    <a href="#" class="header-brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12l5-5"/><path d="M2 12l5 5"/><path d="M17 12l5-5"/><path d="M17 12l5 5"/><path d="M12 2v20"/></svg>
+      Private Jet One
+    </a>
+    <nav class="header-nav">
+      <a href="#breakdown">Breakdown</a>
+      <a href="#samples">Samples</a>
+      <a href="#compare">Compare</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://privatejetone.vip/widget?utm_source=howmuchtocharterajet.com&utm_medium=emd" class="header-cta">Get 3 Quotes</a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" data-canvas="aurora">
+  <div class="container">
+    <span class="hero-label" data-scroll data-scroll-delay="1">2026 Charter Pricing Guide</span>
+    <h1 data-split="words">How Much to Charter a Jet — and Exactly What You're Paying For.</h1>
+    <p class="hero-sub" data-scroll data-scroll-delay="2">A charter quote is more than an hourly rate. See the full line-item breakdown, real trip totals, and get three transparent quotes with no hidden fees.</p>
+    <div class="hero-cta-group" data-scroll data-scroll-delay="3">
+      <a href="https://privatejetone.vip/widget?utm_source=howmuchtocharterajet.com&utm_medium=emd" class="btn-primary">Get 3 No-Fee Charter Quotes</a>
+      <a href="#breakdown" class="btn-secondary">See the Breakdown</a>
+    </div>
+    <div class="hero-form" data-scroll data-scroll-delay="4">
+      <input type="text" placeholder="Your name" aria-label="Your name">
+      <input type="email" placeholder="Email address" aria-label="Email address">
+      <input type="tel" placeholder="Phone number" aria-label="Phone number">
+      <button type="button">Request a Callback</button>
+    </div>
+  </div>
+</section>
+
+<!-- Anatomy of a Charter Quote -->
+<section class="section section-quote" id="breakdown">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2 data-split="chars">Anatomy of a Charter Quote</h2>
+      <p>Every line item explained. No surprises, no hidden fees.</p>
+    </div>
+    <div class="receipt-card" data-scroll="scale" data-tilt="8">
+      <div class="receipt-header">
+        <div class="receipt-title">Sample Quote — Midsize Round-Trip</div>
+        <div class="receipt-id">REF-2026-0847</div>
+      </div>
+      <div class="receipt-divider"></div>
+      <div data-scroll data-stagger="80">
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Flight-Hour Rate</div>
+            <div class="li-desc">4.2 flight hours @ $4,400/hr</div>
+          </div>
+          <div class="li-amount" data-counter="18480" data-prefix="$" data-duration="1500">$18,480</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Repositioning / Ferry</div>
+            <div class="li-desc">Aircraft return to home base</div>
+          </div>
+          <div class="li-amount" data-counter="2200" data-prefix="$" data-duration="1500">$2,200</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Daily Minimum</div>
+            <div class="li-desc">2-day trip, 2.0 hr min per day</div>
+          </div>
+          <div class="li-amount" data-counter="4400" data-prefix="$" data-duration="1500">$4,400</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Overnight Crew Fees</div>
+            <div class="li-desc">2 pilots × 1 night @ $350ea</div>
+          </div>
+          <div class="li-amount" data-counter="700" data-prefix="$" data-duration="1500">$700</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Federal Excise Tax (7.5%)</div>
+            <div class="li-desc">FET on US domestic air transportation</div>
+          </div>
+          <div class="li-amount" data-counter="1716" data-prefix="$" data-duration="1500">$1,716</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Segment Fees</div>
+            <div class="li-desc">$4.90 per passenger per segment</div>
+          </div>
+          <div class="li-amount" data-counter="98" data-prefix="$" data-duration="1500">$98</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Landing & Handling</div>
+            <div class="li-desc">Airport fees, ramp, parking</div>
+          </div>
+          <div class="li-amount" data-counter="850" data-prefix="$" data-duration="1500">$850</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">Catering</div>
+            <div class="li-desc">Premium in-flight dining</div>
+          </div>
+          <div class="li-amount" data-counter="450" data-prefix="$" data-duration="1500">$450</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">De-icing</div>
+            <div class="li-desc">Seasonal / weather-dependent</div>
+          </div>
+          <div class="li-amount" data-counter="0" data-prefix="$" data-duration="1500">$0</div>
+        </div>
+        <div class="line-item" data-stagger-child>
+          <div>
+            <div class="li-label">International Permits</div>
+            <div class="li-desc">Overflight, customs, handling</div>
+          </div>
+          <div class="li-amount" data-counter="0" data-prefix="$" data-duration="1500">$0</div>
+        </div>
+        <div class="line-item total" data-stagger-child>
+          <div class="li-label">Estimated Total</div>
+          <div class="li-amount" data-counter="28894" data-prefix="$" data-duration="2000">$28,894</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sample Charter Totals -->
+<section class="section" id="samples" style="background:#F8FAFC;">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Sample Charter Totals</h2>
+      <p>Real-world estimates for common trip profiles. Prices vary by date, aircraft, and routing.</p>
+    </div>
+    <div class="table-wrap" data-scroll data-scroll-delay="1">
+      <table class="data-table">
+        <thead>
+          <tr><th>Trip Profile</th><th>Aircraft</th><th>Flight Time</th><th>Total Estimate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Half-Day Light-Jet Hop</strong><br><span style="font-size:0.82rem;color:#64748B;">NYC → Nantucket, 6 pax, one-way</span></td><td>Light Jet</td><td>1.1 hrs</td><td class="price" data-counter="9000" data-prefix="$" data-duration="1500">$9,000</td></tr>
+          <tr><td><strong>Full-Day Midsize Round-Trip</strong><br><span style="font-size:0.82rem;color:#64748B;">Chicago → Miami → Chicago, 7 pax</span></td><td>Midsize Jet</td><td>4.2 hrs</td><td class="price" data-counter="28000" data-prefix="$" data-duration="1500">$28,000</td></tr>
+          <tr><td><strong>Coast-to-Coast Heavy One-Way</strong><br><span style="font-size:0.82rem;color:#64748B;">Teterboro → Van Nuys, 12 pax</span></td><td>Heavy Jet</td><td>5.5 hrs</td><td class="price" data-counter="48000" data-prefix="$" data-duration="1500">$48,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="section" id="compare">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>On-Demand Charter vs Jet Card vs Fractional</h2>
+      <p>Compare the three most common ways to fly private. No lock-ins, no surprises.</p>
+    </div>
+    <div class="compare-grid" data-scroll data-stagger="100">
+      <div class="compare-card" data-stagger-child data-tilt="6">
+        <div class="compare-title">On-Demand Charter</div>
+        <div class="compare-sub">Pay per trip. Best flexibility.</div>
+        <ul class="compare-list">
+          <li class="yes">No upfront capital or deposit</li>
+          <li class="yes">Aircraft choice per mission</li>
+          <li class="yes">True market pricing</li>
+          <li class="yes">No monthly or hourly minimums</li>
+          <li class="no">Peak days may have limited lift</li>
+        </ul>
+      </div>
+      <div class="compare-card featured" data-stagger-child data-tilt="6">
+        <div class="compare-title">Jet Card</div>
+        <div class="compare-sub">Pre-paid hours. Fixed pricing.</div>
+        <ul class="compare-list">
+          <li class="no">$100K–$500K+ upfront deposit</li>
+          <li class="yes">Guaranteed availability</li>
+          <li class="yes">Fixed hourly rates</li>
+          <li class="no">Hourly minimums & peak-day limits</li>
+          <li class="no">Sunk cost if unused</li>
+        </ul>
+      </div>
+      <div class="compare-card" data-stagger-child data-tilt="6">
+        <div class="compare-title">Fractional Ownership</div>
+        <div class="compare-sub">Buy a share. Long-term commitment.</div>
+        <ul class="compare-list">
+          <li class="no">$300K–$2M+ capital outlay</li>
+          <li class="yes">Consistent aircraft & crew</li>
+          <li class="no">3–5 year contract</li>
+          <li class="no">Monthly management fees</li>
+          <li class="no">Depreciation risk</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Per-Hour Reference -->
+<section class="section" style="background:#F8FAFC;">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Per-Hour Rates by Aircraft Class</h2>
+      <p>Typical all-in hourly ranges for 2026. Includes flight time, crew, and standard fees.</p>
+    </div>
+    <div class="table-wrap" data-scroll data-scroll-delay="1">
+      <table class="data-table">
+        <thead>
+          <tr><th>Class</th><th>Typical Aircraft</th><th>Passengers</th><th>Range</th><th>Hourly Estimate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Light Jet</strong></td><td>Citation CJ3, Phenom 300</td><td>6–7</td><td>1,500 nm</td><td class="price">$3,000 – $3,800</td></tr>
+          <tr><td><strong>Midsize Jet</strong></td><td>Citation XLS, Gulfstream G150</td><td>7–9</td><td>2,000 nm</td><td class="price">$4,000 – $5,200</td></tr>
+          <tr><td><strong>Super-Mid</strong></td><td>Gulfstream G280, Citation Latitude</td><td>8–10</td><td>3,500 nm</td><td class="price">$5,800 – $7,200</td></tr>
+          <tr><td><strong>Heavy Jet</strong></td><td>Gulfstream G450, Falcon 900</td><td>10–14</td><td>4,500 nm</td><td class="price">$8,500 – $11,000</td></tr>
+          <tr><td><strong>Ultra-Long-Range</strong></td><td>Gulfstream G650, Global 7500</td><td>12–19</td><td>7,500 nm</td><td class="price">$12,000 – $16,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Ways to Lower Cost -->
+<section class="section">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Ways to Lower a Charter Cost</h2>
+      <p>Smart strategies that can cut 10–40% off your next trip without cutting comfort.</p>
+    </div>
+    <div class="tip-grid" data-scroll data-stagger="100">
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">01</div>
+        <div class="tip-title">Book Empty Legs</div>
+        <div class="tip-text">Aircraft returning empty after a one-way charter. Same jet, up to 50% off. Limited availability, flexible dates required.</div>
+      </div>
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">02</div>
+        <div class="tip-title">Avoid Peak Days</div>
+        <div class="tip-text">Holidays, Super Bowl, Art Basel, and major events spike demand. Shift your departure by 24–48 hours for better rates.</div>
+      </div>
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">03</div>
+        <div class="tip-title">Use the Right Airport</div>
+        <div class="tip-text">Major hubs (Teterboro, Van Nuys) have more aircraft = better pricing. Avoid slot-constrained airports when possible.</div>
+      </div>
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">04</div>
+        <div class="tip-title">Round-Trip Same Day</div>
+        <div class="tip-text">If the crew can fly home same-day, you avoid overnight fees, daily minimums, and repositioning charges.</div>
+      </div>
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">05</div>
+        <div class="tip-title">Downsize the Aircraft</div>
+        <div class="tip-text">A Phenom 300 and a G280 both seat 6–7. If range permits, choose the lighter aircraft and save 30%+ per hour.</div>
+      </div>
+      <div class="tip-card" data-stagger-child data-glow="rgba(30,58,95,0.08)">
+        <div class="tip-num">06</div>
+        <div class="tip-title">Buy via a Broker</div>
+        <div class="tip-text">Brokers access the entire market, not one fleet. Competitive bidding drives down the all-in price on every trip.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="background:#F8FAFC;">
+  <div class="container">
+    <div class="section-header" data-scroll>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know about charter pricing and how quotes work.</p>
+    </div>
+    <div data-accordion="single" data-scroll data-scroll-delay="1">
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          What is the average cost to charter a private jet?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">Typical on-demand charter trips in the US range from $8,000 for a short light-jet hop to $60,000+ for a heavy coast-to-coast or international flight. The biggest drivers are aircraft size, flight time, positioning, and taxes.</div>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Why is the quote higher than the hourly rate multiplied by flight time?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">Because the all-in quote includes repositioning (ferry) hours, daily minimums, crew overnights, landing fees, handling, catering, fuel surcharges, and taxes. The hourly rate alone only covers the time the aircraft is in the air with passengers.</div>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Is the 7.5% Federal Excise Tax included in the hourly rate?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">Usually not. The 7.5% FET is added to the total of flight time and repositioning for US domestic flights. Some operators quote "all-in" rates that include it, but most list it as a separate line item for transparency.</div>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          How far in advance should I book?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">For the best selection and pricing, 1–2 weeks ahead is ideal. Last-minute charters (24–72 hours) are absolutely possible — especially from major hubs — but aircraft choice may be limited and repositioning costs can rise.</div>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Can I get a fixed price without hidden fees?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">Yes. A reputable broker will provide a fully itemized quote with all known fees included. The only variables that may change after booking are fuel surcharges (if fuel spikes) and weather-related costs like de-icing, which are impossible to predict.</div>
+        </div>
+      </div>
+      <div class="faq-item" data-accordion-item>
+        <button class="faq-trigger" data-accordion-trigger>
+          Do I own the aircraft or am I just buying a seat?
+          <svg data-accordion-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div data-accordion-content>
+          <div class="faq-content">On-demand charter means you charter the entire aircraft for your group. You do not own a share or a seat. The aircraft is operated by a certified Part 135 air carrier, and your broker arranges the flight on your behalf.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="section" style="background:var(--navy); position:relative; overflow:hidden;">
+  <div class="grid-bg"></div>
+  <div class="container" style="position:relative; z-index:1; text-align:center;">
+    <h2 style="color:#fff; font-size:clamp(1.6rem,3.5vw,2.4rem); font-weight:800; margin-bottom:14px;" data-scroll data-split="words">Ready for Your Transparent Quote?</h2>
+    <p style="color:#CBD5E1; font-size:1.05rem; max-width:560px; margin:0 auto 28px;" data-scroll data-scroll-delay="1">Get three bookable options with full line-item breakdowns. No hidden fees, no membership required.</p>
+    <a href="https://privatejetone.vip/widget?utm_source=howmuchtocharterajet.com&utm_medium=emd" class="btn-primary" style="background:var(--sand); color:var(--navy); font-size:1.05rem; padding:16px 36px;" data-scroll data-scroll-delay="2">Get 3 No-Fee Charter Quotes</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12l5-5"/><path d="M2 12l5 5"/><path d="M17 12l5-5"/><path d="M17 12l5 5"/><path d="M12 2v20"/></svg>
+          Private Jet One
+        </div>
+        <p class="footer-text">On-demand private jet charter with transparent pricing and 24/7 concierge. No memberships, no deposits — just exceptional flights.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="#">Instant Charter</a>
+          <a href="#">Empty Legs</a>
+          <a href="#">Group Charter</a>
+          <a href="#">International</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Safety</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <strong>Private Jet One is not a direct air carrier.</strong> All flights are operated by FAA-certificated Part 135 air carriers. Private Jet One acts as an agent for its clients in arranging charter flights on their behalf. Prices shown are sample estimates and subject to change based on availability, routing, and aircraft positioning. <br>© <span id="year"></span> Private Jet One. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── PJ1 Engine — Zero-dependency animation engine ── */
+const PJ1 = (function() {
+  'use strict';
+  const init = () => {
+    initScroll(); initSplit(); initCounter(); initTilt(); initGlow(); initCanvas();
+    initAccordion(); initStickyHeader(); initScrollProgress(); initMarquee();
+  };
+
+  const initScroll = () => {
+    const els = document.querySelectorAll('[data-scroll]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('pj1-visible');
+          const stagger = parseInt(el.dataset.stagger || '0');
+          if (stagger > 0) {
+            const children = el.querySelectorAll('[data-stagger-child]');
+            children.forEach((child, i) => { setTimeout(() => child.classList.add('pj1-visible'), i * stagger); });
+          }
+          if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => observer.observe(el));
+  };
+
+  const initSplit = () => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const type = el.dataset.split || 'chars';
+      const text = el.textContent.trim();
+      el.innerHTML = ''; el.style.opacity = '1';
+      if (type === 'chars') {
+        [...text].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+          span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i * 0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i * 0.025}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0) rotate(0deg)'; }); });
+      } else if (type === 'words') {
+        text.split(/\s+/).forEach((word, i) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+          span.style.transition = `opacity 0.5s ease ${i * 0.08}s, transform 0.5s ease ${i * 0.08}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => { el.querySelectorAll('span').forEach(span => { span.style.opacity = '1'; span.style.transform = 'translateY(0)'; }); });
+      }
+    });
+  };
+
+  const initCounter = () => {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.counter);
+          const duration = parseInt(el.dataset.duration) || 2000;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals) || 0;
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = (ease * target).toFixed(decimals);
+            el.textContent = prefix + Number(current).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => observer.observe(el));
+  };
+
+  const initTilt = () => {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.style.transformStyle = 'preserve-3d';
+      el.style.transition = 'transform 0.25s ease-out';
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const max = parseFloat(el.dataset.tilt) || 15;
+        const rx = (y - 0.5) * -max;
+        const ry = (x - 0.5) * max;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+      });
+      el.addEventListener('mouseleave', () => { el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)'; });
+    });
+  };
+
+  const initGlow = () => {
+    document.querySelectorAll('[data-glow]').forEach(el => {
+      const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const glow = document.createElement('div');
+      glow.className = 'pj1-glow';
+      glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+      el.appendChild(glow);
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - rect.left) + 'px';
+        glow.style.top = (e.clientY - rect.top) + 'px';
+        glow.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    });
+  };
+
+  const initCanvas = () => {
+    document.querySelectorAll('[data-canvas]').forEach(el => {
+      const type = el.dataset.canvas;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      el.style.position = 'relative';
+      el.insertBefore(canvas, el.firstChild);
+      const ctx = canvas.getContext('2d');
+      let w, h, animId;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = el.offsetWidth * dpr;
+        h = canvas.height = el.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      const stop = () => { if (animId) cancelAnimationFrame(animId); };
+
+      if (type === 'aurora') {
+        const waves = [
+          { y: 0.35, amp: 0.12, freq: 0.002, speed: 0.0006, color: 'rgba(30,41,59,0.25)' },
+          { y: 0.55, amp: 0.18, freq: 0.003, speed: 0.0008, color: 'rgba(232,213,183,0.22)' },
+          { y: 0.75, amp: 0.10, freq: 0.0018, speed: 0.0004, color: 'rgba(148,163,184,0.15)' }
+        ];
+        let time = 0;
+        const draw = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const W = w / dpr, H = h / dpr;
+          ctx.clearRect(0, 0, W, H);
+          time += 1;
+          waves.forEach(wave => {
+            ctx.fillStyle = wave.color;
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 4) {
+              const y = H * wave.y + Math.sin(x * wave.freq + time * wave.speed) * H * wave.amp;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+          });
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    });
+  };
+
+  const initAccordion = () => {
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const items = el.querySelectorAll('[data-accordion-item]');
+      const single = el.dataset.accordion === 'single';
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+        if (!trigger || !content) return;
+        content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('pj1-open');
+          if (single) {
+            items.forEach(i => { i.classList.remove('pj1-open'); const c = i.querySelector('[data-accordion-content]'); if (c) c.style.maxHeight = '0'; });
+          }
+          if (!isOpen) { item.classList.add('pj1-open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+          else { item.classList.remove('pj1-open'); content.style.maxHeight = '0'; }
+        });
+      });
+    });
+  };
+
+  const initStickyHeader = () => {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+    const onScroll = () => { if (window.scrollY > threshold) header.classList.add('pj1-sticky'); else header.classList.remove('pj1-sticky'); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  };
+
+  const initScrollProgress = () => {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY, dh = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+    }, { passive: true });
+  };
+
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+      const content = el.innerHTML.trim();
+      el.innerHTML = '';
+      const track = document.createElement('div');
+      track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+      track.innerHTML = content + content + content + content;
+      el.appendChild(track);
+      let x = 0;
+      const step = () => { x -= speed; const itemW = track.scrollWidth / 4; if (Math.abs(x) >= itemW) x = 0; track.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); };
+      step();
+    });
+  };
+
+  return { init };
+})();
+
+document.addEventListener('DOMContentLoaded', () => {
+  PJ1.init();
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>

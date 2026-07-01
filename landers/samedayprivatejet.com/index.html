@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Same-Day Private Jet | Fly Today, Wheels Up in Hours | Private Jet One</title>
+<meta name="description" content="Book a same-day private jet and fly today — priced options in minutes and departures in as little as 3-4 hours. See if you can still fly today. 24/7 concierge.">
+<meta property="og:title" content="Same-Day Private Jet | Fly Today, Wheels Up in Hours | Private Jet One">
+<meta property="og:description" content="Book a same-day private jet and fly today — priced options in minutes and departures in as little as 3-4 hours.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== PJ1 RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; line-height: 1.6; color: #1a1a1a; background: #F8FAFC; overflow-x: hidden; opacity: 0; transition: opacity 0.5s ease; }
+ul, ol { list-style: none; }
+input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+button { cursor: pointer; }
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== SCROLL ANIMATION HELPERS ===== */
+[data-scroll] { will-change: opacity, transform, filter, clip-path; }
+.pj1-hidden { opacity: 0; }
+.pj1-revealed { opacity: 1 !important; }
+.pj1-scroll-fade-up { opacity: 0; transform: translateY(40px); }
+.pj1-scroll-fade-down { opacity: 0; transform: translateY(-40px); }
+.pj1-scroll-fade-left { opacity: 0; transform: translateX(-40px); }
+.pj1-scroll-fade-right { opacity: 0; transform: translateX(40px); }
+.pj1-scroll-scale-up { opacity: 0; transform: scale(0.85); }
+.pj1-scroll-scale-down { opacity: 0; transform: scale(1.15); }
+.pj1-scroll-rotate-in { opacity: 0; transform: rotate(-5deg) scale(0.9); }
+.pj1-scroll-clip-reveal { opacity: 0; clip-path: inset(100% 0 0 0); }
+.pj1-scroll-blur-in { opacity: 0; filter: blur(20px); }
+
+[data-canvas] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+[data-sticky-header] { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease; }
+.pj1-header-scrolled { background: rgba(255,255,255,0.95) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; box-shadow: 0 1px 20px rgba(0,0,0,0.08) !important; }
+[data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 1001; background: linear-gradient(90deg, #0D9488, #14B8A6); transition: width 0.1s linear; }
+[data-magnetic] { transition: transform 0.4s ease; }
+[data-tilt] { transition: transform 0.5s ease; transform-style: preserve-3d; }
+[data-glow] { --glow-color: rgba(255,255,255,0.15); position: relative; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  [data-scroll] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}
+
+/* ===== CUSTOM STYLES ===== */
+:root {
+  --bg: #F8FAFC;
+  --accent: #0D9488;
+  --accent-light: #14B8A6;
+  --accent-dark: #0F766E;
+  --text: #0F172A;
+  --text-light: #475569;
+  --text-muted: #94A3B8;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(15,23,42,0.08);
+  --shadow-lg: 0 12px 40px rgba(15,23,42,0.12);
+}
+
+.pj1-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .pj1-container { padding: 0 40px; } }
+@media (min-width: 1024px) { .pj1-container { padding: 0 60px; } }
+
+.pj1-section { padding: 80px 0; }
+@media (min-width: 768px) { .pj1-section { padding: 120px 0; } }
+
+/* Header */
+.site-header { background: transparent; padding: 16px 0; }
+.site-header .pj1-container { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--text); letter-spacing: -0.02em; }
+.logo span { color: var(--accent); }
+.nav-links { display: none; gap: 32px; font-size: 0.875rem; font-weight: 500; color: var(--text-light); }
+@media (min-width: 768px) { .nav-links { display: flex; } }
+.nav-links a:hover { color: var(--accent); }
+.header-cta { display: none; padding: 10px 20px; background: var(--accent); color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.875rem; transition: background 0.3s, transform 0.3s; }
+@media (min-width: 768px) { .header-cta { display: inline-block; } }
+.header-cta:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; background: var(--bg); }
+.hero-canvas-wrap { position: absolute; inset: 0; z-index: 0; }
+.hero .pj1-container { position: relative; z-index: 1; }
+.hero-inner { max-width: 760px; }
+.date-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.875rem; font-weight: 500; color: var(--accent); margin-bottom: 24px; box-shadow: var(--shadow); }
+.date-pill svg { width: 16px; height: 16px; }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; color: var(--text); letter-spacing: -0.03em; margin-bottom: 24px; }
+.hero-sub { font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--text-light); max-width: 600px; margin-bottom: 40px; line-height: 1.7; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-bottom: 40px; }
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 32px; background: var(--accent); color: #fff; border-radius: 10px; font-weight: 700; font-size: 1rem; transition: background 0.3s, transform 0.3s, box-shadow 0.3s; box-shadow: 0 4px 14px rgba(13,148,136,0.35); }
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,0.45); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 10px; font-weight: 600; font-size: 1rem; transition: border-color 0.3s, background 0.3s; }
+.btn-secondary:hover { border-color: var(--accent); background: rgba(13,148,136,0.04); }
+
+/* Lead form */
+.lead-form { display: grid; gap: 12px; max-width: 560px; padding: 24px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+.lead-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 480px) { .lead-form-row { grid-template-columns: 1fr; } }
+.lead-form input { padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); font-size: 0.9375rem; transition: border-color 0.3s; }
+.lead-form input:focus { border-color: var(--accent); }
+.lead-form button { padding: 14px 24px; background: var(--accent); color: #fff; border-radius: 8px; font-weight: 700; font-size: 0.9375rem; transition: background 0.3s; }
+.lead-form button:hover { background: var(--accent-dark); }
+.lead-form-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; }
+
+/* Checklist Section */
+.checklist-section { background: var(--surface); }
+.checklist-grid { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .checklist-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+.checklist-left h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; line-height: 1.2; color: var(--text); margin-bottom: 16px; }
+.checklist-left p { color: var(--text-light); font-size: 1.05rem; margin-bottom: 32px; }
+.checklist-items { display: flex; flex-direction: column; gap: 16px; }
+.checklist-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); opacity: 0; transform: translateX(-20px); transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s; }
+.checklist-item.visible { opacity: 1; transform: translateX(0); }
+.checklist-item:hover { border-color: var(--accent-light); }
+.check-icon { flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff; margin-top: 2px; }
+.check-icon svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 3; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 0.5s ease 0.2s; }
+.checklist-item.visible .check-icon svg { stroke-dashoffset: 0; }
+.check-text h4 { font-weight: 700; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+.check-text p { font-size: 0.875rem; color: var(--text-light); line-height: 1.5; }
+
+.gates { display: flex; flex-direction: column; gap: 20px; }
+.gate-card { padding: 28px; background: var(--bg); border-radius: 16px; border-left: 4px solid var(--accent); box-shadow: var(--shadow); }
+.gate-card h4 { font-weight: 700; font-size: 1.1rem; color: var(--text); margin-bottom: 8px; }
+.gate-card p { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
+.gate-number { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; font-size: 0.875rem; line-height: 32px; text-align: center; margin-bottom: 12px; }
+
+/* Aircraft Section */
+.aircraft-section { background: var(--bg); }
+.section-header { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.section-header h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.section-header p { color: var(--text-light); font-size: 1.05rem; }
+.aircraft-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .aircraft-grid { grid-template-columns: repeat(3, 1fr); } }
+.aircraft-card { padding: 32px; background: var(--surface); border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow); transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s; }
+.aircraft-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--accent-light); }
+.aircraft-tag { display: inline-block; padding: 4px 12px; background: rgba(13,148,136,0.08); color: var(--accent); border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+.aircraft-card h3 { font-size: 1.35rem; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+.aircraft-meta { font-size: 0.875rem; color: var(--text-light); margin-bottom: 16px; }
+.aircraft-price { font-size: 1.75rem; font-weight: 800; color: var(--accent); }
+.aircraft-price span { font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
+.aircraft-divider { height: 1px; background: var(--border); margin: 20px 0; }
+.aircraft-specs { display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; color: var(--text-light); }
+.aircraft-specs span { display: flex; justify-content: space-between; }
+.aircraft-specs strong { color: var(--text); font-weight: 600; }
+
+/* Why Fast Section */
+.why-section { background: var(--surface); }
+.why-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .why-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+.why-card { padding: 32px 24px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border); text-align: center; transition: transform 0.3s ease, border-color 0.3s; }
+.why-card:hover { transform: translateY(-4px); border-color: var(--accent-light); }
+.why-icon { width: 56px; height: 56px; border-radius: 14px; background: rgba(13,148,136,0.08); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--accent); }
+.why-icon svg { width: 28px; height: 28px; }
+.why-card h4 { font-weight: 700; font-size: 1.1rem; color: var(--text); margin-bottom: 8px; }
+.why-card p { font-size: 0.875rem; color: var(--text-light); line-height: 1.6; }
+
+/* FAQ Section */
+.faq-section { background: var(--bg); }
+.faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--surface); border-radius: 12px; border: 1px solid var(--border); overflow: hidden; }
+.faq-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 20px 24px; font-weight: 700; font-size: 1rem; color: var(--text); text-align: left; }
+.faq-trigger svg { width: 20px; height: 20px; color: var(--accent); flex-shrink: 0; transition: transform 0.4s ease; }
+.faq-item.open .faq-trigger svg { transform: rotate(180deg); }
+.faq-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+.faq-content-inner { padding: 0 24px 20px; font-size: 0.95rem; color: var(--text-light); line-height: 1.7; }
+
+/* Footer */
+.site-footer { background: #0B1220; color: #94A3B8; padding: 48px 0 32px; }
+.footer-inner { display: flex; flex-direction: column; gap: 24px; }
+.footer-logo { font-weight: 800; font-size: 1.25rem; color: #F8FAFC; }
+.footer-logo span { color: var(--accent-light); }
+.footer-disclaimer { font-size: 0.8rem; line-height: 1.7; max-width: 900px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: 0.8rem; }
+.footer-links a { color: #CBD5E1; transition: color 0.3s; }
+.footer-links a:hover { color: var(--accent-light); }
+.footer-bottom { border-top: 1px solid rgba(148,163,184,0.15); padding-top: 24px; display: flex; flex-direction: column; gap: 8px; font-size: 0.75rem; }
+@media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+
+/* Counter highlight */
+.counter-highlight { font-weight: 800; color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div data-scroll-progress></div>
+
+<header class="site-header" data-sticky-header>
+  <div class="pj1-container">
+    <div class="logo">Private Jet<span>One</span></div>
+    <nav class="nav-links">
+      <a href="#checklist">Checklist</a>
+      <a href="#aircraft">Aircraft</a>
+      <a href="#why">Why Fast</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="https://privatejetone.vip/widget?utm_source=samedayprivatejet.com&utm_medium=emd" class="header-cta" target="_blank" rel="noopener">Get a quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-canvas-wrap">
+    <canvas data-canvas="grid" data-canvas-color="13,148,136"></canvas>
+  </div>
+  <div class="pj1-container">
+    <div class="hero-inner">
+      <div class="date-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        <span id="today-pill">Today</span>
+      </div>
+      <h1 data-scramble>A private jet, departing today.</h1>
+      <p class="hero-sub">Same-day charter when plans change fast — your route in now, priced options back in minutes, and a wheels-up window as tight as <span class="counter-highlight" id="hours-counter">3–4 hours</span>. 24/7, every day.</p>
+      <div class="hero-ctas">
+        <a href="https://privatejetone.vip/widget?utm_source=samedayprivatejet.com&utm_medium=emd" class="btn-primary" target="_blank" rel="noopener" data-magnetic>Get a same-day quote</a>
+        <a href="#lead" class="btn-secondary">Send my route</a>
+      </div>
+      <form class="lead-form" id="lead" onsubmit="event.preventDefault(); alert('Thank you. A concierge will contact you within minutes.');">
+        <div class="lead-form-row">
+          <input type="text" placeholder="Full name" required>
+          <input type="email" placeholder="Email" required>
+        </div>
+        <input type="text" placeholder="Route (e.g., TEB → PBI)" required>
+        <div class="lead-form-row">
+          <input type="text" placeholder="Needed by (time)" required>
+          <button type="submit">Request same-day options</button>
+        </div>
+        <p class="lead-form-note">We respond in minutes. No commitment required.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="pj1-section checklist-section" id="checklist">
+  <div class="pj1-container">
+    <div class="checklist-grid">
+      <div class="checklist-left">
+        <h2 data-scroll="fade-up">Can I still fly today?</h2>
+        <p data-scroll="fade-up" data-delay="100">Run through this quick readiness checklist. If you check all four boxes, the odds of a same-day yes are strong.</p>
+        <div class="checklist-items" id="checklist-items">
+          <div class="checklist-item" data-checklist-item>
+            <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="check-text">
+              <h4>Passengers + bags count</h4>
+              <p>Know exactly how many travelers and how much luggage. Same-day jets are allocated by weight and cabin capacity.</p>
+            </div>
+          </div>
+          <div class="checklist-item" data-checklist-item>
+            <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="check-text">
+              <h4>Valid ID / Passport</h4>
+              <p>All passengers must have government-issued photo ID. International same-day requires a passport with validity.</p>
+            </div>
+          </div>
+          <div class="checklist-item" data-checklist-item>
+            <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="check-text">
+              <h4>Departure FBO confirmed</h4>
+              <p>We can source the FBO, but if you have a preferred private terminal it speeds coordination by 30–60 minutes.</p>
+            </div>
+          </div>
+          <div class="checklist-item" data-checklist-item>
+            <div class="check-icon"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+            <div class="check-text">
+              <h4>Realistic same-day clock</h4>
+              <p>Domestic same-day realistically needs 3–4 hours from signed quote to wheels up. International needs 6–8+.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gates" data-scroll="fade-up" data-delay="200">
+        <div class="gate-card">
+          <span class="gate-number">1</span>
+          <h4>Aircraft positioning</h4>
+          <p>The jet must be within ferry range of your departure airport. We maintain live positioning across 5,000+ aircraft so we know what is available in real time.</p>
+        </div>
+        <div class="gate-card">
+          <span class="gate-number">2</span>
+          <h4>Crew duty time</h4>
+          <p>Pilots and cabin crew operate under strict duty-time regulations. We verify crew availability before presenting any quote so there are no surprises at the FBO.</p>
+        </div>
+        <div class="gate-card">
+          <span class="gate-number">3</span>
+          <h4>Airport slots</h4>
+          <p>Busy airports have slot constraints. Our operations team secures slots and handles PPR requirements while you pack.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pj1-section aircraft-section" id="aircraft">
+  <div class="pj1-container">
+    <div class="section-header" data-scroll="fade-up">
+      <h2>Same-day-capable aircraft near you</h2>
+      <p>These are the most frequently dispatched same-day jets — positioned across the U.S. and available with short crew-call.</p>
+    </div>
+    <div class="aircraft-grid">
+      <div class="aircraft-card" data-scroll="fade-up" data-delay="0">
+        <span class="aircraft-tag">Light Jet</span>
+        <h3>Citation CJ3</h3>
+        <p class="aircraft-meta">7 seats · 1,900 nm range</p>
+        <div class="aircraft-price" data-counter="4500" data-prefix="$" data-suffix="/hr" data-counter-duration="1800">$0/hr</div>
+        <div class="aircraft-divider"></div>
+        <div class="aircraft-specs">
+          <span><strong>Max speed</strong> 415 kts</span>
+          <span><strong>Cabin height</strong> 4 ft 8 in</span>
+          <span><strong>Baggage</strong> 65 cu ft</span>
+        </div>
+      </div>
+      <div class="aircraft-card" data-scroll="fade-up" data-delay="100">
+        <span class="aircraft-tag">Midsize</span>
+        <h3>Citation XLS</h3>
+        <p class="aircraft-meta">8 seats · 2,100 nm range</p>
+        <div class="aircraft-price" data-counter="5200" data-prefix="$" data-suffix="/hr" data-counter-duration="1800">$0/hr</div>
+        <div class="aircraft-divider"></div>
+        <div class="aircraft-specs">
+          <span><strong>Max speed</strong> 433 kts</span>
+          <span><strong>Cabin height</strong> 5 ft 6 in</span>
+          <span><strong>Baggage</strong> 90 cu ft</span>
+        </div>
+      </div>
+      <div class="aircraft-card" data-scroll="fade-up" data-delay="200">
+        <span class="aircraft-tag">Super Midsize</span>
+        <h3>Challenger 350</h3>
+        <p class="aircraft-meta">10 seats · 3,200 nm range</p>
+        <div class="aircraft-price" data-counter="7800" data-prefix="$" data-suffix="/hr" data-counter-duration="1800">$0/hr</div>
+        <div class="aircraft-divider"></div>
+        <div class="aircraft-specs">
+          <span><strong>Max speed</strong> 459 kts</span>
+          <span><strong>Cabin height</strong> 6 ft 2 in</span>
+          <span><strong>Baggage</strong> 106 cu ft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pj1-section why-section" id="why">
+  <div class="pj1-container">
+    <div class="section-header" data-scroll="fade-up">
+      <h2>Why we can move fast</h2>
+      <p>Same-day charter is a logistics problem disguised as a luxury service. Here is how we solve it.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-scroll="fade-up" data-delay="0">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h4>24/7 Ops Desk</h4>
+        <p>Humans answer the phone. No hold queues, no chatbots. We pick up in seconds and start sourcing immediately.</p>
+      </div>
+      <div class="why-card" data-scroll="fade-up" data-delay="100">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+        </div>
+        <h4>5,000+ Aircraft</h4>
+        <p>Our network covers every major metro in the U.S. and key international hubs. We see positioning before the public does.</p>
+      </div>
+      <div class="why-card" data-scroll="fade-up" data-delay="200">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <h4>Direct Operator Links</h4>
+        <p>We bypass brokers-of-brokers. Our contracts with Part 135 operators mean faster crew-call and tighter quotes.</p>
+      </div>
+      <div class="why-card" data-scroll="fade-up" data-delay="300">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+        </div>
+        <h4>Real-Time Positioning</h4>
+        <p>Live aircraft tracking lets us identify the closest available jet to your route, shaving ferry time off the schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pj1-section faq-section" id="faq">
+  <div class="pj1-container">
+    <div class="section-header" data-scroll="fade-up">
+      <h2>Frequently asked questions</h2>
+      <p>Same-day charter is uncommon. Here is what you need to know.</p>
+    </div>
+    <div class="faq-list" data-accordion>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          How fast can I really fly same-day?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <div class="faq-content-inner">Domestic U.S. same-day departures are typically achievable in 3–4 hours from the moment you approve a quote. International same-day requires 6–8+ hours depending on overflight permits and customs arrangements.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          What do I need to have ready?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <div class="faq-content-inner">Passenger count, luggage volume, departure city, destination, and a valid government-issued ID for every traveler. For international, passports are mandatory. The more details you provide upfront, the faster we quote.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Is same-day more expensive than booking ahead?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <div class="faq-content-inner">Often, no. If the aircraft is already positioned nearby, the hourly rate is the same. The only premium is a potential ferry fee if the jet must deadhead to your airport. We present all-in pricing so you see the full picture before deciding.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Can I bring pets on a same-day flight?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <div class="faq-content-inner">Yes. Most same-day aircraft are pet-friendly. We verify pet policies with the operator during sourcing so your companion flies in the cabin, not the hold. No kennels required.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="pj1-container">
+    <div class="footer-inner">
+      <div class="footer-logo">Private Jet<span>One</span></div>
+      <p class="footer-disclaimer">Private Jet One acts as an agent for its clients in arranging private air charter services. We are not an aircraft operator. All flights are operated by FAA-certificated Part 135 air carriers. We do not own or operate aircraft. Quotes are estimates subject to aircraft availability, crew duty limits, airport slot restrictions, and weather. Prices shown are indicative hourly rates and do not include taxes, landing fees, fuel surcharges, or positioning costs.</p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">DMCA</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Private Jet One. All rights reserved.</span>
+        <span>Same-day charter concierge. 24/7.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ===== PJ1 ENGINE (embedded) ===== */
+(function (global) {
+  'use strict';
+  const PJ1 = { version: '1.0.0', observers: [], rafIds: [], canvasInstances: [], smoothScroll: null, initialized: false };
+  const Ease = {
+    linear: t => t,
+    easeOutQuad: t => t * (2 - t),
+    easeOutCubic: t => 1 + (--t) * t * t,
+    easeOutQuart: t => 1 - (--t) * t * t * t,
+    easeOutExpo: t => t === 1 ? 1 : 1 - Math.pow(2, -10 * t),
+    easeOutBack: t => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
+    easeInOutCubic: t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2,
+    easeInOutExpo: t => t === 0 ? 0 : t === 1 ? 1 : t < 0.5 ? Math.pow(2, 20 * t - 10) / 2 : (2 - Math.pow(2, -20 * t + 10)) / 2,
+    easeInOutBack: t => { const c1 = 1.70158, c2 = c1 * 1.525; return t < 0.5 ? (Math.pow(2 * t, 2) * ((c2 + 1) * 2 * t - c2)) / 2 : (Math.pow(2 * t - 2, 2) * ((c2 + 1) * (t * 2 - 2) + c2) + 2) / 2; }
+  };
+  function $(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
+  function prefersReducedMotion() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function animate({ duration = 1000, easing = 'easeOutQuart', from, to, onUpdate, onComplete, delay = 0 }) {
+    if (prefersReducedMotion()) { onUpdate(to); onComplete && onComplete(); return; }
+    const easeFn = Ease[easing] || Ease.easeOutQuart;
+    const startTime = performance.now() + delay;
+    let rafId;
+    function tick(now) {
+      if (now < startTime) { rafId = requestAnimationFrame(tick); return; }
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeFn(progress);
+      const value = from + (to - from) * eased;
+      onUpdate(value);
+      if (progress < 1) { rafId = requestAnimationFrame(tick); }
+      else { onComplete && onComplete(); PJ1.rafIds = PJ1.rafIds.filter(id => id !== rafId); }
+    }
+    rafId = requestAnimationFrame(tick);
+    PJ1.rafIds.push(rafId);
+    return { stop: () => cancelAnimationFrame(rafId) };
+  }
+  function initScrollTriggers() {
+    const elements = $('[data-scroll]');
+    if (!elements.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const delay = parseInt(el.dataset.delay || '0', 10);
+          const duration = parseInt(el.dataset.duration || '800', 10);
+          const easing = el.dataset.easing || 'easeOutCubic';
+          const stagger = parseInt(el.dataset.stagger || '0', 10);
+          setTimeout(() => {
+            el.classList.add('pj1-revealed');
+            el.style.transition = `opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}`;
+            el.style.opacity = '1';
+            el.style.transform = 'none';
+            if (stagger && el.children.length) {
+              Array.from(el.children).forEach((child, i) => { child.style.transitionDelay = `${i * stagger}ms`; });
+            }
+          }, delay);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    elements.forEach(el => {
+      const type = el.dataset.scroll || 'fade-up';
+      el.classList.add('pj1-hidden', `pj1-scroll-${type}`);
+      el.style.opacity = '0';
+      switch(type) {
+        case 'fade-up': el.style.transform = 'translateY(40px)'; break;
+        case 'fade-down': el.style.transform = 'translateY(-40px)'; break;
+        case 'fade-left': el.style.transform = 'translateX(-40px)'; break;
+        case 'fade-right': el.style.transform = 'translateX(40px)'; break;
+        case 'scale-up': el.style.transform = 'scale(0.85)'; break;
+        case 'scale-down': el.style.transform = 'scale(1.15)'; break;
+        case 'rotate-in': el.style.transform = 'rotate(-5deg) scale(0.9)'; break;
+        case 'clip-reveal': el.style.clipPath = 'inset(100% 0 0 0)'; break;
+        case 'blur-in': el.style.filter = 'blur(20px)'; break;
+        default: el.style.transform = 'translateY(30px)';
+      }
+      observer.observe(el);
+    });
+    PJ1.observers.push(observer);
+  }
+  function initCounters() {
+    $('[data-counter]').forEach(el => {
+      const target = parseFloat(el.dataset.counter) || 0;
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      const decimals = parseInt(el.dataset.decimals || '0', 10);
+      const duration = parseInt(el.dataset.counterDuration || '2000', 10);
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animate({ from: 0, to: target, duration, easing: 'easeOutExpo', onUpdate: v => {
+              el.textContent = prefix + v.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + suffix;
+            }});
+            obs.unobserve(el);
+          }
+        });
+      }, { threshold: 0.5 });
+      obs.observe(el);
+      PJ1.observers.push(obs);
+    });
+  }
+  const CanvasFX = {
+    grid: function(canvas, options) {
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.scale(dpr, dpr);
+      const color = options.color || '255,255,255';
+      const spacing = options.spacing || 40;
+      let time = 0, rafId;
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        time += 0.005;
+        for (let x = 0; x < w; x += spacing) {
+          for (let y = 0; y < h; y += spacing) {
+            const dist = Math.sqrt((x - w/2)**2 + (y - h/2)**2);
+            const wave = Math.sin(dist * 0.01 - time * 3) * 0.5 + 0.5;
+            const alpha = wave * 0.15;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color}, ${alpha})`;
+            ctx.fill();
+          }
+        }
+        rafId = requestAnimationFrame(draw);
+      }
+      draw();
+      PJ1.canvasInstances.push({ canvas, stop: () => cancelAnimationFrame(rafId) });
+    }
+  };
+  function initCanvasEffects() {
+    $('[data-canvas]').forEach(canvas => {
+      const type = canvas.dataset.canvas;
+      const color = canvas.dataset.canvasColor;
+      const options = color ? { color } : {};
+      if (CanvasFX[type]) CanvasFX[type](canvas, options);
+    });
+  }
+  function initSmoothScroll() {
+    if (prefersReducedMotion()) return;
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const targetId = a.getAttribute('href');
+        if (targetId === '#') return;
+        const targetEl = document.querySelector(targetId);
+        if (targetEl) { e.preventDefault(); targetEl.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  }
+  function initHoverEffects() {
+    $('[data-magnetic]').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+      });
+      btn.addEventListener('mouseleave', () => { btn.style.transform = ''; btn.style.transition = 'transform 0.4s ease'; });
+      btn.addEventListener('mouseenter', () => { btn.style.transition = 'none'; });
+    });
+    $('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1000px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = 'perspective(1000px) rotateY(0) rotateX(0)'; card.style.transition = 'transform 0.5s ease'; });
+    });
+  }
+  function initStickyHeader() {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > 100) {
+        header.classList.add('pj1-header-scrolled');
+        header.style.transform = current > lastScroll ? 'translateY(-100%)' : 'translateY(0)';
+      } else {
+        header.classList.remove('pj1-header-scrolled');
+        header.style.transform = 'translateY(0)';
+      }
+      lastScroll = current;
+    }, { passive: true });
+  }
+  function initAccordion() {
+    $('[data-accordion]').forEach(group => {
+      const items = Array.from(group.children);
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]') || item.firstElementChild;
+        const content = item.querySelector('[data-accordion-content]') || item.children[1];
+        if (!content) return;
+        content.style.maxHeight = '0';
+        content.style.overflow = 'hidden';
+        content.style.transition = 'max-height 0.5s ease';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('open');
+          items.forEach(i => {
+            i.classList.remove('open');
+            const c = i.querySelector('[data-accordion-content]') || i.children[1];
+            if (c) c.style.maxHeight = '0';
+          });
+          if (!isOpen) { item.classList.add('open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+        });
+      });
+    });
+  }
+  function initScrollProgress() {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = (scrolled / total) * 100;
+      bar.style.width = pct + '%';
+    }, { passive: true });
+  }
+  function scrambleText(el, finalText, duration = 1200) {
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let frame = 0;
+    const totalFrames = duration / 30;
+    const interval = setInterval(() => {
+      el.textContent = finalText.split('').map((char, i) => {
+        if (char === ' ') return ' ';
+        if (frame / totalFrames > i / finalText.length) return char;
+        return chars[Math.floor(Math.random() * chars.length)];
+      }).join('');
+      frame++;
+      if (frame > totalFrames) { clearInterval(interval); el.textContent = finalText; }
+    }, 30);
+  }
+  function initScramble() {
+    $('[data-scramble]').forEach(el => {
+      const finalText = el.textContent;
+      el.textContent = '';
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { scrambleText(el, finalText); obs.unobserve(el); }
+        });
+      }, { threshold: 0.5 });
+      obs.observe(el);
+      PJ1.observers.push(obs);
+    });
+  }
+  PJ1.init = function () {
+    if (PJ1.initialized) return;
+    PJ1.initialized = true;
+    initScrollTriggers();
+    initCounters();
+    initCanvasEffects();
+    initSmoothScroll();
+    initHoverEffects();
+    initStickyHeader();
+    initAccordion();
+    initScrollProgress();
+    initScramble();
+    document.body.style.opacity = '1';
+  };
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', PJ1.init); } else { PJ1.init(); }
+  global.PJ1 = PJ1;
+})(window);
+
+/* ===== SITE-SPECIFIC JS ===== */
+(function() {
+  // Today date pill
+  const today = new Date();
+  const options = { weekday: 'long', month: 'short', day: 'numeric' };
+  document.getElementById('today-pill').textContent = today.toLocaleDateString('en-US', options);
+  document.getElementById('year').textContent = today.getFullYear();
+
+  // 3-4 hours counter animation
+  const counterEl = document.getElementById('hours-counter');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        let start = 0;
+        const dur = 1500;
+        const startTime = performance.now();
+        function tick(now) {
+          const p = Math.min((now - startTime) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const v = Math.floor(eased * 4);
+          counterEl.textContent = (v < 3 ? '3–' : '3–4') + ' hours';
+          counterEl.style.transform = `scale(${1 + Math.sin(p * Math.PI) * 0.15})`;
+          counterEl.style.display = 'inline-block';
+          if (p < 1) requestAnimationFrame(tick);
+          else { counterEl.textContent = '3–4 hours'; counterEl.style.transform = 'scale(1)'; }
+        }
+        requestAnimationFrame(tick);
+        obs.unobserve(counterEl);
+      }
+    });
+  }, { threshold: 0.5 });
+  obs.observe(counterEl);
+
+  // Checklist reveal with stagger
+  const checklistItems = document.querySelectorAll('[data-checklist-item]');
+  const checklistObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        checklistItems.forEach((item, i) => {
+          setTimeout(() => item.classList.add('visible'), i * 200);
+        });
+        checklistObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  const checklistContainer = document.getElementById('checklist-items');
+  if (checklistContainer) checklistObs.observe(checklistContainer);
+})();
+</script>
+</body>
+</html>

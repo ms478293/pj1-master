@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Minute Private Jet Deals | Same-Day & This-Week Flights | Private Jet One</title>
+<meta name="description" content="Last-minute private jet deals departing today, in 48 hours, or this week. Discounted empty legs and same-week openings — instant quotes, book in under an hour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & PJ1 Base ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { min-height:100vh; font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; line-height:1.5; color:#E2E8F0; background:#0A0A0F; text-rendering:optimizeLegibility; }
+img,picture,video,canvas,svg { display:block; max-width:100%; }
+input,button,textarea,select { font:inherit; color:inherit; }
+p,h1,h2,h3,h4,h5,h6 { overflow-wrap:break-word; }
+ul,ol { list-style:none; }
+a { text-decoration:none; color:inherit; }
+button { border:none; background:none; cursor:pointer; }
+
+/* ── PJ1 Animation Utilities ── */
+[data-scroll] { opacity:0; transform:translateY(24px); transition:opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+[data-scroll].pj1-visible { opacity:1; transform:translateY(0); }
+[data-scroll="scale"] { opacity:0; transform:scale(0.95) translateY(24px); }
+[data-scroll="scale"].pj1-visible { opacity:1; transform:scale(1) translateY(0); }
+[data-scroll="fade"] { opacity:0; transform:none; }
+[data-scroll="fade"].pj1-visible { opacity:1; }
+[data-scroll="left"] { opacity:0; transform:translateX(-40px); }
+[data-scroll="left"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll="right"] { opacity:0; transform:translateX(40px); }
+[data-scroll="right"].pj1-visible { opacity:1; transform:translateX(0); }
+[data-scroll-delay="1"] { transition-delay:0.1s; }
+[data-scroll-delay="2"] { transition-delay:0.2s; }
+[data-scroll-delay="3"] { transition-delay:0.3s; }
+[data-scroll-delay="4"] { transition-delay:0.4s; }
+[data-scroll-delay="5"] { transition-delay:0.5s; }
+[data-scroll-delay="6"] { transition-delay:0.6s; }
+
+[data-stagger-child] { opacity:0; transform:translateY(20px); transition:opacity 0.5s ease, transform 0.5s ease; }
+[data-stagger-child].pj1-visible { opacity:1; transform:translateY(0); }
+
+[data-sticky-header] { transition:background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease; }
+[data-sticky-header].pj1-sticky { position:fixed; top:0; left:0; right:0; z-index:100; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); background:rgba(10,10,15,0.92); box-shadow:0 1px 20px rgba(0,0,0,0.3); }
+
+[data-scroll-progress] { position:fixed; top:0; left:0; height:3px; z-index:101; width:0%; transition:width 0.1s linear; background:linear-gradient(90deg,#F97316,#FB923C); }
+
+[data-marquee] { overflow:hidden; white-space:nowrap; }
+
+[data-accordion-item].pj1-open [data-accordion-icon] { transform:rotate(180deg); }
+[data-accordion-icon] { transition:transform 0.3s ease; display:inline-block; }
+[data-accordion-content] { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1), padding 0.4s ease; }
+[data-accordion-item].pj1-open [data-accordion-content] { max-height:500px; padding:1rem 0; }
+
+[data-tilt] { will-change:transform; transform-style:preserve-3d; transition:transform 0.25s ease-out; }
+.pj1-glow { position:absolute; pointer-events:none; transition:opacity 0.25s ease; width:300px; height:300px; border-radius:50%; transform:translate(-50%,-50%); opacity:0; z-index:0; }
+
+@keyframes pulse-coral {
+  0% { box-shadow:0 0 0 0 rgba(249,115,22,0.5); }
+  70% { box-shadow:0 0 0 12px rgba(249,115,22,0); }
+  100% { box-shadow:0 0 0 0 rgba(249,115,22,0); }
+}
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-8px); }
+}
+
+@keyframes pulse-red {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.6; transform:scale(1.15); }
+}
+
+@keyframes pricePulse {
+  0%,100% { color:#F97316; }
+  50% { color:#FB923C; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:0.01ms!important; animation-iteration-count:1!important; transition-duration:0.01ms!important; }
+  [data-scroll] { opacity:1; transform:none; }
+}
+
+/* ── Site Tokens ── */
+:root {
+  --bg:#0A0A0F;
+  --bg-light:#12121A;
+  --bg-elevated:#1A1A24;
+  --coral:#F97316;
+  --coral-light:#FB923C;
+  --coral-dark:#C2410C;
+  --text:#E2E8F0;
+  --text-muted:#94A3B8;
+  --text-dim:#64748B;
+  --border:rgba(249,115,22,0.15);
+  --success:#10B981;
+  --radius:16px;
+  --radius-sm:8px;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.5);
+  --max-width:1200px;
+  --section-pad:clamp(4rem, 8vw, 7rem);
+}
+
+/* ── Layout ── */
+.container { width:100%; max-width:var(--max-width); margin:0 auto; padding:0 clamp(1.25rem, 4vw, 2.5rem); }
+.section { padding:var(--section-pad) 0; }
+.section-alt { background:var(--bg-light); }
+
+/* ── Header ── */
+.site-header { padding:1rem 0; position:relative; z-index:50; border-bottom:1px solid rgba(255,255,255,0.04); }
+.site-header .container { display:flex; align-items:center; justify-content:space-between; }
+.logo { font-weight:800; font-size:1.35rem; color:var(--text); letter-spacing:-0.02em; display:flex; align-items:center; gap:0.5rem; }
+.logo-mark { width:28px; height:28px; background:linear-gradient(135deg,var(--coral),var(--coral-dark)); border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+.logo-mark svg { width:16px; height:16px; }
+.nav-cta { display:inline-flex; align-items:center; gap:0.4rem; font-weight:600; font-size:0.85rem; padding:0.6rem 1.2rem; border-radius:100px; background:var(--coral); color:white; transition:background 0.3s, transform 0.3s, box-shadow 0.3s; box-shadow:0 0 16px rgba(249,115,22,0.25); }
+.nav-cta:hover { background:var(--coral-light); transform:translateY(-1px); box-shadow:0 0 24px rgba(249,115,22,0.35); }
+
+/* ── Hero ── */
+.hero { position:relative; overflow:hidden; padding:clamp(5rem, 12vw, 8rem) 0 clamp(4rem, 8vw, 6rem); background:var(--bg); }
+.hero .container { position:relative; z-index:1; max-width:960px; text-align:center; }
+.hero-label { display:inline-flex; align-items:center; gap:0.5rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--coral); background:rgba(249,115,22,0.1); padding:0.45rem 1rem; border-radius:100px; margin-bottom:1.5rem; border:1px solid var(--border); }
+.pulse-dot { width:8px; height:8px; background:var(--coral); border-radius:50%; animation:pulse-coral 2s infinite; }
+.hero-headline { font-size:clamp(2rem, 5vw, 3.5rem); font-weight:800; line-height:1.1; color:var(--text); letter-spacing:-0.02em; margin-bottom:1.25rem; }
+.hero-headline span { display:inline-block; }
+.hero-subhead { font-size:clamp(1rem, 1.8vw, 1.25rem); color:var(--text-muted); max-width:640px; margin:0 auto 2.5rem; line-height:1.6; font-weight:400; }
+.hero-actions { display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap; margin-bottom:2.5rem; }
+.hero-cta { display:inline-flex; align-items:center; gap:0.6rem; font-weight:700; font-size:1.05rem; padding:1.1rem 2.2rem; border-radius:100px; background:var(--coral); color:white; transition:background 0.3s, transform 0.3s, box-shadow 0.3s; box-shadow:0 0 24px rgba(249,115,22,0.3); }
+.hero-cta:hover { background:var(--coral-light); transform:translateY(-2px); box-shadow:0 0 32px rgba(249,115,22,0.4); }
+.hero-cta svg { width:20px; height:20px; }
+.hero-cta-secondary { display:inline-flex; align-items:center; gap:0.6rem; font-weight:600; font-size:1rem; padding:1.1rem 2.2rem; border-radius:100px; background:transparent; color:var(--text); border:1px solid rgba(249,115,22,0.35); transition:border-color 0.3s, color 0.3s, transform 0.3s; }
+.hero-cta-secondary:hover { border-color:var(--coral); color:var(--coral); transform:translateY(-2px); }
+.hero-trust { display:flex; align-items:center; justify-content:center; gap:2rem; margin-top:1rem; flex-wrap:wrap; }
+.hero-trust-item { display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; font-weight:500; color:var(--text-dim); }
+.hero-trust-item svg { width:18px; height:18px; color:var(--success); }
+
+/* Urgency Toggle */
+.urgency-toggle { display:flex; align-items:center; justify-content:center; gap:0.5rem; margin-bottom:2.5rem; background:var(--bg-elevated); border-radius:100px; padding:0.35rem; width:fit-content; margin-left:auto; margin-right:auto; border:1px solid rgba(255,255,255,0.04); }
+.urgency-btn { font-weight:600; font-size:0.85rem; padding:0.6rem 1.2rem; border-radius:100px; color:var(--text-muted); transition:background 0.3s, color 0.3s; }
+.urgency-btn:hover { color:var(--text); }
+.urgency-btn.active { background:var(--coral); color:white; box-shadow:0 0 16px rgba(249,115,22,0.3); }
+
+/* ── Marquee ── */
+.marquee-section { padding:1rem 0; background:var(--coral); color:var(--bg); overflow:hidden; }
+.marquee-text { font-weight:800; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.15em; display:flex; align-items:center; gap:2rem; }
+.marquee-text::before { content:""; width:6px; height:6px; background:var(--bg); border-radius:50%; flex-shrink:0; }
+
+/* ── Deals Feed ── */
+.deals-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.5rem; }
+.deal-card { background:var(--bg-elevated); border-radius:var(--radius); padding:2rem; border:1px solid rgba(255,255,255,0.04); transition:transform 0.3s, box-shadow 0.3s; position:relative; overflow:hidden; }
+.deal-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+.deal-card[data-glow] .pj1-glow { z-index:0; }
+.deal-card > * { position:relative; z-index:1; }
+.deal-card.hidden { display:none; }
+.deal-badge { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:0.3rem 0.7rem; border-radius:100px; margin-bottom:1rem; background:rgba(249,115,22,0.12); color:var(--coral); border:1px solid var(--border); }
+.deal-badge .badge-dot { width:6px; height:6px; border-radius:50%; background:var(--coral); animation:pulse-red 1.5s infinite; }
+.deal-countdown { font-size:0.85rem; font-weight:700; color:var(--coral); margin-bottom:0.75rem; display:flex; align-items:center; gap:0.4rem; }
+.deal-countdown svg { width:16px; height:16px; }
+.deal-route { font-size:1.35rem; font-weight:800; color:var(--text); letter-spacing:-0.02em; margin-bottom:0.25rem; }
+.deal-aircraft { font-size:0.85rem; color:var(--text-dim); margin-bottom:1.25rem; }
+.deal-price { font-size:1.8rem; font-weight:800; color:var(--coral); letter-spacing:-0.02em; animation:pricePulse 3s ease-in-out infinite; }
+.deal-price span { font-size:0.85rem; font-weight:500; color:var(--text-dim); }
+.deal-was { font-size:0.85rem; color:var(--text-dim); text-decoration:line-through; margin-bottom:0.25rem; }
+.deal-note { font-size:0.8rem; color:var(--text-dim); margin-top:0.5rem; line-height:1.5; }
+.deal-meta { display:flex; align-items:center; gap:0.75rem; margin-top:1rem; font-size:0.8rem; color:var(--text-dim); }
+.deal-meta span { display:flex; align-items:center; gap:0.3rem; }
+.deal-meta svg { width:14px; height:14px; }
+
+/* ── Why Cheaper ── */
+.why-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; }
+.why-card { background:var(--bg-elevated); border-radius:var(--radius); padding:2.5rem; border:1px solid rgba(255,255,255,0.04); transition:transform 0.3s, box-shadow 0.3s, border-color 0.3s; position:relative; overflow:hidden; }
+.why-card:hover { transform:translateY(-4px); border-color:var(--border); box-shadow:var(--shadow-lg); }
+.why-card::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--coral), var(--coral-light)); opacity:0; transition:opacity 0.3s; }
+.why-card:hover::before { opacity:1; }
+.why-icon { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, rgba(249,115,22,0.15), rgba(249,115,22,0.05)); display:flex; align-items:center; justify-content:center; margin-bottom:1.25rem; border:1px solid var(--border); }
+.why-icon svg { width:22px; height:22px; color:var(--coral); }
+.why-title { font-weight:700; font-size:1.1rem; color:var(--text); margin-bottom:0.75rem; }
+.why-desc { font-size:0.9rem; color:var(--text-muted); line-height:1.6; }
+
+/* ── Fast Track ── */
+.fast-section { background:var(--bg); }
+.fast-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem; }
+.fast-card { background:var(--bg-elevated); border-radius:var(--radius); padding:2rem; border:1px solid rgba(255,255,255,0.04); transition:transform 0.3s, box-shadow 0.3s; text-align:center; position:relative; overflow:hidden; }
+.fast-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:var(--border); }
+.fast-card::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--coral), var(--coral-light)); opacity:0; transition:opacity 0.3s; }
+.fast-card:hover::before { opacity:1; }
+.fast-number { font-size:clamp(2.5rem, 5vw, 3.5rem); font-weight:800; color:var(--coral); line-height:1; letter-spacing:-0.03em; margin-bottom:0.5rem; }
+.fast-number span { font-size:1rem; color:var(--text-dim); font-weight:500; margin-left:0.25rem; }
+.fast-title { font-weight:700; font-size:1.05rem; color:var(--text); margin-bottom:0.5rem; }
+.fast-desc { font-size:0.9rem; color:var(--text-muted); line-height:1.6; }
+
+/* ── Trust Strip ── */
+.trust-section { background:var(--bg-light); padding:3rem 0; }
+.trust-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:2rem; text-align:center; }
+.trust-icon { width:48px; height:48px; border-radius:50%; background:linear-gradient(135deg, rgba(249,115,22,0.15), rgba(249,115,22,0.05)); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; border:1px solid var(--border); }
+.trust-icon svg { width:22px; height:22px; color:var(--coral); }
+.trust-title { font-weight:700; font-size:1rem; color:var(--text); margin-bottom:0.4rem; }
+.trust-desc { font-size:0.85rem; color:var(--text-muted); line-height:1.6; }
+
+/* ── Footer ── */
+.site-footer { background:var(--bg); color:var(--text-dim); padding:3rem 0 2rem; font-size:0.85rem; border-top:1px solid rgba(255,255,255,0.04); }
+.site-footer .container { display:grid; gap:2rem; }
+.footer-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:2rem; }
+.footer-brand { font-weight:800; font-size:1.1rem; color:var(--text); margin-bottom:0.75rem; display:flex; align-items:center; gap:0.5rem; }
+.footer-brand .logo-mark { background:linear-gradient(135deg,var(--coral),var(--coral-dark)); }
+.footer-text { line-height:1.7; max-width:320px; }
+.footer-col-title { font-weight:700; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--coral); margin-bottom:1rem; }
+.footer-links { display:flex; flex-direction:column; gap:0.6rem; }
+.footer-links a { color:var(--text-dim); transition:color 0.2s; }
+.footer-links a:hover { color:var(--text); }
+.footer-legal { border-top:1px solid rgba(255,255,255,0.04); padding-top:1.5rem; margin-top:1rem; text-align:center; line-height:1.7; color:var(--text-dim); font-size:0.8rem; }
+.footer-legal strong { color:var(--coral); font-weight:600; }
+
+/* ── Responsive ── */
+@media (max-width:768px) {
+  .hero-actions { flex-direction:column; }
+  .hero-cta, .hero-cta-secondary { width:100%; justify-content:center; }
+  .urgency-toggle { width:100%; justify-content:center; }
+  .deals-grid { grid-template-columns:1fr; }
+  .deal-card { padding:1.5rem; }
+  .why-card { padding:1.5rem; }
+  .fast-card { padding:1.5rem; }
+  .footer-grid { grid-template-columns:1fr; }
+}
+@media (max-width:480px) {
+  .nav-cta { display:none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div data-scroll-progress></div>
+
+<!-- Header -->
+<header class="site-header" data-sticky-header data-scroll-threshold="80">
+  <div class="container">
+    <a href="#" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12l5-5"/><path d="M2 12l5 5"/><path d="M17 12l5-5"/><path d="M17 12l5 5"/><path d="M12 2v20"/></svg>
+      </span>
+      Private Jet One
+    </a>
+    <a href="https://privatejetone.vip/empty-legs?utm_source=lastminutejetdeals.com&utm_medium=emd" class="nav-cta" target="_blank" rel="noopener">
+      See deals departing soon
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" data-canvas="particles" data-particle-count="70" data-particle-color="rgba(249, 115, 22, 0.5)">
+  <div class="container">
+    <div class="hero-label" data-scroll data-scroll-delay="1">
+      <span class="pulse-dot"></span>
+      Same-Day & Next-Day Departures
+    </div>
+    <h1 class="hero-headline" data-split="chars">Last-Minute Private Jet Deals — Departing in Hours, Not Weeks.</h1>
+    <p class="hero-subhead" data-scroll data-scroll-delay="2">Unsold empty legs and same-week openings, deeply discounted. The closer to wheels-up, the bigger the savings.</p>
+
+    <!-- Urgency Toggle -->
+    <div class="urgency-toggle" data-scroll data-scroll-delay="3">
+      <button class="urgency-btn active" data-filter="all">All deals</button>
+      <button class="urgency-btn" data-filter="today">Today</button>
+      <button class="urgency-btn" data-filter="48hrs">48 hrs</button>
+      <button class="urgency-btn" data-filter="week">This week</button>
+    </div>
+
+    <div class="hero-actions" data-scroll data-scroll-delay="4">
+      <a href="https://privatejetone.vip/empty-legs?utm_source=lastminutejetdeals.com&utm_medium=emd" class="hero-cta" target="_blank" rel="noopener">
+        See deals departing soon
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://privatejetone.vip/empty-legs?utm_source=lastminutejetdeals.com&utm_medium=emd" class="hero-cta-secondary" target="_blank" rel="noopener">
+        Alert me to last-minute deals on my route
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </a>
+    </div>
+    <div class="hero-trust" data-scroll data-scroll-delay="5">
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        Departures in 3–24 hours
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        40–75% below standard charter
+      </div>
+      <div class="hero-trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+        Booked in under an hour
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<section class="marquee-section" data-marquee data-marquee-speed="1.5">
+  <div class="marquee-text">Departing in hours • Deep discounts • Same-day charter • 24/7 concierge • Empty-leg deals • Last-minute private jet • Urgent departures • Book in under an hour • Departing in hours • Deep discounts • Same-day charter • 24/7 concierge • Empty-leg deals • Last-minute private jet • Urgent departures • Book in under an hour • </div>
+</section>
+
+<!-- Departing Soon Deals Feed -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head" data-scroll>
+      <div class="section-eyebrow">Departing Soon</div>
+      <h2 class="section-title">Live deals sorted by time to departure</h2>
+      <p class="section-sub">Countdown timers running in real time. The closer the departure, the bigger the discount — but the faster you need to move.</p>
+    </div>
+    <div class="deals-grid" data-scroll data-stagger="100">
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="today" data-countdown-to="+21600">
+        <span class="deal-badge"><span class="badge-dot"></span> Urgent — Today</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 6h 00m</span>
+        </div>
+        <div class="deal-route">TEB → MIA</div>
+        <div class="deal-aircraft">Super-Mid — Citation X</div>
+        <div class="deal-was">~$22,000 standard charter</div>
+        <div class="deal-price" data-counter="9800" data-duration="1800" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Wheels up tonight. Coast-to-coast Mach 0.92 cruise. Full catering included.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2h 45m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 8 seats</span>
+        </div>
+      </div>
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="today" data-countdown-to="+28800">
+        <span class="deal-badge"><span class="badge-dot"></span> Urgent — Today</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 8h 00m</span>
+        </div>
+        <div class="deal-route">VNY → LAS</div>
+        <div class="deal-aircraft">Light — Phenom 300</div>
+        <div class="deal-was">~$12,500 standard charter</div>
+        <div class="deal-price" data-counter="5200" data-duration="1500" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Vegas tonight. Wi-Fi equipped. Ideal for same-day business or entertainment.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 1h 15m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 7 seats</span>
+        </div>
+      </div>
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="48hrs" data-countdown-to="+43200">
+        <span class="deal-badge">Empty Leg — 48h</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 12h 00m</span>
+        </div>
+        <div class="deal-route">BOS → PBI</div>
+        <div class="deal-aircraft">Midsize — Challenger 300</div>
+        <div class="deal-was">~$18,500 standard charter</div>
+        <div class="deal-price" data-counter="7800" data-duration="1800" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Winter escape repositioning. Stand-up cabin. Departing tomorrow morning.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 3h 10m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 9 seats</span>
+        </div>
+      </div>
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="48hrs" data-countdown-to="+64800">
+        <span class="deal-badge">Empty Leg — 48h</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 18h 00m</span>
+        </div>
+        <div class="deal-route">MIA → TEB</div>
+        <div class="deal-aircraft">Super-Mid — Gulfstream G280</div>
+        <div class="deal-was">~$24,000 standard charter</div>
+        <div class="deal-price" data-counter="11500" data-duration="2000" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Return repositioning north. Full galley. Transcontinental range.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 2h 50m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 10 seats</span>
+        </div>
+      </div>
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="week" data-countdown-to="+79200">
+        <span class="deal-badge">Empty Leg — This Week</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 22h 00m</span>
+        </div>
+        <div class="deal-route">LAX → SFO</div>
+        <div class="deal-aircraft">Light — Citation CJ3</div>
+        <div class="deal-was">~$8,500 standard charter</div>
+        <div class="deal-price" data-counter="3800" data-duration="1500" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Short-haul California corridor. Perfect for same-day Bay Area meetings.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 55m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 6 seats</span>
+        </div>
+      </div>
+      <div class="deal-card" data-stagger-child data-glow="rgba(249,115,22,0.06)" data-urgency="week" data-countdown-to="+93600">
+        <span class="deal-badge">Empty Leg — This Week</span>
+        <div class="deal-countdown">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span class="countdown-text">Departs in 26h 00m</span>
+        </div>
+        <div class="deal-route">DAL → HOU</div>
+        <div class="deal-aircraft">Light — Learjet 75</div>
+        <div class="deal-was">~$6,500 standard charter</div>
+        <div class="deal-price" data-counter="2200" data-duration="1500" data-prefix="$" data-decimals="0"></div>
+        <div class="deal-note">Texas triangle repositioning. Departing tomorrow evening. Book now.</div>
+        <div class="deal-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 45m</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 8 seats</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Last-Minute Is Cheaper -->
+<section class="section">
+  <div class="container">
+    <div class="section-head" data-scroll>
+      <div class="section-eyebrow">The Economics</div>
+      <h2 class="section-title">Why last-minute is cheaper</h2>
+      <p class="section-sub">Three forces drive down prices as departure time approaches. Understanding them helps you spot the best deals.</p>
+    </div>
+    <div class="why-grid" data-scroll data-stagger="120">
+      <div class="why-card" data-stagger-child data-tilt="8" data-glow="rgba(249,115,22,0.08)">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="why-title">Sunk cost recovery</div>
+        <div class="why-desc">The aircraft and crew are already assigned. The operator would rather sell the leg at any price than fly it completely empty. Every seat sold is pure recovery on a fixed cost.</div>
+      </div>
+      <div class="why-card" data-stagger-child data-tilt="8" data-glow="rgba(249,115,22,0.08)">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="why-title">Time pressure</div>
+        <div class="why-desc">As wheels-up approaches, the window to sell shrinks. Operators cut prices aggressively to avoid a 100% loss on the repositioning leg. The closer to departure, the deeper the discount.</div>
+      </div>
+      <div class="why-card" data-stagger-child data-tilt="8" data-glow="rgba(249,115,22,0.08)">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="why-title">Reduced competition</div>
+        <div class="why-desc">Most travelers plan weeks ahead. Last-minute inventory faces fewer buyers, so operators compete on price rather than aircraft features. Early birds pay premium; night owls save.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fast-Track Strip -->
+<section class="section fast-section">
+  <div class="container">
+    <div class="section-head" data-scroll>
+      <div class="section-eyebrow">Fast Track</div>
+      <h2 class="section-title">Booked in under an hour</h2>
+      <p class="section-sub">When time is the only thing that matters, our process is built for speed without cutting corners on safety or service.</p>
+    </div>
+    <div class="fast-grid" data-scroll data-stagger="100">
+      <div class="fast-card" data-stagger-child>
+        <div class="fast-number" data-counter="5" data-duration="1200" data-suffix=" min"></div>
+        <div class="fast-title">Submit your route</div>
+        <div class="fast-desc">Departure, destination, date, and passenger count. Flexibility on timing or aircraft size opens more options.</div>
+      </div>
+      <div class="fast-card" data-stagger-child>
+        <div class="fast-number" data-counter="10" data-duration="1400" data-suffix=" min"></div>
+        <div class="fast-title">Receive priced options</div>
+        <div class="fast-desc">Up to three live aircraft with all-in pricing. No hidden fees, no bait-and-switch. What you see is what you pay.</div>
+      </div>
+      <div class="fast-card" data-stagger-child>
+        <div class="fast-number" data-counter="15" data-duration="1600" data-suffix=" min"></div>
+        <div class="fast-title">Confirm and contract</div>
+        <div class="fast-desc">E-signature on the charter agreement. Deposit secures the aircraft. Crew and FBO are notified immediately.</div>
+      </div>
+      <div class="fast-card" data-stagger-child>
+        <div class="fast-number" data-counter="60" data-duration="2000" data-suffix=" min"></div>
+        <div class="fast-title">Wheels up</div>
+        <div class="fast-desc">Arrive at the FBO, board, and depart. Ground transport, catering, and customs handled on your behalf.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<section class="trust-section">
+  <div class="container">
+    <div class="trust-grid" data-scroll data-stagger="100">
+      <div class="trust-item" data-stagger-child>
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="trust-title">FAA Part 135 vetted</div>
+        <div class="trust-desc">Every operator is certificated, insured, and audited for safety records and crew experience.</div>
+      </div>
+      <div class="trust-item" data-stagger-child>
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="trust-title">24/7 live concierge</div>
+        <div class="trust-desc">A real human answers your call or message around the clock. No bots, no hold queues.</div>
+      </div>
+      <div class="trust-item" data-stagger-child>
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="trust-title">Instant quotes</div>
+        <div class="trust-desc">See live pricing and availability in minutes. Countdown timers run in real time so you know exactly how long you have.</div>
+      </div>
+      <div class="trust-item" data-stagger-child>
+        <div class="trust-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        </div>
+        <div class="trust-title">Transparent pricing</div>
+        <div class="trust-desc">No hidden fees, no surge pricing. The rate you see is the rate you pay — all-in, guaranteed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 12l5-5"/><path d="M2 12l5 5"/><path d="M17 12l5-5"/><path d="M17 12l5 5"/><path d="M12 2v20"/></svg>
+          </span>
+          Private Jet One
+        </div>
+        <p class="footer-text">Last-minute private jet deals departing today, in 48 hours, or this week. Discounted empty legs and same-week openings — instant quotes, book in under an hour.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <div class="footer-links">
+          <a href="#">Last-Minute Deals</a>
+          <a href="#">Empty Legs</a>
+          <a href="#">Same-Day Charter</a>
+          <a href="#">International</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="#">About</a>
+          <a href="#">Safety</a>
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <strong>Private Jet One is not a direct air carrier.</strong> All flights are operated by FAA-certificated Part 135 air carriers. Private Jet One acts as an agent for its clients in arranging charter flights on their behalf. Prices shown are sample estimates and subject to change based on availability, routing, and aircraft positioning. <br>© <span id="year"></span> Private Jet One. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+/**
+ * PJ1 Engine — Zero-dependency animation engine
+ */
+const PJ1 = (function() {
+  'use strict';
+
+  const init = () => {
+    initScroll();
+    initSplit();
+    initCounter();
+    initTilt();
+    initGlow();
+    initCanvas();
+    initAccordion();
+    initStickyHeader();
+    initScrollProgress();
+    initMarquee();
+  };
+
+  const initScroll = () => {
+    const els = document.querySelectorAll('[data-scroll]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          el.classList.add('pj1-visible');
+          const stagger = parseInt(el.dataset.stagger || '0');
+          if (stagger > 0) {
+            el.querySelectorAll('[data-stagger-child]').forEach((child, i) => {
+              setTimeout(() => child.classList.add('pj1-visible'), i * stagger);
+            });
+          }
+          if (el.dataset.scrollOnce !== 'false') observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(el => observer.observe(el));
+  };
+
+  const initSplit = () => {
+    document.querySelectorAll('[data-split]').forEach(el => {
+      const type = el.dataset.split || 'chars';
+      const text = el.textContent.trim();
+      el.innerHTML = '';
+      el.style.opacity = '1';
+      if (type === 'chars') {
+        [...text].forEach((char, i) => {
+          const span = document.createElement('span');
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(100%) rotate(4deg);';
+          span.style.transition = `opacity 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s, transform 0.55s cubic-bezier(0.16,1,0.3,1) ${i*0.025}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => {
+          el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0) rotate(0deg)'; });
+        });
+      } else if (type === 'words') {
+        text.split(/\s+/).forEach((word, i) => {
+          const span = document.createElement('span');
+          span.textContent = word;
+          span.style.cssText = 'display:inline-block;opacity:0;transform:translateY(20px);margin-right:0.25em;';
+          span.style.transition = `opacity 0.5s ease ${i*0.08}s, transform 0.5s ease ${i*0.08}s`;
+          el.appendChild(span);
+        });
+        requestAnimationFrame(() => {
+          el.querySelectorAll('span').forEach(span => { span.style.opacity='1'; span.style.transform='translateY(0)'; });
+        });
+      }
+    });
+  };
+
+  const initCounter = () => {
+    const els = document.querySelectorAll('[data-counter]');
+    if (!els.length) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseFloat(el.dataset.counter);
+          const duration = parseInt(el.dataset.duration) || 2000;
+          const prefix = el.dataset.prefix || '';
+          const suffix = el.dataset.suffix || '';
+          const decimals = parseInt(el.dataset.decimals) || 0;
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 3);
+            const current = (ease * target).toFixed(decimals);
+            el.textContent = prefix + Number(current).toLocaleString() + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
+        }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(el => observer.observe(el));
+  };
+
+  const initTilt = () => {
+    document.querySelectorAll('[data-tilt]').forEach(el => {
+      el.style.transformStyle = 'preserve-3d';
+      el.style.transition = 'transform 0.25s ease-out';
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+        const max = parseFloat(el.dataset.tilt) || 15;
+        const rx = (y - 0.5) * -max;
+        const ry = (x - 0.5) * max;
+        el.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`;
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+      });
+    });
+  };
+
+  const initGlow = () => {
+    document.querySelectorAll('[data-glow]').forEach(el => {
+      const color = el.dataset.glow || 'rgba(255,255,255,0.12)';
+      el.style.position = 'relative';
+      el.style.overflow = 'hidden';
+      const glow = document.createElement('div');
+      glow.className = 'pj1-glow';
+      glow.style.cssText = `position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle, ${color} 0%, transparent 70%);pointer-events:none;transform:translate(-50%,-50%);opacity:0;transition:opacity 0.25s ease;z-index:0;`;
+      el.appendChild(glow);
+      el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        glow.style.left = (e.clientX - rect.left) + 'px';
+        glow.style.top = (e.clientY - rect.top) + 'px';
+        glow.style.opacity = '1';
+      });
+      el.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+    });
+  };
+
+  const initCanvas = () => {
+    document.querySelectorAll('[data-canvas]').forEach(el => {
+      const type = el.dataset.canvas;
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      el.style.position = 'relative';
+      el.insertBefore(canvas, el.firstChild);
+      const ctx = canvas.getContext('2d');
+      let w, h, animId;
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = el.offsetWidth * dpr;
+        h = canvas.height = el.offsetHeight * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resize();
+      window.addEventListener('resize', resize);
+      const stop = () => { if (animId) cancelAnimationFrame(animId); };
+
+      if (type === 'aurora') {
+        const waves = [
+          { y: 0.35, amp: 0.12, freq: 0.002, speed: 0.0006, color: 'rgba(30,41,59,0.25)' },
+          { y: 0.55, amp: 0.18, freq: 0.003, speed: 0.0008, color: 'rgba(232,213,183,0.22)' },
+          { y: 0.75, amp: 0.10, freq: 0.0018, speed: 0.0004, color: 'rgba(148,163,184,0.15)' }
+        ];
+        let time = 0;
+        const draw = () => {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const W = w / dpr, H = h / dpr;
+          ctx.clearRect(0, 0, W, H);
+          time += 1;
+          waves.forEach(wave => {
+            ctx.fillStyle = wave.color;
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            for (let x = 0; x <= W; x += 4) {
+              const y = H * wave.y + Math.sin(x * wave.freq + time * wave.speed) * H * wave.amp;
+              ctx.lineTo(x, y);
+            }
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fill();
+          });
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      } else if (type === 'particles') {
+        const count = parseInt(el.dataset.particleCount) || 60;
+        const baseColor = el.dataset.particleColor || 'rgba(245,158,11,0.6)';
+        const particles = [];
+        const W0 = () => w / Math.min(window.devicePixelRatio || 1, 2);
+        const H0 = () => h / Math.min(window.devicePixelRatio || 1, 2);
+        for (let i = 0; i < count; i++) {
+          particles.push({ x: Math.random() * W0(), y: Math.random() * H0(), r: Math.random() * 2.5 + 0.5, vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6 - 0.2, opacity: Math.random() * 0.5 + 0.2 });
+        }
+        const draw = () => {
+          const W = W0(), H = H0();
+          ctx.clearRect(0, 0, W, H);
+          particles.forEach(p => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
+            if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            const alpha = (p.opacity * 0.6).toFixed(2);
+            ctx.fillStyle = baseColor.replace(/[\d.]+\)$/, alpha + ')');
+            ctx.fill();
+          });
+          for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 120) {
+                ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
+                const a = (0.08 * (1 - dist / 120)).toFixed(3);
+                ctx.strokeStyle = baseColor.replace(/[\d.]+\)$/, a + ')'); ctx.lineWidth = 1; ctx.stroke();
+              }
+            }
+          }
+          animId = requestAnimationFrame(draw);
+        };
+        draw();
+      }
+      document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+    });
+  };
+
+  const initAccordion = () => {
+    document.querySelectorAll('[data-accordion]').forEach(el => {
+      const items = el.querySelectorAll('[data-accordion-item]');
+      const single = el.dataset.accordion === 'single';
+      items.forEach(item => {
+        const trigger = item.querySelector('[data-accordion-trigger]');
+        const content = item.querySelector('[data-accordion-content]');
+        if (!trigger || !content) return;
+        content.style.cssText = 'max-height:0;overflow:hidden;transition:max-height 0.4s cubic-bezier(0.16,1,0.3,1),padding 0.4s ease;';
+        trigger.addEventListener('click', () => {
+          const isOpen = item.classList.contains('pj1-open');
+          if (single) {
+            items.forEach(i => { i.classList.remove('pj1-open'); const c = i.querySelector('[data-accordion-content]'); if (c) c.style.maxHeight = '0'; });
+          }
+          if (!isOpen) { item.classList.add('pj1-open'); content.style.maxHeight = content.scrollHeight + 'px'; }
+          else { item.classList.remove('pj1-open'); content.style.maxHeight = '0'; }
+        });
+      });
+    });
+  };
+
+  const initStickyHeader = () => {
+    const header = document.querySelector('[data-sticky-header]');
+    if (!header) return;
+    const threshold = parseInt(header.dataset.scrollThreshold) || 50;
+    const onScroll = () => { if (window.scrollY > threshold) header.classList.add('pj1-sticky'); else header.classList.remove('pj1-sticky'); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  };
+
+  const initScrollProgress = () => {
+    const bar = document.querySelector('[data-scroll-progress]');
+    if (!bar) return;
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY, dh = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+    }, { passive: true });
+  };
+
+  const initMarquee = () => {
+    document.querySelectorAll('[data-marquee]').forEach(el => {
+      const speed = parseFloat(el.dataset.marqueeSpeed) || 1;
+      const content = el.innerHTML.trim();
+      el.innerHTML = '';
+      const track = document.createElement('div');
+      track.style.cssText = 'display:flex;white-space:nowrap;will-change:transform;';
+      track.innerHTML = content + content + content + content;
+      el.appendChild(track);
+      let x = 0;
+      const step = () => { x -= speed; const itemW = track.scrollWidth / 4; if (Math.abs(x) >= itemW) x = 0; track.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); };
+      step();
+    });
+  };
+
+  return { init };
+})();
+
+/* ── Functional Countdown Timers ── */
+function initCountdowns() {
+  const cards = document.querySelectorAll('[data-countdown-to]');
+  cards.forEach(card => {
+    const offset = parseInt(card.dataset.countdownTo);
+    const targetTime = Date.now() + offset * 1000;
+    const display = card.querySelector('.countdown-text');
+    if (!display) return;
+
+    const update = () => {
+      const remaining = targetTime - Date.now();
+      if (remaining <= 0) {
+        display.textContent = 'Departing now';
+        return;
+      }
+      const hours = Math.floor(remaining / (1000 * 60 * 60));
+      const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+      display.textContent = `Departs in ${hours}h ${minutes}m ${seconds}s`;
+    };
+    update();
+    setInterval(update, 1000);
+  });
+}
+
+/* ── Urgency Toggle Filter ── */
+function initUrgencyToggle() {
+  const btns = document.querySelectorAll('.urgency-btn');
+  const cards = document.querySelectorAll('.deal-card');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      cards.forEach(card => {
+        if (filter === 'all') {
+          card.classList.remove('hidden');
+        } else {
+          const urgency = card.dataset.urgency;
+          if (filter === 'today' && urgency === 'today') card.classList.remove('hidden');
+          else if (filter === '48hrs' && (urgency === 'today' || urgency === '48hrs')) card.classList.remove('hidden');
+          else if (filter === 'week') card.classList.remove('hidden');
+          else card.classList.add('hidden');
+        }
+      });
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  PJ1.init();
+  initCountdowns();
+  initUrgencyToggle();
+  document.getElementById('year').textContent = new Date().getFullYear();
+});
+</script>
+</body>
+</html>

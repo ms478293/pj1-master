@@ -1,0 +1,32 @@
+# Dependencies / build artifacts
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+build/
+dist/
+.next/
+.cache/
+
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*credential*
+*secret*
+
+# Receipts (real transaction data — excluded)
+receipt-*.pdf
+receipt-*.html
+
+# Local scratch / logs
+.pytest_*.txt
+*.log
+.DS_Store
+landers/.publish/
+landers/_graveyard/
+landers/*.tgz

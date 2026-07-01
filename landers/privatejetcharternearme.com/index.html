@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Private Jet Charter Near Me | Depart Your Local Airport | Private Jet One</title>
+<meta name="description" content="Private jet charter near you — fly from one of 5,000+ U.S. airports, often within 30 minutes of home. Enter your city for a quote from your nearest FBO in minutes.">
+<meta property="og:title" content="Private Jet Charter Near Me | Depart Your Local Airport | Private Jet One">
+<meta property="og:description" content="Private jet charter near you — fly from one of 5,000+ U.S. airports, often within 30 minutes of home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://privatejetcharternearme.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== PJ1 RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; }
+body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; line-height: 1.6; color: #334155; background: #FAFAF8; overflow-x: hidden; opacity: 0; transition: opacity 0.5s ease; }
+ul, ol { list-style: none; }
+input, button, textarea, select { font: inherit; color: inherit; border: none; background: none; outline: none; }
+button { cursor: pointer; }
+img, svg, video, canvas { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.pj1-container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+@media (min-width: 768px) { .pj1-container { padding: 0 40px; } }
+@media (min-width: 1024px) { .pj1-container { padding: 0 60px; } }
+
+.pj1-section { padding: 80px 0; }
+@media (min-width: 768px) { .pj1-section { padding: 120px 0; } }
+
+.pj1-hidden { opacity: 0; }
+.pj1-revealed { opacity: 1 !important; }
+
+[data-scroll] { will-change: opacity, transform, filter, clip-path; }
+.pj1-scroll-fade-up { opacity: 0; transform: translateY(40px); }
+.pj1-scroll-fade-down { opacity: 0; transform: translateY(-40px); }
+.pj1-scroll-fade-left { opacity: 0; transform: translateX(-40px); }
+.pj1-scroll-fade-right { opacity: 0; transform: translateX(40px); }
+.pj1-scroll-scale-up { opacity: 0; transform: scale(0.85); }
+.pj1-scroll-scale-down { opacity: 0; transform: scale(1.15); }
+.pj1-scroll-rotate-in { opacity: 0; transform: rotate(-5deg) scale(0.9); }
+.pj1-scroll-clip-reveal { opacity: 0; clip-path: inset(100% 0 0 0); }
+.pj1-scroll-blur-in { opacity: 0; filter: blur(20px); }
+
+[data-glow] { --glow-color: rgba(51,65,85,0.12); }
+[data-magnetic] { transition: transform 0.4s ease; }
+[data-tilt] { transition: transform 0.5s ease; transform-style: preserve-3d; }
+
+[data-sticky-header] { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; transition: transform 0.4s ease, background 0.3s ease, box-shadow 0.3s ease; }
+.pj1-header-scrolled { background: rgba(250,250,248,0.95) !important; backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; box-shadow: 0 1px 20px rgba(0,0,0,0.08) !important; }
+
+[data-scroll-progress] { position: fixed; top: 0; left: 0; height: 3px; z-index: 1001; background: linear-gradient(90deg, #334155, #64748B); transition: width 0.1s linear; }
+
+[data-canvas] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  [data-scroll] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+}
+
+/* ===== SITE STYLES ===== */
+:root {
+  --slate-900: #0F172A;
+  --slate-800: #1E293B;
+  --slate-700: #334155;
+  --slate-600: #475569;
+  --slate-500: #64748B;
+  --slate-400: #94A3B8;
+  --slate-300: #CBD5E1;
+  --slate-200: #E2E8F0;
+  --slate-100: #F1F5F9;
+  --warm-white: #FAFAF8;
+  --cream: #F5F0E8;
+  --accent: #334155;
+  --accent-light: #64748B;
+  --pin: #EF4444;
+  --pin-soft: #FCA5A5;
+  --gold: #C9A96E;
+}
+
+body { background: var(--warm-white); color: var(--slate-700); }
+
+/* Header */
+.site-header { padding: 16px 0; background: transparent; }
+.site-header .pj1-container { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-weight: 800; font-size: 1.25rem; color: var(--slate-900); letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+.logo-icon { width: 32px; height: 32px; }
+.nav-links { display: none; }
+@media (min-width: 768px) { .nav-links { display: flex; gap: 32px; align-items: center; } }
+.nav-links a { font-weight: 500; font-size: 0.9rem; color: var(--slate-600); transition: color 0.3s; }
+.nav-links a:hover { color: var(--slate-900); }
+.nav-cta { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: var(--slate-700); color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.85rem; transition: background 0.3s, transform 0.3s; }
+.nav-cta:hover { background: var(--slate-900); transform: translateY(-1px); }
+
+/* Hero */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 140px 0 100px; overflow: hidden; }
+.hero-canvas { position: absolute; inset: 0; z-index: 0; }
+.hero-map { position: absolute; inset: 0; z-index: 1; opacity: 0.35; pointer-events: none; }
+.hero .pj1-container { position: relative; z-index: 2; }
+.hero-grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; gap: 64px; } }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(51,65,85,0.08); border-radius: 100px; font-size: 0.8rem; font-weight: 600; color: var(--slate-600); margin-bottom: 24px; }
+.hero-badge .pulse-dot { width: 8px; height: 8px; background: var(--pin); border-radius: 50%; animation: pulsePin 2s infinite; }
+@keyframes pulsePin { 0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0.4); } 50% { box-shadow: 0 0 0 8px rgba(239,68,68,0); } }
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; color: var(--slate-900); letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero-sub { font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--slate-500); line-height: 1.7; max-width: 540px; margin-bottom: 32px; }
+.hero-cta { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--slate-700); color: #fff; border-radius: 12px; font-weight: 700; font-size: 1rem; transition: all 0.3s; box-shadow: 0 4px 20px rgba(51,65,85,0.25); }
+.hero-cta:hover { background: var(--slate-900); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(51,65,85,0.35); }
+.hero-cta svg { width: 20px; height: 20px; }
+.hero-stats { display: flex; gap: 32px; margin-top: 40px; }
+.hero-stat { text-align: left; }
+.hero-stat-num { font-size: 1.8rem; font-weight: 800; color: var(--slate-900); }
+.hero-stat-label { font-size: 0.8rem; color: var(--slate-500); font-weight: 500; }
+
+/* Lead capture */
+.hero-form { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 20px 60px rgba(15,23,42,0.08); border: 1px solid var(--slate-200); }
+.hero-form h3 { font-size: 1.1rem; font-weight: 700; color: var(--slate-900); margin-bottom: 20px; }
+.form-row { display: grid; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+.hero-form input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--slate-200); border-radius: 10px; font-size: 0.95rem; background: var(--warm-white); transition: border-color 0.3s; }
+.hero-form input:focus { border-color: var(--slate-400); }
+.hero-form button { width: 100%; padding: 16px; background: var(--slate-700); color: #fff; border-radius: 10px; font-weight: 700; font-size: 1rem; margin-top: 8px; transition: background 0.3s; }
+.hero-form button:hover { background: var(--slate-900); }
+.form-note { font-size: 0.75rem; color: var(--slate-400); margin-top: 12px; text-align: center; }
+
+/* How it works */
+.section-heading { text-align: center; max-width: 640px; margin: 0 auto 64px; }
+.section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--slate-900); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+.section-heading p { font-size: 1.05rem; color: var(--slate-500); line-height: 1.7; }
+
+.steps { display: grid; gap: 24px; }
+@media (min-width: 768px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.step-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid var(--slate-200); transition: box-shadow 0.3s, transform 0.3s; }
+.step-card:hover { box-shadow: 0 12px 40px rgba(15,23,42,0.08); transform: translateY(-4px); }
+.step-num { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--slate-100); border-radius: 12px; font-weight: 800; font-size: 1.1rem; color: var(--slate-700); margin-bottom: 20px; }
+.step-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--slate-900); margin-bottom: 8px; }
+.step-card p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.6; }
+
+/* FBO List */
+.fbo-section { background: #fff; }
+.fbo-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .fbo-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .fbo-grid { grid-template-columns: repeat(4, 1fr); } }
+.fbo-card { background: var(--warm-white); border-radius: 16px; padding: 28px; border: 1px solid var(--slate-200); transition: transform 0.4s, box-shadow 0.4s; position: relative; overflow: hidden; }
+.fbo-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--slate-500), var(--slate-300)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+.fbo-card:hover::before { transform: scaleX(1); }
+.fbo-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(15,23,42,0.1); }
+.fbo-city { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.1rem; color: var(--slate-900); margin-bottom: 16px; }
+.fbo-city .pin-icon { width: 20px; height: 20px; color: var(--pin); animation: pulsePin 2.5s infinite; }
+.fbo-list { display: flex; flex-direction: column; gap: 10px; }
+.fbo-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.9rem; padding: 8px 12px; background: #fff; border-radius: 8px; border: 1px solid var(--slate-200); }
+.fbo-code { font-weight: 700; color: var(--slate-700); font-family: monospace; font-size: 0.95rem; }
+.fbo-name { color: var(--slate-500); font-size: 0.85rem; }
+
+/* Aircraft */
+.aircraft-grid { display: grid; gap: 24px; }
+@media (min-width: 768px) { .aircraft-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .aircraft-grid { grid-template-columns: repeat(4, 1fr); } }
+.aircraft-card { background: #fff; border-radius: 16px; padding: 32px; border: 1px solid var(--slate-200); text-align: center; transition: all 0.4s; position: relative; overflow: hidden; }
+.aircraft-card:hover { transform: translateY(-6px); box-shadow: 0 16px 48px rgba(15,23,42,0.1); }
+.aircraft-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--slate-400), var(--slate-200)); transform: scaleX(0); transition: transform 0.4s; }
+.aircraft-card:hover::after { transform: scaleX(1); }
+.aircraft-icon { width: 64px; height: 64px; margin: 0 auto 20px; color: var(--slate-400); }
+.aircraft-card h3 { font-size: 1.2rem; font-weight: 700; color: var(--slate-900); margin-bottom: 6px; }
+.aircraft-card .price { font-size: 1.6rem; font-weight: 800; color: var(--slate-700); margin-bottom: 4px; }
+.aircraft-card .price-unit { font-size: 0.8rem; color: var(--slate-400); font-weight: 500; margin-bottom: 12px; }
+.aircraft-card .specs { font-size: 0.85rem; color: var(--slate-500); line-height: 1.6; }
+
+/* Why local */
+.why-grid { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 1024px) { .why-grid { grid-template-columns: 1fr 1fr; } }
+.why-visual { position: relative; min-height: 400px; display: flex; align-items: center; justify-content: center; }
+.why-visual svg { width: 100%; max-width: 480px; height: auto; }
+.why-content h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; color: var(--slate-900); line-height: 1.15; margin-bottom: 20px; }
+.why-content p { font-size: 1rem; color: var(--slate-500); line-height: 1.8; margin-bottom: 16px; }
+.why-list { display: flex; flex-direction: column; gap: 16px; margin-top: 24px; }
+.why-item { display: flex; gap: 16px; align-items: flex-start; }
+.why-check { width: 28px; height: 28px; flex-shrink: 0; background: var(--slate-100); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--slate-700); }
+.why-item h4 { font-weight: 700; color: var(--slate-900); font-size: 1rem; margin-bottom: 4px; }
+.why-item p { font-size: 0.9rem; color: var(--slate-500); line-height: 1.6; margin: 0; }
+
+/* FAQ */
+.faq-section { background: #fff; }
+.faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { border: 1px solid var(--slate-200); border-radius: 12px; overflow: hidden; background: var(--warm-white); }
+.faq-trigger { width: 100%; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; text-align: left; font-weight: 600; font-size: 1rem; color: var(--slate-900); background: none; cursor: pointer; }
+.faq-trigger svg { width: 20px; height: 20px; color: var(--slate-400); transition: transform 0.3s; flex-shrink: 0; margin-left: 12px; }
+.faq-item.open .faq-trigger svg { transform: rotate(180deg); }
+.faq-content { padding: 0 24px; max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.5s ease; }
+.faq-item.open .faq-content { padding-bottom: 20px; max-height: 400px; }
+.faq-content p { font-size: 0.95rem; color: var(--slate-500); line-height: 1.7; }
+
+/* Footer */
+.footer { background: var(--slate-900); color: var(--slate-300); padding: 60px 0 32px; }
+.footer-grid { display: grid; gap: 40px; margin-bottom: 40px; }
+@media (min-width: 768px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
+.footer-brand { font-weight: 800; font-size: 1.3rem; color: #fff; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.footer-brand svg { width: 28px; height: 28px; }
+.footer-desc { font-size: 0.9rem; color: var(--slate-400); line-height: 1.7; max-width: 320px; }
+.footer h4 { font-weight: 700; color: #fff; font-size: 0.95rem; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { font-size: 0.9rem; color: var(--slate-400); transition: color 0.3s; }
+.footer-links a:hover { color: #fff; }
+.footer-cta { display: inline-flex; margin-top: 16px; padding: 12px 24px; background: var(--slate-700); color: #fff; border-radius: 8px; font-weight: 600; font-size: 0.9rem; transition: background 0.3s; }
+.footer-cta:hover { background: var(--slate-600); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px; text-align: center; }
+.footer-bottom p { font-size: 0.8rem; color: var(--slate-500); line-height: 1.8; }
+.footer-bottom a { color: var(--slate-400); text-decoration: underline; }
+
+/* SVG route animations */
+.route-line { stroke-dasharray: 2000; stroke-dashoffset: 2000; animation: drawRoute 3s ease forwards; }
+@keyframes drawRoute { to { stroke-dashoffset: 0; } }
+.pulse-pin { animation: pulsePin 2s infinite; transform-origin: center; }
+
+/* Floating map elements */
+.float-1 { animation: float 6s ease-in-out infinite; }
+.float-2 { animation: float 7s ease-in-out infinite 1s; }
+.float-3 { animation: float 8s ease-in-out infinite 2s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+/* Map card */
+.map-card { background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 20px 60px rgba(15,23,42,0.08); border: 1px solid var(--slate-200); position: relative; overflow: hidden; }
+.map-card .map-bg { position: absolute; inset: 0; opacity: 0.06; pointer-events: none; }
+</style>
+</head>
+<body>
+
+<div data-scroll-progress></div>
+
+<header data-sticky-header class="site-header">
+  <div class="pj1-container">
+    <a href="#" class="logo">
+      <svg class="logo-icon" viewBox="0 0 32 32" fill="none"><path d="M4 20h24l-4-8H8l-4 8z" fill="#334155"/><path d="M8 20l-4 4v2h24v-2l-4-4" stroke="#334155" stroke-width="1.5" fill="none"/><circle cx="16" cy="10" r="2" fill="#64748B"/></svg>
+      Private Jet One
+    </a>
+    <nav class="nav-links">
+      <a href="#how">How It Works</a>
+      <a href="#aircraft">Aircraft</a>
+      <a href="#why">Why Local</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://privatejetone.vip/widget?utm_source=privatejetcharternearme.com&utm_medium=emd" class="nav-cta" data-magnetic>Quote a jet near me</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <canvas class="hero-canvas" data-canvas="particles" data-canvas-color="51,65,85"></canvas>
+  <svg class="hero-map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#334155" stroke-width="0.5" opacity="0.15"/></pattern></defs>
+    <rect width="800" height="600" fill="url(#grid)"/>
+    <path class="route-line" d="M 120 200 Q 300 120 400 180 T 680 160" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.3"/>
+    <path class="route-line" d="M 180 320 Q 350 280 500 300 T 700 280" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.3" style="animation-delay:0.5s"/>
+    <path class="route-line" d="M 100 420 Q 280 380 420 400 T 650 380" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.3" style="animation-delay:1s"/>
+    <circle class="pulse-pin" cx="120" cy="200" r="5" fill="#EF4444" opacity="0.8"/>
+    <circle class="pulse-pin" cx="400" cy="180" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:0.3s"/>
+    <circle class="pulse-pin" cx="680" cy="160" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:0.6s"/>
+    <circle class="pulse-pin" cx="180" cy="320" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:0.9s"/>
+    <circle class="pulse-pin" cx="500" cy="300" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:1.2s"/>
+    <circle class="pulse-pin" cx="700" cy="280" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:1.5s"/>
+    <circle class="pulse-pin" cx="100" cy="420" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:1.8s"/>
+    <circle class="pulse-pin" cx="420" cy="400" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:2.1s"/>
+    <circle class="pulse-pin" cx="650" cy="380" r="5" fill="#EF4444" opacity="0.8" style="animation-delay:2.4s"/>
+  </svg>
+  <div class="pj1-container">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge" data-scroll="fade-up" data-delay="100">
+          <span class="pulse-dot"></span>
+          Local FBO Network
+        </div>
+        <h1 data-scroll="fade-up" data-delay="200" data-split="words">Private jet charter near you — depart from your local airport.</h1>
+        <p class="hero-sub" data-scroll="fade-up" data-delay="300">Private aviation reaches <span data-counter="5000" data-suffix="+" data-counter-duration="2000" style="font-weight:700;color:#334155">0</span> U.S. airports — roughly 10x more than the airlines. Enter your city and we'll quote a jet from the FBO nearest you, in minutes.</p>
+        <div data-scroll="fade-up" data-delay="400">
+          <a href="https://privatejetone.vip/widget?utm_source=privatejetcharternearme.com&utm_medium=emd" class="hero-cta" data-magnetic>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Quote a jet near me
+          </a>
+        </div>
+        <div class="hero-stats" data-scroll="fade-up" data-delay="500">
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="5000" data-suffix="+" data-counter-duration="2000">0</div>
+            <div class="hero-stat-label">U.S. Airports</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="30" data-suffix=" min" data-counter-duration="1500">0</div>
+            <div class="hero-stat-label">Avg. Drive Time</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" data-counter="10" data-suffix="x" data-counter-duration="1200">0</div>
+            <div class="hero-stat-label">More Than Airlines</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-form" data-scroll="fade-left" data-delay="400" data-tilt>
+        <h3>Find a jet near me</h3>
+        <div class="form-row">
+          <input type="text" placeholder="Your name" aria-label="Your name">
+          <input type="email" placeholder="Email address" aria-label="Email address">
+        </div>
+        <input type="text" placeholder="Nearest city or airport (e.g., TEB, Dallas)" aria-label="Nearest city or airport" style="margin-bottom:12px">
+        <button type="button">Request a local quote</button>
+        <p class="form-note">A charter advisor will reply within minutes with FBO options near you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="pj1-section fbo-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>How near-me charter works</h2>
+      <p>We match your trip to aircraft based at FBOs within driving distance of your location — no need to drive to a major hub.</p>
+    </div>
+    <div class="steps" data-scroll="fade-up" data-stagger="100">
+      <div class="step-card" data-tilt>
+        <div class="step-num">1</div>
+        <h3>Enter your city</h3>
+        <p>Tell us your departure city or preferred airport code. We'll identify the nearest FBOs with available aircraft.</p>
+      </div>
+      <div class="step-card" data-tilt>
+        <div class="step-num">2</div>
+        <h3>Match local jets</h3>
+        <p>Our system checks live availability across light, midsize, and heavy jets based at regional airports near you.</p>
+      </div>
+      <div class="step-card" data-tilt>
+        <div class="step-num">3</div>
+        <h3>Depart nearby</h3>
+        <p>Receive a quote in minutes and depart from an FBO often within 30 minutes of your home or office.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pj1-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Regional FBOs we serve</h2>
+      <p>Sample of metro-area FBOs with private jet access. Your nearest airport is likely closer than you think.</p>
+    </div>
+    <div class="fbo-grid" data-scroll="fade-up" data-stagger="80">
+      <div class="fbo-card" data-tilt>
+        <div class="fbo-city">
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          New York / Tri-State
+        </div>
+        <div class="fbo-list">
+          <div class="fbo-item"><span class="fbo-code">TEB</span><span class="fbo-name">Teterboro, NJ</span></div>
+          <div class="fbo-item"><span class="fbo-code">HPN</span><span class="fbo-name">White Plains, NY</span></div>
+          <div class="fbo-item"><span class="fbo-code">MMU</span><span class="fbo-name">Morristown, NJ</span></div>
+        </div>
+      </div>
+      <div class="fbo-card" data-tilt>
+        <div class="fbo-city">
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Los Angeles
+        </div>
+        <div class="fbo-list">
+          <div class="fbo-item"><span class="fbo-code">VNY</span><span class="fbo-name">Van Nuys, CA</span></div>
+          <div class="fbo-item"><span class="fbo-code">BUR</span><span class="fbo-name">Burbank, CA</span></div>
+          <div class="fbo-item"><span class="fbo-code">LGB</span><span class="fbo-name">Long Beach, CA</span></div>
+        </div>
+      </div>
+      <div class="fbo-card" data-tilt>
+        <div class="fbo-city">
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Chicago
+        </div>
+        <div class="fbo-list">
+          <div class="fbo-item"><span class="fbo-code">MDW</span><span class="fbo-name">Midway, IL</span></div>
+          <div class="fbo-item"><span class="fbo-code">DPA</span><span class="fbo-name">DuPage, IL</span></div>
+          <div class="fbo-item"><span class="fbo-code">UGN</span><span class="fbo-name">Waukegan, IL</span></div>
+        </div>
+      </div>
+      <div class="fbo-card" data-tilt>
+        <div class="fbo-city">
+          <svg class="pin-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Dallas / Fort Worth
+        </div>
+        <div class="fbo-list">
+          <div class="fbo-item"><span class="fbo-code">DAL</span><span class="fbo-name">Dallas Love Field</span></div>
+          <div class="fbo-item"><span class="fbo-code">ADS</span><span class="fbo-name">Addison, TX</span></div>
+          <div class="fbo-item"><span class="fbo-code">FTW</span><span class="fbo-name">Fort Worth Meacham</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="aircraft" class="pj1-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Aircraft that can come to you</h2>
+      <p>From light jets for short hops to heavy jets for transcontinental flights — all available from FBOs near your location.</p>
+    </div>
+    <div class="aircraft-grid" data-scroll="fade-up" data-stagger="100">
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 40h48l-6-16H14l-6 16z"/><path d="M16 40l-4 8v2h40v-2l-4-8"/><circle cx="32" cy="22" r="3"/></svg>
+        <h3>Light Jet</h3>
+        <div class="price">$3,900</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">4–6 passengers<br>2,000 nm range<br>Citation CJ3, Phenom 300</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 38h52l-5-14H11l-5 14z"/><path d="M14 38l-3 7v2h42v-2l-3-7"/><circle cx="32" cy="20" r="3.5"/></svg>
+        <h3>Midsize Jet</h3>
+        <div class="price">$5,800</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">6–8 passengers<br>2,800 nm range<br>Gulfstream G150, Lear 60</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 36h56l-5-12H9l-5 12z"/><path d="M12 36l-3 8v2h46v-2l-3-8"/><circle cx="32" cy="18" r="4"/></svg>
+        <h3>Super-Mid Jet</h3>
+        <div class="price">$7,500</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">8–10 passengers<br>3,500 nm range<br>Challenger 350, Gulfstream G280</div>
+      </div>
+      <div class="aircraft-card" data-tilt>
+        <svg class="aircraft-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 34h60l-5-10H7l-5 10z"/><path d="M10 34l-3 9v2h50v-2l-3-9"/><circle cx="32" cy="16" r="4.5"/></svg>
+        <h3>Heavy Jet</h3>
+        <div class="price">$11,500</div>
+        <div class="price-unit">per flight hour</div>
+        <div class="specs">10–16 passengers<br>6,000+ nm range<br>Gulfstream G650, Global 7500</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="pj1-section">
+  <div class="pj1-container">
+    <div class="why-grid">
+      <div class="why-visual" data-scroll="fade-right">
+        <svg viewBox="0 0 480 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="480" height="400" rx="20" fill="#F1F5F9" opacity="0.5"/>
+          <circle cx="120" cy="200" r="60" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <circle cx="360" cy="200" r="60" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <circle cx="240" cy="120" r="60" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <circle cx="240" cy="280" r="60" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+          <path d="M120 200 L240 120 L360 200 L240 280 Z" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8 4" opacity="0.3"/>
+          <circle cx="120" cy="200" r="8" fill="#EF4444" class="pulse-pin"/>
+          <circle cx="240" cy="120" r="8" fill="#EF4444" class="pulse-pin" style="animation-delay:0.5s"/>
+          <circle cx="360" cy="200" r="8" fill="#EF4444" class="pulse-pin" style="animation-delay:1s"/>
+          <circle cx="240" cy="280" r="8" fill="#EF4444" class="pulse-pin" style="animation-delay:1.5s"/>
+          <text x="120" y="205" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">TEB</text>
+          <text x="240" y="125" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">HPN</text>
+          <text x="360" y="205" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">MMU</text>
+          <text x="240" y="285" text-anchor="middle" font-size="10" fill="#334155" font-weight="700">JFK</text>
+          <path d="M230 180 L250 180 L240 170 Z" fill="#334155" opacity="0.2"/>
+          <rect x="200" y="320" width="80" height="24" rx="12" fill="#334155" opacity="0.1"/>
+          <text x="240" y="336" text-anchor="middle" font-size="10" fill="#334155" font-weight="600">15 min apart</text>
+        </svg>
+      </div>
+      <div class="why-content" data-scroll="fade-up">
+        <h2>Why local + why us</h2>
+        <p>Commercial airlines serve only about 500 U.S. airports. Private aviation unlocks 5,000+ — meaning your nearest departure point is often closer than the commercial terminal you usually drive to.</p>
+        <p>We quote from the FBO nearest you, handle ground transport coordination, and keep you updated with real-time aircraft positioning.</p>
+        <div class="why-list">
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>Nearest-FBO matching</h4>
+              <p>We locate the closest FBO with available aircraft for your route and timing.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>Minutes-to-quote</h4>
+              <p>Most near-me charter requests receive a tailored quote within 5–15 minutes.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>No membership required</h4>
+              <p>On-demand charter. Pay per trip with no upfront fees, jet cards, or long-term commitments.</p>
+            </div>
+          </div>
+          <div class="why-item">
+            <div class="why-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg></div>
+            <div>
+              <h4>ARGUS / Wyvern safety</h4>
+              <p>Every operator in our network meets or exceeds industry safety audit standards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="pj1-section faq-section">
+  <div class="pj1-container">
+    <div class="section-heading" data-scroll="fade-up">
+      <h2>Frequently asked questions</h2>
+      <p>Quick answers about near-me private jet charter.</p>
+    </div>
+    <div class="faq-list" data-accordion data-scroll="fade-up" data-stagger="80">
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          How close is the nearest FBO to my home?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Most U.S. residents live within 30 minutes of a general aviation airport that can handle private jets. When you enter your city, we identify the closest FBOs with available aircraft and provide driving directions and estimated ground transit time.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Can I really fly from a small local airport?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Yes. Light jets need as little as 3,500 feet of runway and can operate from thousands of regional airports. Midsize and heavy jets require longer runways, but there are still hundreds of options outside major hubs.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          Is near-me charter more expensive than flying from a major hub?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Not necessarily. Pricing is based on aircraft size and flight time. Departing from a nearby FBO often saves hours of ground transit and parking costs, offsetting any repositioning fee. We quote the total cost so you can compare.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          How fast do I get a quote?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>Most near-me charter requests receive a firm quote within 5–15 minutes during business hours. Complex itineraries or peak-demand dates may take up to 45 minutes. We confirm availability before sending pricing.</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-trigger" data-accordion-trigger>
+          What is an FBO?
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-content" data-accordion-content>
+          <p>FBO stands for Fixed Base Operator — a private terminal at an airport that handles general aviation. FBOs provide lounge facilities, ground transportation, catering coordination, and aircraft services for private jet travelers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="pj1-container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M4 20h24l-4-8H8l-4 8z" fill="#fff"/><path d="M8 20l-4 4v2h24v-2l-4-4" stroke="#fff" stroke-width="1.5" fill="none"/><circle cx="16" cy="10" r="2" fill="#94A3B8"/></svg>
+          Private Jet One
+        </div>
+        <p class="footer-desc">On-demand private jet charter and empty-leg marketplace. Instant quotes, no membership required.</p>
+        <a href="https://privatejetone.vip/widget?utm_source=privatejetcharternearme.com&utm_medium=emd" class="footer-cta">Quote a jet near me</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="footer-links">
+          <a href="#how">How It Works</a>
+          <a href="#aircraft">Aircraft</a>
+          <a href="#why">Why Local</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Private Jet One is an air charter broker. Private Jet One does not own or operate aircraft. All flights are operated by Part 135 certified direct air carriers that meet FAA safety standards and carry the required insurance. Private Jet One acts as an agent for the charter client.<br>© <span id="year"></span> Private Jet One. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+const Ease = {
+  linear: t=>t, easeOutQuad: t=>t*(2-t), easeOutCubic: t=>1+(--t)*t*t,
+  easeOutQuart: t=>1-(--t)*t*t*t, easeOutExpo: t=>t===1?1:1-Math.pow(2,-10*t),
+  easeOutBack: t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)},
+  easeInOutCubic: t=>t<0.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  easeInOutExpo: t=>t===0?0:t===1?1:t<0.5?Math.pow(2,20*t-10)/2:(2-Math.pow(2,-20*t+10))/2,
+  easeInOutBack: t=>{const c1=1.70158,c2=c1*1.525;return t<0.5?(Math.pow(2*t,2)*((c2+1)*2*t-c2))/2:(Math.pow(2*t-2,2)*((c2+1)*(t*2-2)+c2)+2)/2}
+};
+function $(sel,ctx){return Array.from((ctx||document).querySelectorAll(sel));}
+function prefersReducedMotion(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+
+function animate({duration=1000,easing='easeOutQuart',from,to,onUpdate,onComplete,delay=0}){
+  if(prefersReducedMotion()){onUpdate(to);onComplete&&onComplete();return;}
+  const easeFn=Ease[easing]||Ease.easeOutQuart;
+  const startTime=performance.now()+delay;
+  let rafId;
+  function tick(now){
+    if(now<startTime){rafId=requestAnimationFrame(tick);return;}
+    const elapsed=now-startTime;
+    const progress=Math.min(elapsed/duration,1);
+    const eased=easeFn(progress);
+    const value=from+(to-from)*eased;
+    onUpdate(value);
+    if(progress<1){rafId=requestAnimationFrame(tick);}
+    else{onComplete&&onComplete();}
+  }
+  rafId=requestAnimationFrame(tick);
+}
+
+function initScrollTriggers(){
+  const elements=$('[data-scroll]');
+  if(!elements.length)return;
+  const observer=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const el=entry.target;
+        const delay=parseInt(el.dataset.delay||'0',10);
+        const duration=parseInt(el.dataset.duration||'800',10);
+        const easing=el.dataset.easing||'easeOutCubic';
+        const stagger=parseInt(el.dataset.stagger||'0',10);
+        setTimeout(()=>{
+          el.classList.add('pj1-revealed');
+          el.style.transition=`opacity ${duration}ms ${easing}, transform ${duration}ms ${easing}`;
+          el.style.opacity='1';el.style.transform='none';
+          if(stagger&&el.children.length){
+            Array.from(el.children).forEach((child,i)=>{child.style.transitionDelay=`${i*stagger}ms`;});}
+        },delay);
+        observer.unobserve(el);
+      }
+    });
+  },{threshold:0.1,rootMargin:'0px 0px -50px 0px'});
+  elements.forEach(el=>{
+    const type=el.dataset.scroll||'fade-up';
+    el.classList.add('pj1-hidden',`pj1-scroll-${type}`);
+    el.style.opacity='0';
+    switch(type){
+      case 'fade-up':el.style.transform='translateY(40px)';break;
+      case 'fade-down':el.style.transform='translateY(-40px)';break;
+      case 'fade-left':el.style.transform='translateX(-40px)';break;
+      case 'fade-right':el.style.transform='translateX(40px)';break;
+      case 'scale-up':el.style.transform='scale(0.85)';break;
+      case 'scale-down':el.style.transform='scale(1.15)';break;
+      case 'rotate-in':el.style.transform='rotate(-5deg) scale(0.9)';break;
+      case 'clip-reveal':el.style.clipPath='inset(100% 0 0 0)';break;
+      case 'blur-in':el.style.filter='blur(20px)';break;
+      default:el.style.transform='translateY(30px)';
+    }
+    observer.observe(el);
+  });
+}
+
+function initCounters(){
+  $('[data-counter]').forEach(el=>{
+    const target=parseFloat(el.dataset.counter)||0;
+    const prefix=el.dataset.prefix||'';
+    const suffix=el.dataset.suffix||'';
+    const decimals=parseInt(el.dataset.decimals||'0',10);
+    const duration=parseInt(el.dataset.counterDuration||'2000',10);
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          animate({from:0,to:target,duration,easing:'easeOutExpo',
+            onUpdate:v=>{el.textContent=prefix+v.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g,',')+suffix;}});
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:0.5});
+    obs.observe(el);
+  });
+}
+
+function initCanvasEffects(){
+  $('[data-canvas]').forEach(canvas=>{
+    const type=canvas.dataset.canvas;
+    const color=canvas.dataset.canvasColor||'255,255,255';
+    if(type==='particles'){
+      const ctx=canvas.getContext('2d');
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      const w=canvas.clientWidth,h=canvas.clientHeight;
+      canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+      const count=60;
+      const particles=Array.from({length:count},()=>({
+        x:Math.random()*w,y:Math.random()*h,
+        vx:(Math.random()-0.5)*0.5,vy:(Math.random()-0.5)*0.5,
+        r:Math.random()*2+0.5,alpha:Math.random()*0.6+0.2
+      }));
+      let rafId;
+      function draw(){
+        ctx.clearRect(0,0,w,h);
+        particles.forEach(p=>{
+          p.x+=p.vx;p.y+=p.vy;
+          if(p.x<0)p.x=w;if(p.x>w)p.x=0;
+          if(p.y<0)p.y=h;if(p.y>h)p.y=0;
+          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(${color},${p.alpha})`;ctx.fill();
+        });
+        for(let i=0;i<particles.length;i++){
+          for(let j=i+1;j<particles.length;j++){
+            const dx=particles[i].x-particles[j].x;
+            const dy=particles[i].y-particles[j].y;
+            const dist=Math.sqrt(dx*dx+dy*dy);
+            if(dist<120){
+              ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);
+              ctx.lineTo(particles[j].x,particles[j].y);
+              ctx.strokeStyle=`rgba(${color},${0.1*(1-dist/120)})`;
+              ctx.lineWidth=0.5;ctx.stroke();
+            }
+          }
+        }
+        rafId=requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  });
+}
+
+function initSmoothScroll(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const targetId=a.getAttribute('href');
+      if(targetId==='#')return;
+      const targetEl=document.querySelector(targetId);
+      if(targetEl){e.preventDefault();targetEl.scrollIntoView({behavior:'smooth'});}
+    });
+  });
+}
+
+function initHoverEffects(){
+  $('[data-magnetic]').forEach(btn=>{
+    btn.addEventListener('mousemove',e=>{
+      const rect=btn.getBoundingClientRect();
+      const x=e.clientX-rect.left-rect.width/2;
+      const y=e.clientY-rect.top-rect.height/2;
+      btn.style.transform=`translate(${x*0.3}px,${y*0.3}px)`;
+    });
+    btn.addEventListener('mouseleave',()=>{btn.style.transform='';btn.style.transition='transform 0.4s ease';});
+    btn.addEventListener('mouseenter',()=>{btn.style.transition='none';});
+  });
+  $('[data-tilt]').forEach(card=>{
+    card.addEventListener('mousemove',e=>{
+      const rect=card.getBoundingClientRect();
+      const x=(e.clientX-rect.left)/rect.width-0.5;
+      const y=(e.clientY-rect.top)/rect.height-0.5;
+      card.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*10}deg)`;
+    });
+    card.addEventListener('mouseleave',()=>{card.style.transform='perspective(1000px) rotateY(0) rotateX(0)';card.style.transition='transform 0.5s ease';});
+  });
+}
+
+function initStickyHeader(){
+  const header=document.querySelector('[data-sticky-header]');
+  if(!header)return;
+  let lastScroll=0;
+  window.addEventListener('scroll',()=>{
+    const current=window.scrollY;
+    if(current>100){header.classList.add('pj1-header-scrolled');header.style.transform=current>lastScroll?'translateY(-100%)':'translateY(0)';}
+    else{header.classList.remove('pj1-header-scrolled');header.style.transform='translateY(0)';}
+    lastScroll=current;
+  },{passive:true});
+}
+
+function initAccordion(){
+  $('[data-accordion]').forEach(group=>{
+    const items=Array.from(group.children);
+    items.forEach(item=>{
+      const trigger=item.querySelector('[data-accordion-trigger]')||item.firstElementChild;
+      const content=item.querySelector('[data-accordion-content]')||item.children[1];
+      if(!content)return;
+      content.style.maxHeight='0';content.style.overflow='hidden';content.style.transition='max-height 0.5s ease';
+      trigger.addEventListener('click',()=>{
+        const isOpen=item.classList.contains('open');
+        items.forEach(i=>{
+          i.classList.remove('open');
+          const c=i.querySelector('[data-accordion-content]')||i.children[1];
+          if(c)c.style.maxHeight='0';
+        });
+        if(!isOpen){item.classList.add('open');content.style.maxHeight=content.scrollHeight+'px';}
+      });
+    });
+  });
+}
+
+function initScrollProgress(){
+  const bar=document.querySelector('[data-scroll-progress]');
+  if(!bar)return;
+  window.addEventListener('scroll',()=>{
+    const scrolled=window.scrollY;
+    const total=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=(scrolled/total)*100;
+    bar.style.width=pct+'%';
+  },{passive:true});
+}
+
+function initSplitText(){
+  $('[data-split]').forEach(el=>{
+    const mode=el.dataset.split;
+    const text=el.textContent;
+    el.innerHTML='';el.style.overflow='hidden';
+    if(mode==='words'){
+      text.split(' ').forEach((word,i)=>{
+        const span=document.createElement('span');span.style.display='inline-block';span.style.overflow='hidden';span.style.marginRight='0.3em';
+        const inner=document.createElement('span');inner.textContent=word;inner.style.display='inline-block';inner.style.opacity='0';inner.style.transform='translateY(110%)';
+        inner.style.transition=`opacity 0.7s ease ${i*0.08}s, transform 0.7s ease ${i*0.08}s`;
+        span.appendChild(inner);el.appendChild(span);
+      });
+    } else if(mode==='chars'){
+      text.split('').forEach((char,i)=>{
+        const span=document.createElement('span');span.textContent=char===' '?'\u00A0':char;
+        span.style.display='inline-block';span.style.opacity='0';span.style.transform='translateY(100%)';
+        span.style.transition=`opacity 0.6s ease ${i*0.03}s, transform 0.6s ease ${i*0.03}s`;span.className='pj1-split-char';
+        el.appendChild(span);
+      });
+    }
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          el.querySelectorAll('span span, .pj1-split-char').forEach(s=>{s.style.opacity='1';s.style.transform='translateY(0)';});
+          obs.unobserve(el);
+        }
+      });
+    },{threshold:0.2});
+    obs.observe(el);
+  });
+}
+
+function init(){
+  initScrollTriggers();
+  initSplitText();
+  initCounters();
+  initCanvasEffects();
+  initSmoothScroll();
+  initHoverEffects();
+  initStickyHeader();
+  initAccordion();
+  initScrollProgress();
+  document.body.style.opacity='1';
+  document.getElementById('year').textContent=new Date().getFullYear();
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}
+})();
+</script>
+</body>
+</html>
